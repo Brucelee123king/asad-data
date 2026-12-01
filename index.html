@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612010634,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612010728,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -2186,7 +2186,7 @@ html.dark #payS .pp{background:#0f172a;color:#f1f5f9}html.dark #payS .pi{backgro
       return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u8(meta.salt),iterations:meta.iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])})})}
   function rdToast(t){lockMsg('<b>'+t+'</b>')}
   window.__landGoTo=function(k){go(k,true)};window.__asfOpenBook=function(dir){for(var i=0;i<BKL.length;i++)if(BKL[i][4]===dir){openReader(i);return}};
-  function openReader(i){var b=BKL[i];if(!b)return;if(!hasBook(b[3])){lockMsg('<b>Order this book:</b> message the admin on <b>TikTok @asadprepzone</b>.<span class="lmgo">Tap here to open Social</span>');return}
+  window.__bkl=BKL;function openReader(i){var b=BKL[i];if(!b)return;if(window.__acc&&window.__acc.canBook&&!window.__acc.canBook(b)){window.__acc.sheet('pma',b[1]);return}if(!hasBook(b[3])){lockMsg('<b>Order this book:</b> message the admin on <b>TikTok @asadprepzone</b>.<span class="lmgo">Tap here to open Social</span>');return}
     if(!window.crypto||!crypto.subtle||!window.__acGetKey){rdToast('This phone cannot open the book. Please update the app.');return}
     var base=rdBase()+'bk/'+b[4]+'/';
     var o=document.createElement('div');o.id='bkRd';o.innerHTML='<div class="rt"><button type="button" class="rx" aria-label="Close">←</button><div class="rtt"><b>'+b[1]+'</b><small class="rsub">Opening…</small></div><button type="button" class="rsr" title="Search" aria-label="Search">⌕</button><button type="button" class="rn" title="Go to page">…</button><button type="button" class="rgb" title="All pages">▦</button></div><div class="rpb"><i></i></div>'+
@@ -3609,9 +3609,12 @@ html.dark #srchModal .it .a{color:#6ee7b7}
     if(/Science/.test(sc)||RX.sci.test(t))return 'Science';
     return 'General Knowledge'}
   var DB=null,DBK='';  /* subject lists are made once and kept until the data changes (the Daily Challenge opens at once) */
+  /* verified exact duplicate = same normalised stem AND same option set AND same correct answer text (different wording of the answer or a different answer is NEVER merged; those are listed in CONTENT_CORRECTIONS.md). Source sets are untouched; only the practice bank is de-duplicated. */
+  function nrm(s){s=String(s==null?'':s).toLowerCase().replace(/\(repeated in \d+ tests?\)/g,'').replace(/^\(original mcq #\d+\)\s*/,'').replace(/\s+/g,' ');return s.replace(/^[\s.?:;,!"'()-]+|[\s.?:;,!"'()-]+$/g,'')}
+  function vkey(q){var o=q.options,c=q.correct;if(!Array.isArray(o)||typeof c!=='number'||c<0||c>=o.length)return '';return 'V\u0001'+nrm(q.question)+'\u0001'+o.map(nrm).sort().join('\u0002')+'\u0001'+nrm(o[c])}
   function buckets(){var ks=Object.keys(ALL).filter(function(k){return k.indexOf('CUS-')!==0&&modeOK(k)}),sig=(window.__qMode||'')+ks.length+':'+ks.reduce(function(t,k){return t+((ALL[k]||[]).length)},0);
     if(DB&&DBK===sig)return DB;var B={},seen={};
-    ks.forEach(function(k){(ALL[k]||[]).forEach(function(q){if(!q||!q.question||!q.options)return;var id=q.question+'|'+q.options.length;if(seen[id])return;seen[id]=1;var b=subj(k,q);(B[b]=B[b]||[]).push(q)})});
+    ks.forEach(function(k){(ALL[k]||[]).forEach(function(q){if(!q||!q.question||!q.options)return;var id=q.question+'|'+q.options.length;if(seen[id])return;seen[id]=1;var vk=vkey(q);if(vk){if(seen[vk])return;seen[vk]=1}var b=subj(k,q);(B[b]=B[b]||[]).push(q)})});
     DB=B;DBK=sig;return B}
   function dailySet(r){var B0=buckets(),B={};Object.keys(B0).forEach(function(b){B[b]=B0[b].slice()});
     var out=[],left=0;DQ.forEach(function(d){var got=pick(B[d[0]]||[],d[1],r);left+=d[1]-got.length;out=out.concat(got);B[d[0]]=(B[d[0]]||[]).filter(function(q){return got.indexOf(q)<0})});
@@ -3645,7 +3648,7 @@ html.dark #srchModal .it .a{color:#6ee7b7}
     var v=$('srchIn').value.trim().toLowerCase(),res=$('srchRes');
     if(v.length<2){res.innerHTML='';$('srchHint').textContent='Type at least 2 letters. Searches all sections.';return}
     var ws=v.split(/\s+/),out=[],b=bms();
-    var A=allQ();for(var i=0;i<A.length&&out.length<40;i++){var q=A[i],hay=(q.question+' '+q.options.join(' ')).toLowerCase();if(ws.every(function(w){return hay.indexOf(w)>-1}))out.push(q)}
+    var A=allQ(),_sc=window.__qMode==='tcc'?'tcc':'pma';if(window.__acc&&window.__qMode!=='asf'&&window.__acc.restricted(_sc))A=A.filter(function(q){return !window.__acc.isGatedStem(_sc,q.question)});for(var i=0;i<A.length&&out.length<40;i++){var q=A[i],hay=(q.question+' '+q.options.join(' ')).toLowerCase();if(ws.every(function(w){return hay.indexOf(w)>-1}))out.push(q)}
     $('srchHint').textContent=out.length?(out.length>=40?'Showing first 40 matches':out.length+' match'+(out.length>1?'es':'')):'No match. Try another word.';
     res.innerHTML=out.map(function(q,i){var why=q.facts||q.rel||'';return '<div class="it"><button class="bm'+(b[q.question]?' on':'')+'" data-i="'+i+'" title="Save">&#9733;</button><div class="q">'+hl(q.question,ws)+'</div><div class="a">&#10003; '+hl(q.options[q.correct],ws)+'</div>'+(why?'<div class="w">'+esc(String(why).slice(0,220))+'</div>':'')+'</div>'}).join('');
     res.querySelectorAll('.bm').forEach(function(bt){bt.onclick=function(){toggleBm(out[+bt.dataset.i]);bt.classList.toggle('on')}});
@@ -3880,6 +3883,7 @@ html.dark #rngModal .go.alt{color:#a5b4fc;border-color:#a5b4fc}
     if(!all.length&&window.__isLocked&&Object.keys(CATLOCK).every(function(c){return window.__isLocked(CATLOCK[c])})){info.textContent='All categories are locked. Tap a category above (with the lock) and enter its password.';return}
     all.forEach(function(e){e.val=CAT==='ALL'?e.total:(e.cats[CAT]||0)});
     cur=all.filter(function(e){return e.val>=1&&e.val>=a&&e.val<=b}).sort(function(x,y){return y.val-x.val||(x.core<y.core?-1:1)});
+    if(window.__acc&&window.__qMode!=='asf'){var _rc=window.__qMode==='tcc'?'tcc':'pma';if(window.__acc.restricted(_rc))cur=cur.filter(function(e){return !window.__acc.isGatedStem(_rc,e.best.question)})}
     var n=cur.length;
     if(!n){info.textContent='No MCQ in '+catName()+' was asked between '+a+' and '+b+' times. Try another range.';return}
     info.textContent=n+' MCQ'+(n>1?'s':'')+' found in '+catName()+' (asked '+a+' to '+b+' times).';
@@ -7289,7 +7293,64 @@ var ACC=window.__acc={
     o.onclick=function(e){if(e.target===o||e.target.closest('[data-cl]')){o.remove();return}if(e.target.closest('[data-up]')){o.remove();if(window.__commerce)window.__commerce.plans(course,free?'standard':'premium')}};document.body.appendChild(o)},
   badge:function(){return '<span class="lk">'+(window.__li?window.__li('lock',14):'')+(window.__li?window.__li('crown',14):'')+' Premium required</span>'}
 };
-var st=document.createElement('style');st.id='accCss';st.textContent="#accSh{position:fixed;inset:0;z-index:2147483200;background:rgba(11,28,48,.55);display:flex;align-items:flex-end;justify-content:center}#accSh>div{width:100%;max-width:520px;background:#fff;border-radius:20px 20px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#172B40;text-align:center}#accSh .cr2{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#0B1C30;color:#C9A227}#accSh h3{margin:10px 0 4px;font-size:18px;color:#102A43}#accSh p{margin:0 0 14px;font-size:13.5px;color:#526277;line-height:1.5}#accSh .up{width:100%;height:48px;border:0;border-radius:12px;background:#102A43;color:#fff;font:700 15px 'Plus Jakarta Sans',system-ui;cursor:pointer}#accSh .cl{width:100%;height:44px;border:0;background:none;color:#102A43;font:700 14px 'Plus Jakarta Sans',system-ui;cursor:pointer;margin-top:4px}.lk{display:inline-flex;align-items:center;gap:4px;font:800 11px 'Plus Jakarta Sans',system-ui;color:#C9A227;background:#0B1C30;border-radius:99px;padding:3px 9px}.lk svg{color:#C9A227}.asq .g3 button.lkd,.ds .lkd{opacity:.9}.asq .g3 button.lkd small{color:#C9A227}";document.head.appendChild(st);
+/* ---- PMA / TCC test sets and library resources: same Standard/Premium rule and the same lock behaviour as ASF.
+   Deterministic, never random. Items are grouped (test-set family, or library category); inside a group they are ordered by stable id (natural order);
+   the first share of each group is Standard. A running (cumulative) rounding makes every group land within one item of the ratio AND the whole list match it,
+   so small groups (1-2 sets) do not all round up. Ratio is read from window.__apzAcc.ratio per course (key 'pma', 'tcc', or 'pma|<group>'). ---- */
+function nat(a,b){var x=String(a).split(/(\d+)/),y=String(b).split(/(\d+)/),n=Math.max(x.length,y.length);for(var i=0;i<n;i++){var p=x[i]||'',q=y[i]||'';if(p===q)continue;if(/^\d+$/.test(p)&&/^\d+$/.test(q))return +p-+q;return p<q?-1:1}return 0}
+function carry(course,groups,order){var m={},t=0,k0=0;order.forEach(function(g){var ids=groups[g],n=ids.length;t+=ratio(course,g)*n;var tot=Math.min(k0+n,Math.max(k0,Math.round(t+1e-9))),k=tot-k0;k0=tot;ids.forEach(function(id,i){m[id]=i<k?'standard':'premium'})});return m}
+var SM={},RM={},CATS=['Mock and topic sets','Past papers','Academy collections','Pro Genius sets','Verbal and Non-Verbal sets','Subject sets (TCC)'];
+function xam(f){var n=+f.slice(2),L=window.XA_META||[];for(var i=0;i<L.length;i++)if(L[i].n===n)return L[i];return null}
+function fam(k){var m=/^XA(\d+)-/.exec(k);if(m)return 'XA'+m[1];if(/^\d+-\d+$/.test(k))return 'ORIG';m=/^([A-Za-z]+)/.exec(k);return m?m[1].toUpperCase():k}
+function famCat(f){if(/^XA/.test(f)){var x=xam(f);if(x){if(x.tcc)return CATS[5];var nm=String(x.name||'');if(/^(Verbal|Non-Verbal)\b/.test(nm))return CATS[4];if(/Past Papers|Confirmed|Past Initials/i.test(nm))return CATS[1];return CATS[2]}return CATS[2]}
+  if(/^(NV|VB|AC)$/.test(f))return CATS[4];if(/^(PG|PF|PV|PB)$/.test(f))return CATS[3];return CATS[0]}
+function setKeys(){if(typeof ALL==='undefined')return [];return Object.keys(ALL).filter(function(k){if(k.indexOf('CUS-')===0)return false;var f=fam(k),x=/^XA/.test(f)?xam(f):null;return !(x&&x.asf)})}
+function setMap(c){var ks=setKeys(),sig=ks.length+'|'+JSON.stringify(CFG.ratio);if(SM[c]&&SM[c].sig===sig)return SM[c];
+  var G={},C={};ks.forEach(function(k){var f=fam(k);(G[f]=G[f]||[]).push(k);C[f]=famCat(f)});
+  var order=Object.keys(G).sort(function(a,b){var d=CATS.indexOf(C[a])-CATS.indexOf(C[b]);return d||nat(a,b)});Object.keys(G).forEach(function(f){G[f].sort(nat)});
+  var t=carry(c,G,order),info={};ks.forEach(function(k){var f=fam(k);info[k]={fam:f,cat:C[f],tier:t[k]}});return (SM[c]={sig:sig,info:info,order:order,G:G,C:C})}
+function setCourse(k){var f=fam(k),x=/^XA/.test(f)?xam(f):null;return x&&x.tcc?'tcc':(window.__qMode==='tcc'?'tcc':'pma')}
+function resMap(c){var L=window.__bkl||[],sig=L.length+'|'+JSON.stringify(CFG.ratio);if(RM[c]&&RM[c].sig===sig)return RM[c];
+  var N={b:'books',p:'pdfs',g:'pro genius'},G={};L.forEach(function(b){var g=N[b[6]];if(g)(G[g]=G[g]||[]).push(b[0])});var order=['books','pdfs','pro genius'].filter(function(g){return G[g]});order.forEach(function(g){G[g].sort()});
+  return (RM[c]={sig:sig,tier:carry(c,G,order),G:G,order:order})}
+function okTier(c,t){var x=ACC.tier(c);return x==='premium'||(x==='standard'&&t==='standard')}
+ACC.setTierOf=function(c,key){var m=setMap(c).info[key];return m?m.tier:null};
+ACC.setCat=function(key){var m=setMap('pma').info[key];return m?m.cat:null};
+ACC.canSet=function(key,course){var c=course||setCourse(key),m=setMap(c).info[key];return m?okTier(c,m.tier):true};
+ACC.setStats=function(c){var M=setMap(c),o={};Object.keys(M.info).forEach(function(k){var i=M.info[k],r=o[i.cat]=o[i.cat]||{n:0,std:0,fam:{}},f=r.fam[i.fam]=r.fam[i.fam]||{n:0,std:0};r.n++;f.n++;if(i.tier==='standard'){r.std++;f.std++}});return o};
+ACC.resTierOf=function(c,id){return resMap(c).tier[id]||null};
+ACC.canRes=function(c,id){var t=resMap(c).tier[id];return t?okTier(c,t):true};
+ACC.canBook=function(b){if(!b||b[6]==='a'||!window.__bkl)return true;return ['pma','tcc'].some(function(c){return ACC.canRes(c,b[0])})};   /* the PMA/TCC library is one shared list: open if either course allows it */
+ACC.resStats=function(c){var M=resMap(c),o={};M.order.forEach(function(g){var ids=M.G[g];o[g]={n:ids.length,std:ids.filter(function(i){return M.tier[i]==='standard'}).length}});return o};
+/* question level: a question of the PMA / TCC bank that this student may not see (ASF and unknown stems are not decided here) */
+ACC.isGatedStem=function(c,stem){if(ACC.tier(c)==='premium')return false;ACC.ensure(c);var m=MAPS[c],id=c+':'+hid(stem);return !!m&&m[id]!==undefined&&!ACC.canQ(c,id)};
+ACC.gateKey=function(k){return ACC.canSet(k)};
+(function(){
+  var _sel=window.selectTest;
+  window.selectTest=function(k){try{var kk=String(k);
+    if(kk.indexOf('CUS-')===0){var c=window.__qMode==='tcc'?'tcc':'pma',arr=typeof ALL!=='undefined'?ALL[kk]:null;
+      if(window.__qMode!=='asf'&&arr&&arr.length&&ACC.tier(c)!=='premium'){var keep=arr.filter(function(q){return !ACC.isGatedStem(c,q.question)});if(!keep.length){ACC.sheet(c,'These questions');return}ALL[kk]=keep.map(function(q,i){q.id=i+1;return q})}}
+    else{var r=kk;if(typeof ALL!=='undefined'&&!ALL[r]){var o=/^(VB|NV)-(\d+)$/.exec(r);if(o&&ALL[r+'-1'])r=r+'-1'}
+      if(!ACC.canSet(r)){ACC.sheet(setCourse(r),'This test set');return}}}catch(e){}
+    return _sel.apply(this,arguments)};
+  var _sq=window.startQuiz;
+  if(typeof _sq==='function')window.startQuiz=function(){try{var k=typeof currentTestKey!=='undefined'?String(currentTestKey):'';if(k&&k.indexOf('CUS-')!==0&&!ACC.canSet(k)){ACC.sheet(setCourse(k),'This test set');return}}catch(e){}return _sq.apply(this,arguments)};
+  /* locked titles stay visible: lock + crown + "Premium required"; tapping opens the upgrade sheet, never the content */
+  var busy=false,tm=0,obs=null;
+  function keyOf(b){var m=/selectTest\('([^']+)'\)/.exec(b.getAttribute('onclick')||'');return m?m[1]:null}
+  function mark(b,lk,id){var has=b.querySelector(':scope>.lk[data-lk]');if(lk&&!has){b.classList.add('lkd');var s=document.createElement('span');s.className='lk';s.setAttribute('data-lk',id);s.innerHTML=(window.__li?window.__li('lock',14)+window.__li('crown',14):'')+' Premium required';b.appendChild(s)}else if(!lk&&has){has.remove();b.classList.remove('lkd')}}
+  function deco(){busy=true;try{
+    document.querySelectorAll('button[onclick*="selectTest("]').forEach(function(b){var k=keyOf(b);if(!k||k.indexOf('CUS-')===0)return;mark(b,!ACC.canSet(k),'s')});
+    document.querySelectorAll('#landBooks .nb-bk[data-bd],#landBooks .nb-mi[data-bd]').forEach(function(b){var L=window.__bkl||[],bk=L[+b.getAttribute('data-bd')];mark(b,!!bk&&!ACC.canBook(bk),'b')});
+  }catch(e){}if(obs)obs.takeRecords();busy=false}
+  function later(){if(busy)return;clearTimeout(tm);tm=setTimeout(deco,70)}
+  try{obs=new MutationObserver(later);obs.observe(document.body,{childList:true,subtree:true})}catch(e){}
+  document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target:null;if(!t)return;
+    var b=t.closest('button[onclick*="selectTest("]');if(b){var k=keyOf(b);if(k&&k.indexOf('CUS-')!==0&&!ACC.canSet(k)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();ACC.sheet(setCourse(k),(b.innerText||'This test set').split('\n')[0].trim());return}}
+    var d=t.closest('#landBooks [data-bd],#landBooks [data-read]');if(d){var i=+(d.getAttribute('data-bd')!=null?d.getAttribute('data-bd'):d.getAttribute('data-read')),bk=(window.__bkl||[])[i];if(bk&&!ACC.canBook(bk)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();ACC.sheet('pma',bk[1])}}},true);
+  later();
+})();
+var st=document.createElement('style');st.id='accCss';st.textContent="#accSh{position:fixed;inset:0;z-index:2147483200;background:rgba(11,28,48,.55);display:flex;align-items:flex-end;justify-content:center}#accSh>div{width:100%;max-width:520px;background:#fff;border-radius:20px 20px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#172B40;text-align:center}#accSh .cr2{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#0B1C30;color:#C9A227}#accSh h3{margin:10px 0 4px;font-size:18px;color:#102A43}#accSh p{margin:0 0 14px;font-size:13.5px;color:#526277;line-height:1.5}#accSh .up{width:100%;height:48px;border:0;border-radius:12px;background:#102A43;color:#fff;font:700 15px 'Plus Jakarta Sans',system-ui;cursor:pointer}#accSh .cl{width:100%;height:44px;border:0;background:none;color:#102A43;font:700 14px 'Plus Jakarta Sans',system-ui;cursor:pointer;margin-top:4px}.lk{display:inline-flex;align-items:center;gap:4px;font:800 11px 'Plus Jakarta Sans',system-ui;color:#C9A227;background:#0B1C30;border-radius:99px;padding:3px 9px}.lk svg{color:#C9A227}button.lkd>.lk{align-self:flex-start;margin-top:6px}.nb-bk,.nb-mi{position:relative}.nb-bk>.lk,.nb-mi>.lk{position:absolute;left:4px;bottom:4px;font-size:10px;padding:2px 7px}.asq .g3 button.lkd,.ds .lkd{opacity:.9}.asq .g3 button.lkd small{color:#C9A227}";document.head.appendChild(st);
 })();
 </script>
 <script>
