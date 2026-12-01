@@ -3,9 +3,9 @@
   "version": 1,
   "currency": "PKR",
   "courses": {
-    "pma": {"standard": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "premium": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "upgrade": {"pricePkr": null, "validityPolicy": "keep_remaining"}},
-    "tcc": {"standard": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "premium": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "upgrade": {"pricePkr": null, "validityPolicy": "keep_remaining"}},
-    "asf": {"standard": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "premium": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "upgrade": {"pricePkr": null, "validityPolicy": "keep_remaining"}}
+    "pma": {"standard": {"pricePkr": null, "renewPkr": null, "durationDays": 60}, "premium": {"pricePkr": null, "renewPkr": null, "durationDays": 60}, "upgrade": {"pricePkr": null, "validityPolicy": "keep_remaining"}},
+    "tcc": {"standard": {"pricePkr": null, "renewPkr": null, "durationDays": 60}, "premium": {"pricePkr": null, "renewPkr": null, "durationDays": 60}, "upgrade": {"pricePkr": null, "validityPolicy": "keep_remaining"}},
+    "asf": {"standard": {"pricePkr": null, "renewPkr": null, "durationDays": 60}, "premium": {"pricePkr": null, "renewPkr": null, "durationDays": 60}, "upgrade": {"pricePkr": null, "validityPolicy": "keep_remaining"}}
   },
   "packages": []
 }
