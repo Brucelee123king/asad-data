@@ -1,0 +1,11 @@
+{
+  "_note": "PRICING CONFIG - edit this file only; no app rebuild needed. All prices are null until the owner decides them. null shows 'Price to be announced' and disables real purchase. Test mode uses its own fixture values. Never put wallet numbers or secrets here.",
+  "version": 1,
+  "currency": "PKR",
+  "courses": {
+    "pma": {"standard": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "premium": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "upgrade": {"pricePkr": null, "validityPolicy": "keep_remaining"}},
+    "tcc": {"standard": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "premium": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "upgrade": {"pricePkr": null, "validityPolicy": "keep_remaining"}},
+    "asf": {"standard": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "premium": {"pricePkr": null, "renewPkr": null, "durationDays": null}, "upgrade": {"pricePkr": null, "validityPolicy": "keep_remaining"}}
+  },
+  "packages": []
+}
