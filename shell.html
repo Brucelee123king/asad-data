@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612010225,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612010251,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -2421,7 +2421,7 @@ html.dark #payS .pp{background:#0f172a;color:#f1f5f9}html.dark #payS .pi{backgro
     h+='<div style="height:8px"></div></div>';
     L.innerHTML=h;var dh=L.querySelector('.ds');dh.onclick=function(e){var r=e.target.closest('[data-rm]');if(r){openRoad(r.getAttribute('data-rm'));e.stopPropagation();return}var b=e.target.closest('[data-d]');if(!b)return;var a=b.getAttribute('data-d');
       if(a==='resume'&&act)act.go();else if(a==='courses')go('home',true);else if(a==='menu')openMenu();else if(a==='mcq'||a==='mock'||a==='past')toolRoute(a);else if(a==='books')go('books',true);
-      else if(a==='asfad')go('asf',true);else if(a==='daily'){try{window.__setQMode&&window.__setQMode('');window.startDaily()}catch(x){}}}}
+      else if(a==='asfad')go('asf',true);else if(a==='daily'){try{window.__setQMode&&window.__setQMode('');var cs=['pma','tcc','asf'].filter(function(c){return cst(c).has});if(!cs.length)cs=['pma','tcc','asf'];var pl={},bs=Math.floor(25/cs.length),rm=25-bs*cs.length;cs.forEach(function(c,i){pl[c]=bs+(i<rm?1:0)});(window.startDailyMix||window.startDaily)(pl)}catch(x){try{window.startDaily()}catch(y){}}}}}
   /* ---- Courses tab ---- */
   function srchIndex(){var I=[];CATS.forEach(function(k){var c=INV[k];I.push({t:c.n,s:'Course category',k:'cat',r:k,w:(c.n+' '+k).toLowerCase()});c.open.forEach(function(o){var w=(o[1]+' '+o[2]+' '+c.n+' '+(o[4]==='pma'?'pma pakistan military academy long course army':o[4]==='tcc'?'tcc technical cadet course army fsc':'asf airports security force corporal asi inspector ad assistant director fpsc other')).toLowerCase();I.push({t:o[1],s:o[2],k:'open',r:o[0],ic:o[3],cid:o[4],w:w})});c.soon.forEach(function(o){I.push({t:o[0],s:c.n+' · Coming soon',k:'soon',r:'soon',ic:o[1],w:(o[0]+' '+c.n).toLowerCase()})})});I.push({t:'ISSB Preparation',s:'Course category',k:'cat',r:'issbc',w:'issb inter services selection board psychologist psychological gto interview wat srt sct essay officer'});return I}
   function crsBody(){var q=CRQ.trim().toLowerCase();
@@ -3577,6 +3577,14 @@ html.dark #srchModal .it .a{color:#6ee7b7}
     if(left>0){var rest=[];Object.keys(B).forEach(function(b){rest=rest.concat(B[b])});out=out.concat(pick(rest,left,r))}  /* a subject that is locked for this person: fill with other subjects */
     return pick(out,out.length,r)}  /* mix the order */
   window.startDaily=function(){var t=today(),r=rng(seedOf('asadullah-'+t));launch('CUS-daily',"Today's Daily Challenge",'25 fresh MCQs for '+t+', mixed from every subject: Verbal, Non Verbal, English, Islamiat, Pakistan Studies, Science, Current Affairs and General Knowledge. Finish it to keep your streak going.',dailySet(r))};
+  /* Daily Challenge across the student's courses: plan = {pma:n,tcc:n,asf:n}. PMA/TCC from the existing buckets, ASF from the verified ASF bank. No duplicate stems; shortfalls are filled from PMA. */
+  window.startDailyMix=function(plan){var t=today(),r=rng(seedOf('asadullah-'+t)),save=window.__qMode,out=[],seen={},TOTAL=25;
+    function add(qs){qs.forEach(function(q){var k=String(q.question||'').trim().toLowerCase();if(!k||seen[k]||out.length>=TOTAL)return;seen[k]=1;out.push(q)})}
+    function fin(){window.__qMode=save;if(out.length<TOTAL){window.__qMode='';var more=dailySet(r);window.__qMode=save;add(more)}
+      var courses=['pma','tcc','asf'].filter(function(c){return plan[c]}).map(function(c){return {pma:'PMA',tcc:'TCC',asf:'ASF'}[c]}).join(', ');
+      launch('CUS-daily',"Today's Daily Challenge",'25 fresh verified MCQs for '+t+(courses?' from your courses ('+courses+')':'')+'. Finish it to keep your streak going.',pick(out,out.length,r))}
+    ['pma','tcc'].forEach(function(c){if(!plan[c])return;window.__qMode=c==='tcc'?'tcc':'';var set=dailySet(r);add(pick(set,Math.min(plan[c],set.length),r))});window.__qMode=save;
+    if(plan.asf&&window.__asfDaily){window.__asfDaily(plan.asf,function(){return r()}).then(function(a){add(a);fin()}).catch(function(){fin()})}else fin()};
   window.startSaved=function(){var q=Object.keys(bms()).map(function(k){return bms()[k]});launch('CUS-saved','Saved Questions ('+q.length+')','Your starred questions in one test.',q)};
   window.startMistakes=function(){var w=wrs(),q=Object.keys(w).map(function(k){return w[k]}).slice(-50);launch('CUS-mist','Mistakes Practice ('+q.length+')','Questions you answered wrong before. Answer them correctly to remove them from this list.',q)};
   /* ---------- search ---------- */
@@ -7169,6 +7177,11 @@ html:has(#asfHost.cmp) #hiName{display:none!important}
     else if(t.hasAttribute('data-ick')){var c=LS('asf_ick',{});if(t.checked)c[t.getAttribute('data-ick')]=1;else delete c[t.getAttribute('data-ick')];SV('asf_ick',c);interviewPage()}}
   window.__asfqBack=function(){if(S){if(S.done){leave()}else if(S.exam&&S.cfg.save){persist();if(confirm('Leave the test? Your progress is saved. You can resume or discard it from the Mock Tests page.'))leave()}else if(confirm('Leave this test? Your answers in this test will be lost.'))leave();return true}
     if(PG==='asfq'&&(SUBJ||TOPIC)){if(TOPIC)TOPIC=null;else SUBJ=null;go('asfq');return true}if(PG==='asfp'&&PAPER){PAPER=null;PAPER_VIEW=false;go('asfp');return true}if(PG==='asfi'&&(INT||IBODY)){INT=null;IBODY=null;go('asfi');return true}return false};
+  /* Daily Challenge feed: n verified, active ASF questions (no blank stems, no missing options, no unresolved conflicts, no repeated stems), spread over subjects. rnd() -> [0,1). Returns engine-format questions. */
+  window.__asfDaily=function(n,rnd){return window.__lzGet('asfq','eea8b3ea7945').then(function(d){var seen={},by={},keys=[];(d.pool||[]).forEach(function(q){if(q.act===0||!q.q||!q.o||q.o.length<2||typeof q.a!=='number'||q.o[q.a]==null||q.o.some(function(x){return !String(x||'').trim()}))return;var id=String(q.q).trim().toLowerCase();if(seen[id])return;seen[id]=1;(by[q.s]=by[q.s]||[]).push(q)});
+      Object.keys(by).forEach(function(k){var a=by[k];for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}keys.push(k)});
+      var out=[];while(out.length<n&&keys.length){keys=keys.filter(function(k){return by[k].length});for(var i=0;i<keys.length&&out.length<n;i++){var q=by[keys[i]].pop();out.push({id:q.id,question:q.q,options:q.o.slice(),correct:q.a,facts:'ASF preparation question \u00B7 source: '+(q.src||'verified source')})}}
+      return out})};
   window.__asfRender=function(el,pg){H=el;PG=pg||'asfw';SUBJ=null;TOPIC=null;PAPER=null;INT=null;IBODY=null;S=null;if(PEND&&PG==='asfq'){SUBJ=PEND}PEND=null;el.innerHTML='<div class="asq"><p class="asqs" style="text-align:center;padding:40px 0">Loading ASF data…</p></div>';
     var go2=function(){go(PG);if(!el.__asq){el.__asq=1;el.addEventListener('click',onclick);el.addEventListener('change',onchange)}};
     window.__lzGet('asfq','eea8b3ea7945').then(function(d){DATA=d;window.__lzGet('covers','68489040ca07').then(function(c){COVERS=c;go2()}).catch(function(){go2()})}).catch(function(){el.innerHTML='<div class="asq"><div class="asqn">Could not load the ASF data. Check your internet and try again.</div></div>'})};
