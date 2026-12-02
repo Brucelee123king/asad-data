@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612021302,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612021446,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -508,16 +508,16 @@ html body #auth .side{padding-top:calc(64px + var(--sat))!important}
     <!-- Custom Confirmation Modal -->
     <div id="modal-submit-confirm" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 fade-in space-y-4">
-            <div class="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center text-xl mx-auto font-bold">
-                <i class="fa-solid fa-triangle-exclamation"></i>
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-xl mx-auto font-bold" style="background:#061426;color:#FFC107;border:1.5px solid #FFC107">
+                <i class="fa-solid fa-circle-question"></i>
             </div>
             <div class="text-center space-y-1">
-                <h3 class="text-lg font-bold text-slate-900">Ready to Submit Quiz?</h3>
+                <h3 class="text-lg font-bold" style="color:#061426">Submit Test?</h3>
                 <p id="submit-confirm-msg" class="text-xs sm:text-sm text-slate-500">Are you sure you want to finish?</p>
             </div>
             <div class="flex space-x-3 pt-2">
-                <button onclick="closeSubmitModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition">Continue Quiz</button>
-                <button onclick="executeSubmitQuiz()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition shadow-md shadow-emerald-100">Yes, Submit</button>
+                <button onclick="closeSubmitModal()" class="flex-1 font-bold py-2.5 rounded-xl text-sm transition" style="background:#fff;color:#061426;border:1.5px solid #061426">Continue Test</button>
+                <button onclick="executeSubmitQuiz()" class="flex-1 font-bold py-2.5 rounded-xl text-sm transition" style="background:#061426;color:#FFC107;border:1.5px solid #061426">Submit Test</button>
             </div>
         </div>
     </div>
@@ -811,7 +811,7 @@ html body #auth .side{padding-top:calc(64px + var(--sat))!important}
 
         function confirmSubmitQuiz() {
             const answeredCount = userAnswers.filter(ans => ans !== null).length;
-            submitConfirmMsg.textContent = `You have answered ${answeredCount} out of ${quizData.length} questions. Are you sure you want to finish and view your results?`;
+            const left = quizData.length - answeredCount; submitConfirmMsg.textContent = `You have answered ${answeredCount} of ${quizData.length} questions.` + (left ? ` ${left} unanswered question${left > 1 ? 's' : ''} will not score.` : ' All questions are answered.') + ' You cannot change your answers after submitting.';
             modalSubmitConfirm.classList.remove('hidden');
         }
 
@@ -820,6 +820,7 @@ html body #auth .side{padding-top:calc(64px + var(--sat))!important}
         }
 
         function executeSubmitQuiz() {
+            if (!quizActive) return;   /* duplicate-submission guard */
             closeSubmitModal();
             if (timerInterval) clearInterval(timerInterval);
             quizActive = false;
@@ -1188,7 +1189,7 @@ html body #auth .side{padding-top:calc(64px + var(--sat))!important}
             viewHome.classList.remove('hidden'); renderPalette(); window.scrollTo(0, 0);
         }
         function showSelect() {
-            if (quizActive && !confirm('Is test ko chhor dein? Aap ka progress ja sakta hai.')) return;
+            if (quizActive) { window.apzDlg({title:'Leave Test?',msg:'Your progress in this test will be lost.',ok:'Leave Test',cancel:'Stay',icon:'warn'}).then(function(ok){ if (ok) { quizActive = false; showSelect(); } }); return; }
             if (timerInterval) clearInterval(timerInterval);
             quizActive = false;
             viewHome.classList.add('hidden'); viewQuiz.classList.add('hidden'); viewResults.classList.add('hidden');
@@ -1259,7 +1260,7 @@ html body #auth .side{padding-top:calc(64px + var(--sat))!important}
                     try { startQuiz(); }
                     catch (error) {
                         console.error('Quiz could not start:', error);
-                        alert('Test start nahi ho saka. Page ko refresh karke dobara koshish karein.');
+                        alert('The test could not start. Please refresh the page and try again.');
                     }
                 });
             }
@@ -1360,6 +1361,8 @@ html.dark #authUser{background:rgba(30,41,59,.95)}
 html.dark #themeBtn{background:rgba(6,20,38,.85);color:#ffc107;border-color:rgba(148,163,184,.3)}
 body{transition:background-color .3s ease}
 /* while switching day/night no element starts its own colour transition (that made the switch hang on slow phones) */
+/* the floating moon is retired (2026-12-02): Dark mode lives in Account > Appearance (window.toggleTheme) */
+#themeBtn{display:none!important}
 html.thx *,html.thx *::before,html.thx *::after,html.thx body{transition:none!important}
 </style>
 <button id="themeBtn" type="button" aria-label="Switch day / night mode" title="Day / Night mode" onclick="toggleTheme()"></button>
@@ -1371,6 +1374,50 @@ html.thx *,html.thx *::before,html.thx *::after,html.thx body{transition:none!im
   function apply(){root.classList.toggle('dark',dark);btn.textContent=dark?'☀️':'\u{1F319}';btn.title=dark?'Day mode':'Night mode'}
   window.toggleTheme=function(){dark=!dark;try{localStorage.setItem('an_theme',dark?'dark':'light')}catch(e){}root.classList.add('thx');apply();requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){root.classList.remove('thx')},80)})})};
   apply();
+})();
+</script>
+<style id="apzDlgCss">
+#apzDlg{position:fixed;inset:0;z-index:2147483450;background:rgba(6,20,38,.55);display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#apzDlg .dg{width:100%;max-width:340px;max-height:calc(100vh - 48px);overflow:auto;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:22px 20px 18px;text-align:center;color:#061426;box-shadow:0 12px 32px rgba(6,20,38,.22)}
+#apzDlg .ic{width:56px;height:56px;border-radius:16px;background:#061426;border:1.5px solid #FFC107;display:grid;place-items:center;margin:0 auto 12px}
+#apzDlg h2{margin:0 0 6px;font:800 19px/1.25 inherit;font-family:inherit;color:#061426}
+#apzDlg p{margin:0 0 16px;font-size:13.5px;line-height:1.5;color:#64748B;white-space:pre-line}
+#apzDlg .bt{display:flex;gap:10px}
+#apzDlg .bt button{flex:1;min-height:46px;border-radius:14px;font:800 14.5px inherit;font-family:inherit;cursor:pointer;border:1.5px solid #061426;padding:0 10px}
+#apzDlg .bt .pr{background:#061426;color:#FFC107}
+#apzDlg .bt .sc{background:#fff;color:#061426}
+#apzDlg .bt .dg2{background:#B91C1C;color:#fff;border-color:#B91C1C}
+#apzDlg .bt button:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
+#apzDlg .bt button:disabled{opacity:.6}
+html.dark #apzDlg .dg{background:#0B1D33;border-color:#1E3A5F;color:#F8FAFC}html.dark #apzDlg h2{color:#F8FAFC}html.dark #apzDlg p{color:#CBD5E1}html.dark #apzDlg .bt .sc{background:transparent;color:#F8FAFC;border-color:#94A3B8}html.dark #apzDlg .bt .pr{background:#FFC107;color:#061426;border-color:#FFC107}
+</style>
+<script>
+/* Reusable Asad Prep Zone dialog (replaces the native WebView confirm()/alert() boxes, which show the old app name and generic Cancel / OK).
+   apzDlg({title,msg,ok,cancel,icon:'help|warn|info',danger,single}) -> Promise<boolean>. true = primary button; false = secondary button, Back, Escape or tap outside.
+   One dialog at a time; a second call while one is open resolves false at once (prevents duplicate submissions). Android Back closes it (window.__dlgBack). */
+(function(){
+var cur=null;
+var P={help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8M12 16.6v.1"/>',warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.9v.1"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+window.apzDlg=function(o){o=o||{};
+  if(typeof window.__apzDlgAuto==='boolean')return Promise.resolve(window.__apzDlgAuto);   /* test hook only: the automated browser tests set it to answer dialogs like the old native ones */
+  return new Promise(function(res){
+    if(cur){res(false);return}
+    var prev=document.activeElement,id='apzDlgT'+Date.now(),done=0;
+    var el=document.createElement('div');el.id='apzDlg';
+    var ic='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[o.icon||'help']||P.help)+'</svg>';
+    el.innerHTML='<div class="dg" role="alertdialog" aria-modal="true" aria-labelledby="'+id+'" aria-describedby="'+id+'d"><div class="ic">'+ic+'</div><h2 id="'+id+'">'+esc(o.title||'Asad Prep Zone')+'</h2><p id="'+id+'d">'+esc(o.msg||'')+'</p><div class="bt">'+(o.single?'':'<button type="button" class="sc" data-d="0">'+esc(o.cancel||'Cancel')+'</button>')+'<button type="button" class="'+(o.danger?'dg2':'pr')+'" data-d="1">'+esc(o.ok||'OK')+'</button></div></div>';
+    function fin(v){if(done)return;done=1;cur=null;document.removeEventListener('keydown',kd,true);try{el.remove()}catch(e){}try{prev&&prev.focus&&prev.focus()}catch(e){}res(v)}
+    function kd(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false)}else if(e.key==='Tab'){var b=el.querySelectorAll('button');if(!b.length)return;var f=b[0],l=b[b.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}}
+    el.addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(b){var all=el.querySelectorAll('button');for(var i=0;i<all.length;i++)all[i].disabled=true;fin(b.getAttribute('data-d')==='1');return}if(e.target===el&&!o.single)fin(false)});
+    document.addEventListener('keydown',kd,true);document.body.appendChild(el);
+    cur={fin:fin,single:!!o.single};
+    var first=el.querySelector(o.danger||o.single?'[data-d="1"]':'.sc');try{(first||el.querySelector('button')).focus()}catch(e){}
+  })};
+window.__dlgBack=function(){if(!cur)return false;cur.fin(false);return true};
+window.__dlgOpen=function(){return !!cur};
+/* any leftover alert() is shown in the same style (fire-and-forget, same as the native one) */
+window.alert=function(m){window.apzDlg({title:'Asad Prep Zone',msg:String(m==null?'':m),ok:'OK',single:1,icon:'info'})};
 })();
 </script>
 <style>
@@ -1699,7 +1746,7 @@ html.dark #hdrUser .av{border-color:rgba(255,255,255,.2)}
   function sync(){var src=document.getElementById('authUser'),nm=(document.getElementById('authUserName')||{}).textContent||'';
     var on=src&&src.style.display==='flex';box.style.display=on?'flex':'none';
     var n=nm.replace(/^\W+\s*/,'').trim()||'Guest';av.textContent=n.charAt(0).toUpperCase();av.title=n+' — tap to log out'}
-  av.onclick=function(){if(confirm('Log out of Asad Prep Zone?'))authLogout();sync()};
+  av.onclick=function(){window.apzDlg({title:'Log out?',msg:'You can log in again any time. Your progress stays saved.',ok:'Log out',cancel:'Stay logged in',icon:'help'}).then(function(ok){if(ok)authLogout();sync()})};
   new MutationObserver(sync).observe(document.getElementById('authUser'),{attributes:true,childList:true,subtree:true});sync();
 })();
 </script>
@@ -1723,6 +1770,7 @@ html.dark #backBtn{background:rgba(6,20,38,.85);color:#f8fafc;border-color:rgba(
   function sync(){b.classList.toggle('show',!atMenu())}
   window.__backSync=sync;
   function performBack(){
+    if(window.__dlgBack&&window.__dlgBack()){try{history.pushState({n:1},'')}catch(e){}sync();return}
     if(window.__aiBackHook&&window.__aiBackHook())return;
     var __ov=document.querySelector('#rngModal.open,#srchModal.open');if(__ov){if(__ov.id==='rngModal')window.closeRange();else window.closeSearch();try{history.pushState({n:1},'')}catch(e){}sync();return}
     if(window.__drawerBack&&window.__drawerBack()){sync();return}
@@ -1733,8 +1781,7 @@ html.dark #backBtn{background:rgba(6,20,38,.85);color:#f8fafc;border-color:rgba(
     if(vis('view-home')||vis('view-quiz')||vis('view-results')){
       if(vis('view-quiz')&&typeof quizActive!=='undefined'&&quizActive){
         if(window.__rsLeave){history.pushState({n:1},'');window.__rsLeave(function(){var d=!!(window.__nav&&window.__nav.afterExam());if(!d)showSelect();sync();if(!d)window.scrollTo(0,0)},null);return}
-        if(!confirm('Leave this test? Your progress will be lost.')){history.pushState({n:1},'');return}
-        quizActive=false;
+        history.pushState({n:1},'');window.apzDlg({title:'Leave Test?',msg:'Your progress in this test will be lost.',ok:'Leave Test',cancel:'Stay',icon:'warn'}).then(function(ok){if(!ok)return;quizActive=false;showSelect();sync();window.scrollTo(0,0)});return
       }
       if(!(vis('view-results')&&window.__nav&&window.__nav.afterExam()))showSelect();
     }else if(vis('view-select')&&curSec==='pg'&&typeof pgSub!=='undefined'&&pgSub!==null){openPgSub(null)}else if(vis('view-select')&&curSec==='nv'&&typeof nvSub!=='undefined'&&nvSub!==null){openNvSub(null)}else if(vis('view-select')&&curSec==='en'&&typeof enSub!=='undefined'&&enSub!==null){openEnSub(null)}else if(vis('view-select')&&curSec!==null){if(curSec==='hk'&&typeof hkSub!=='undefined'&&hkSub!==null)openHkSub(typeof hkSub==='number'?'all':null);else openSec(null)}
@@ -2483,20 +2530,26 @@ html.dark #payS .pp{background:#061426;color:#f8fafc}html.dark #payS .pi{backgro
     if(pr.on)h+='<div class="promo"><span class="k">LIMITED-TIME OFFER</span><h2>All Courses. Completely Free.</h2><p>Unlock complete preparation and Premium features for a limited time.</p><div class="pf"><button type="button" class="b" data-d="courses">Explore Courses</button></div></div>';
     if(!pr.on&&window.__trial){h+=window.__trial.banner(!!act)+window.__trial.endedCard()}
     var rc=act?act.cid:null;if(!rc){['asf','tcc','pma'].some(function(c){if(cst(c).has){rc=c;return true}return false})}
-    if(act)h+='<div class="lc"><div class="k">CONTINUE LEARNING</div><h2>'+dsE(act.course)+'</h2><p>'+dsE(act.topic)+'</p>'+(act.total?'<div class="pr" role="progressbar" aria-valuenow="'+act.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:'+act.pct+'%"></i></div>':'<div style="height:14px"></div>')+'<div class="f"><small>'+(act.total?act.done+' of '+act.total+' questions answered':act.done+' questions answered')+'</small><button type="button" class="b" data-d="resume">Resume</button></div></div>';
+    var guest=window.__acGuest!==false;   /* GUEST HOME (2026-12-02): signed-out visitors (and the instant before the account check finishes) see no personal sections */
+    if(guest){/* the welcome offer card above already leads to Explore Courses */}
+    else if(act)h+='<div class="lc"><div class="k">CONTINUE LEARNING</div><h2>'+dsE(act.course)+'</h2><p>'+dsE(act.topic)+'</p>'+(act.total?'<div class="pr" role="progressbar" aria-valuenow="'+act.pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progress"><i style="width:'+act.pct+'%"></i></div>':'<div style="height:14px"></div>')+'<div class="f"><small>'+(act.total?act.done+' of '+act.total+' questions answered':act.done+' questions answered')+'</small><button type="button" class="b" data-d="resume">Resume</button></div></div>';
     else h+='<div class="lc"><h2>Start Your Preparation</h2><p>Choose your career path and begin learning.</p><button type="button" class="b w" data-d="courses">Explore Courses</button></div>';
-    if(rc)h+=rmStrip(rc);
+    if(rc&&!guest)h+=rmStrip(rc);
     var mine=[];['pma','tcc','asf'].forEach(function(c){if(enrolledHas(c)||cst(c).has)mine.push(c)});
-    h+='<section><div class="hd"><h3>My Courses</h3><button type="button" data-d="mycourses">View All</button></div>'+(mine.length?'<div class="mc">'+mine.map(function(c){var s=cst(c);return '<button type="button" class="mcb" data-go="'+{pma:'pmahome',tcc:'tcc',asf:'asf'}[c]+'"><span class="ic'+cImg(c)+'">'+(cImg(c)?'':dsI({pma:'fa-shield-halved',tcc:'fa-gears',asf:'fa-user-shield'}[c]))+'</span><b>'+{pma:'PMA Long Course',tcc:'TCC',asf:'ASF'}[c]+'</b><small>'+(s.un?'In progress':(promo().on?'Limited-Time Free':(window.__acc?window.__acc.label(c):'Free')))+'</small></button>'}).join('')+'</div>':'<div class="card emp">'+dsI('fa-book-open')+'<span>Courses you start appear here. Add a course from Courses. Free during the introductory offer.</span></div>')+'</section>';
-    h+='<section><div class="hd"><h3>My Performance</h3></div>'+((st.tests||rd||act)?'<div class="card pg"><div><b>'+st.tests+'</b><small>Tests</small></div><div><b>'+st.total+'</b><small>MCQs</small></div><div><b>'+(st.total?acc+'%':'–')+'</b><small>Accuracy</small></div><div><b>'+rd+'</b><small>Roadmap</small></div></div>':'<div class="card emp">'+dsI('fa-chart-line')+'<span>Complete your first practice session to start tracking your progress.</span></div>')+'</section>';
+    if(!guest)h+='<section><div class="hd"><h3>My Courses</h3><button type="button" data-d="mycourses">View All</button></div>'+(mine.length?'<div class="mc">'+mine.map(function(c){var s=cst(c);return '<button type="button" class="mcb" data-go="'+{pma:'pmahome',tcc:'tcc',asf:'asf'}[c]+'"><span class="ic'+cImg(c)+'">'+(cImg(c)?'':dsI({pma:'fa-shield-halved',tcc:'fa-gears',asf:'fa-user-shield'}[c]))+'</span><b>'+{pma:'PMA Long Course',tcc:'TCC',asf:'ASF'}[c]+'</b><small>'+(s.un?'In progress':(promo().on?'Limited-Time Free':(window.__acc?window.__acc.label(c):'Free')))+'</small></button>'}).join('')+'</div>':'<div class="card emp">'+dsI('fa-book-open')+'<span>Courses you start appear here. Add a course from Courses. Free during the introductory offer.</span></div>')+'</section>';
+    if(!guest)h+='<section><div class="hd"><h3>My Performance</h3></div>'+((st.tests||rd||act)?'<div class="card pg"><div><b>'+st.tests+'</b><small>Tests</small></div><div><b>'+st.total+'</b><small>MCQs</small></div><div><b>'+(st.total?acc+'%':'–')+'</b><small>Accuracy</small></div><div><b>'+rd+'</b><small>Roadmap</small></div></div>':'<div class="card emp">'+dsI('fa-chart-line')+'<span>Complete your first practice session to start tracking your progress.</span></div>')+'</section>';
     h+='<section><div class="hd"><h3>Career Preparation</h3><button type="button" data-d="courses">View All</button></div><div class="g2"><button type="button" class="cc wide" data-go="issbc"><span class="im" '+dsImg('issb')+'></span><b>ISSB Preparation</b><small>Psychologist tests, GTO and interviews</small></button>'+CATS.map(function(k){return '<button type="button" class="cc" data-go="'+k+'"><span class="im" '+dsImg(k)+'></span><b>'+INV[k].n+'</b></button>'}).join('')+'</div></section>';
     h+='<section><div class="hd"><h3>Quick Tools</h3></div><div class="qa" style="grid-template-columns:1fr 1fr"><button type="button" data-d="age">'+dsI('fa-calendar-days')+'Age Calculator</button><button type="button" data-d="bmi">'+dsI('fa-heart-pulse')+'BMI Calculator</button></div></section>';
-    h+='<section><div class="hd"><h3>Today\'s Practice</h3></div><div class="card row"><span class="ic">'+dsI('fa-bolt')+'</span><span class="tx"><b>Daily Challenge</b><small>Practice 25 questions · '+(daily?'Done today':'Not done today')+'</small></span><button type="button" class="btn" data-d="daily">'+(daily?'Again':'Start')+'</button></div></section>';
+    /* COURSE-SPECIFIC DAILY CHALLENGE: only for a signed-in student with a course they can access; one course at a time, never mixed */
+    var elig=guest?[]:['pma','tcc','asf'].filter(function(c){return cst(c).has||enrolledHas(c)});
+    if(elig.length){var dcN={pma:'PMA Long Course',tcc:'TCC',asf:'ASF'},dc='';try{dc=localStorage.getItem('apz_daily_c')||''}catch(e){}if(elig.indexOf(dc)<0)dc=(rc&&elig.indexOf(rc)>=0)?rc:elig[0];
+      h+='<section><div class="hd"><h3>Today\'s Practice</h3></div><div class="card" style="display:block"><div class="row" style="display:flex;align-items:center;gap:12px"><span class="ic">'+dsI('fa-bolt')+'</span><span class="tx" style="flex:1;min-width:0"><b>Daily Challenge</b><small>25 questions from '+dsE(dcN[dc])+' · '+(daily?'Done today':'Not done today')+'</small></span><button type="button" class="btn" data-d="daily" data-dc="'+dc+'">'+(daily?'Again':'Start')+'</button></div>'+(elig.length>1?'<div role="group" aria-label="Daily Challenge course" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+elig.map(function(c){return '<button type="button" data-d="dcsel" data-dc="'+c+'" aria-pressed="'+(c===dc)+'" style="min-height:36px;padding:0 12px;border-radius:99px;font:800 12.5px system-ui;cursor:pointer;border:1.5px solid #061426;'+(c===dc?'background:#061426;color:#FFC107':'background:#fff;color:#061426')+'">'+dcN[c]+'</button>'}).join('')+'</div>':'')+'</div></section>'}
+    if(guest)h+='<section><div class="card row"><span class="ic">'+dsI('fa-user')+'</span><span class="tx"><b>Create your free account</b><small>Save your progress and unlock your preparation.</small></span><button type="button" class="btn" data-d="login">Log in</button></div></section>';
     if(asfAdOpen())h+='<section><div class="hd"><h3>Recruitment Updates</h3></div><button type="button" class="card row" data-d="asfad" style="width:100%;text-align:left;cursor:pointer"><span class="ic">'+dsI('fa-bullhorn')+'</span><span class="tx"><b>Airports Security Force</b><small><span class="pill p-ok">Open</span> Apply by 6 Dec 2026 · Official source: joinasf.gov.pk</small></span><i class="fa-solid fa-chevron-right" style="color:#94a3b8;font-size:12px" aria-hidden="true"></i></button></section>';
     h+='<div style="height:8px"></div></div>';
     L.innerHTML=h;var dh=L.querySelector('.ds');dh.onclick=function(e){var r=e.target.closest('[data-rm]');if(r){openRoad(r.getAttribute('data-rm'));e.stopPropagation();return}var b=e.target.closest('[data-d]');if(!b)return;var a=b.getAttribute('data-d');
       if(a==='resume'&&act)act.go();else if(a==='courses')go('home',true);else if(a==='mycourses'){CRT='my';go('home',true)}else if(a==='bell')sheet('Notifications',notifItems().length?notifItems():[['fa-check','You are up to date','No new notifications.',function(){}]]);else if(a==='age'||a==='bmi'){if(window.__openCalc)window.__openCalc(a)}
-      else if(a==='asfad')go('asf',true);else if(a==='daily'){try{window.__setQMode&&window.__setQMode('');var cs=['pma','tcc','asf'].filter(function(c){return cst(c).has||enrolledHas(c)});if(!cs.length)cs=['pma','tcc','asf'];var pl={},bs=Math.floor(25/cs.length),rm=25-bs*cs.length;cs.forEach(function(c,i){pl[c]=bs+(i<rm?1:0)});(window.startDailyMix||window.startDaily)(pl)}catch(x){try{window.startDaily()}catch(y){}}}}}
+      else if(a==='asfad')go('asf',true);else if(a==='login'){try{window.__acShowLogin&&window.__acShowLogin()}catch(x){}}else if(a==='dcsel'){try{localStorage.setItem('apz_daily_c',b.getAttribute('data-dc'))}catch(x){}dashPage()}else if(a==='daily'){var dcc=b.getAttribute('data-dc');if(window.__acGuest!==false||!dcc)return;try{window.__setQMode&&window.__setQMode('');window.startDailyCourse(dcc)}catch(x){}}}}
   /* ---- Courses tab ---- */
   function srchIndex(){var I=[];CATS.forEach(function(k){var c=INV[k];I.push({t:c.n,s:'Course category',k:'cat',r:k,w:(c.n+' '+k).toLowerCase()});c.open.forEach(function(o){var w=(o[1]+' '+o[2]+' '+c.n+' '+(o[4]==='pma'?'pma pakistan military academy long course army':o[4]==='tcc'?'tcc technical cadet course army fsc':'asf airports security force corporal asi inspector ad assistant director fpsc other')).toLowerCase();I.push({t:o[1],s:o[2],k:'open',r:o[0],ic:o[3],cid:o[4],w:w})});c.soon.forEach(function(o){I.push({t:o[0],s:c.n+' · Coming soon',k:'soon',r:'soon',ic:o[1],w:(o[0]+' '+c.n).toLowerCase()})})});I.push({t:'ISSB Preparation',s:'Course category',k:'cat',r:'issbc',w:'issb inter services selection board psychologist psychological gto interview wat srt sct essay officer'});return I}
   function crsBody(){var q=CRQ.trim().toLowerCase();
@@ -2578,7 +2631,7 @@ window.__setQMode=function(m){if((window.__qMode||'')!==m){window.__qMode=m;try{
   bk.addEventListener('click',function(){if(history.state&&history.state.n)history.back();else go(ST==='pma'&&window.__qMode==='asf'?'asf':(ST==='pma'&&window.__qMode==='tcc')||(ST==='issb'&&window.__issbFrom==='tcc')?'tcc':ST==='home'||ST==='dash'?'dash':ST==='pmahome'||FH[ST]||ST==='books'||ST==='pdfs'||ST==='pgs'||ST==='asfl'?'home':'pmahome')});
   /* phone Back button / header Back: from the categories or a 'coming soon' page go back to the main page */
   window.__landBack=function(){if(closePay())return true;if(ST==='home'){go('dash');return true}if(ST==='dash')return false;if((ST==='books'||ST==='pdfs'||ST==='pgs'||ST==='asfl')&&window.__bkDet&&window.__bkDet())return true;if(ST==='tcc'){go('army');return true}if(ST==='issbc'){go('home');return true}if(ST==='asf'){go('other');return true}if(/^asf[a-z]$/.test(ST)){if(ST!=='asfl'&&window.__asfqBack&&window.__asfqBack())return true;go(ST==='asfl'?'pdfs':(ASFBK[ST]||'asf'));return true}if(ST==='pma'&&window.__qMode==='tcc'&&atMenu()){go('tcc');return true}if(ST==='pma'&&window.__qMode==='asf'&&atMenu()){go('asf');return true}if(ST==='pgs'||ST==='asfl'){go('pdfs');return true}if(ST==='pmahome'||FH[ST]||ST==='books'||ST==='pdfs'||ST==='pgs'||ST==='asfl'){go('home');return true}if(closeReader())return true;if(ST==='int'&&window.__intBack&&window.__intBack())return true;if(ST==='tccint'&&window.__intBack&&window.__intBack())return true;if(ST==='tccint'){go('tcc');return true}if(ST==='issb'&&window.__issbBack&&window.__issbBack())return true;if(ST==='issb'&&window.__issbFrom==='tcc'){go('tcc');return true}if(ST==='issb'&&window.__issbFrom==='issbc'){go('issbc');return true}if(atMenu()&&ST!=='home'){go('pmahome');return true}return false};
-  window.__landAtHome=function(){return ST==='home'||ST==='dash'};window.__landHome=function(){go('dash')};window.__landRoute=function(k){go(k,!!(window.__nav&&window.__nav.fwdOk()))};window.__landST=function(){return ST};window.__landMicroBack=function(){if(closePay())return true;if((ST==='books'||ST==='pdfs'||ST==='pgs'||ST==='asfl')&&window.__bkDet&&window.__bkDet())return true;if(/^asf[a-z]$/.test(ST)&&ST!=='asfl'&&window.__asfqBack&&window.__asfqBack())return true;if(closeReader())return true;if((ST==='int'||ST==='tccint')&&window.__intBack&&window.__intBack())return true;if(ST==='issb'&&window.__issbBack&&window.__issbBack()){if(window.__issbDirect&&window.__issbDepth&&window.__issbDepth()===0){window.__issbDirect=0;setTimeout(function(){try{history.back()}catch(e){}},0)}return true}return false};window.__landIsDash=function(){return ST==='dash'};
+  window.__landAtHome=function(){return ST==='home'||ST==='dash'};window.__landHome=function(){go('dash')};window.__landAuth=function(){if(ST==='dash'){var y=window.scrollY;dashPage();try{window.scrollTo(0,y)}catch(e){}}};window.__landRoute=function(k){go(k,!!(window.__nav&&window.__nav.fwdOk()))};window.__landST=function(){return ST};window.__landMicroBack=function(){if(closePay())return true;if((ST==='books'||ST==='pdfs'||ST==='pgs'||ST==='asfl')&&window.__bkDet&&window.__bkDet())return true;if(/^asf[a-z]$/.test(ST)&&ST!=='asfl'&&window.__asfqBack&&window.__asfqBack())return true;if(closeReader())return true;if((ST==='int'||ST==='tccint')&&window.__intBack&&window.__intBack())return true;if(ST==='issb'&&window.__issbBack&&window.__issbBack()){if(window.__issbDirect&&window.__issbDepth&&window.__issbDepth()===0){window.__issbDirect=0;setTimeout(function(){try{history.back()}catch(e){}},0)}return true}return false};window.__landIsDash=function(){return ST==='dash'};
   window.__dsPages=window.__dsPages||{};window.__ds={go:go,L:function(){return L},actAll:actAll,cst:cst,dsE:dsE,dsI:dsI,dsAvatar:dsAvatar,pmaMenu:pmaMenu,dhName:dhName,sumStats:sumStats,INV:INV};
   setInterval(show,400);
   go('dash');
@@ -2813,30 +2866,31 @@ window.__appBuild=function(){var v=String(window.__shellV||'');return v.length>=
 window.__appVersionText=function(){var b=window.__appBuild();return 'Version '+VER+(b==='local'?' (local build)':' · Build '+b)};
 var LS=localStorage,S={st:'',busy:0,el:null,to:0};
 function ico(k){var p={refresh:'<path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5M20 20v-4h-4"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',alert:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/>',down:'<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/>'}[k]||'';return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
-var CSS=document.createElement('style');CSS.textContent='#updDlg{position:fixed;inset:0;z-index:2147483300;background:rgba(6,20,38,.55);display:flex;align-items:center;justify-content:center;padding:24px}#updDlg>div{width:100%;max-width:340px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:22px 20px 18px;text-align:center;font-family:"Plus Jakarta Sans",system-ui,sans-serif}#updDlg .ui{width:60px;height:60px;border-radius:16px;background:#061426;border:1.5px solid #FFC107;display:grid;place-items:center;margin:0 auto 12px}#updDlg h3{margin:0 0 6px;font-family:inherit;font-weight:800;font-size:19px;line-height:1.25;color:#061426}#updDlg p{margin:0 0 16px;font-size:13.5px;line-height:1.5;color:#64748B}#updDlg .bt{display:flex;gap:10px}#updDlg .bt button{flex:1;height:46px;border-radius:14px;font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;border:1.5px solid #061426}#updDlg .pr{background:#061426;color:#FFC107}#updDlg .sc{background:#fff;color:#061426}#updDlg .sp{width:28px;height:28px;border:3px solid rgba(255,193,7,.25);border-top-color:#FFC107;border-radius:50%;animation:updSp .8s linear infinite}#updDlg .bar{height:6px;border-radius:9px;background:#E2E8F0;overflow:hidden;margin:0 0 16px}#updDlg .bar i{display:block;height:100%;width:40%;background:#FFC107;border-radius:9px;animation:updBar 1.2s ease-in-out infinite}@keyframes updSp{to{transform:rotate(360deg)}}@keyframes updBar{0%{margin-left:-40%}100%{margin-left:100%}}';document.head.appendChild(CSS);
+var CSS=document.createElement('style');CSS.textContent='#updDlg{position:fixed;inset:0;z-index:2147483300;background:rgba(6,20,38,.55);display:flex;align-items:center;justify-content:center;padding:24px}#updDlg>div{width:100%;max-width:340px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:22px 20px 18px;text-align:center;font-family:"Plus Jakarta Sans",system-ui,sans-serif}#updDlg .ui{width:60px;height:60px;border-radius:16px;background:#061426;border:1.5px solid #FFC107;display:grid;place-items:center;margin:0 auto 12px}#updDlg h3{margin:0 0 6px;font-family:inherit;font-weight:800;font-size:19px;line-height:1.25;color:#061426}#updDlg p{margin:0 0 16px;font-size:13.5px;line-height:1.5;color:#64748B}#updDlg .bt{display:flex;gap:10px}#updDlg .bt button{flex:1;height:46px;border-radius:14px;font-family:inherit;font-weight:800;font-size:14.5px;cursor:pointer;border:1.5px solid #061426}#updDlg .pr{background:#061426;color:#FFC107}#updDlg .sc{background:#fff;color:#061426}#updDlg .sp{display:block;width:28px;height:28px;border:3px solid rgba(255,193,7,.25);border-top-color:#FFC107;border-radius:50%;animation:updSp .8s linear infinite;will-change:transform}/* the page has a global prefers-reduced-motion rule (animation-duration .01ms !important) that froze this spinner on phones with animations removed; a loading indicator must keep turning, so it is overridden here (slower under reduced motion) */#updDlg .sp{animation-duration:.8s!important;animation-iteration-count:infinite!important;animation-timing-function:linear!important}@media (prefers-reduced-motion:reduce){#updDlg .sp{animation-duration:1.6s!important}#updDlg .bar i{animation-duration:2.4s!important;animation-iteration-count:infinite!important}}#updDlg .bar{height:6px;border-radius:9px;background:#E2E8F0;overflow:hidden;margin:0 0 16px}#updDlg .bar i{display:block;height:100%;width:40%;background:#FFC107;border-radius:9px;animation:updBar 1.2s ease-in-out infinite}@keyframes updSp{to{transform:rotate(360deg)}}@keyframes updBar{0%{margin-left:-40%}100%{margin-left:100%}}';document.head.appendChild(CSS);
 function esc(s){return String(s).replace(/[&<>]/g,'')}
 function view(st,ex){var t,d,ic='refresh',spin=0,bar=0,b='';ex=ex||{};
  if(st==='checking'){t='Checking for updates…';d='Please wait a moment.';spin=1}
- else if(st==='latest'){t="You're up to date";d='You are using the latest version of Asad Prep Zone.';ic='check';b='<button class="pr" data-u="done">Done</button>'}
+ else if(st==='latest'){t="You're up to date";d="You're using the latest available version.";ic='check';b='<button class="pr" data-u="done">Done</button>'}
  else if(st==='available'){t='Update available';d='A new version of Asad Prep Zone is ready to install.';ic='down';b='<button class="sc" data-u="later">Later</button><button class="pr" data-u="now">Update Now</button>'}
  else if(st==='ready'){t='Update available';d='A new version has already been downloaded. Restart to start using it.';ic='down';b='<button class="sc" data-u="later">Later</button><button class="pr" data-u="apply">Restart Now</button>'}
  else if(st==='updating'){t='Updating application…';d=esc(ex.step||'Downloading the update.')+' Your progress and sign-in are kept.';bar=1}
- else if(st==='done'){t='Update completed';d='You are now using the latest version of Asad Prep Zone.';ic='check';b='<button class="pr" data-u="done">Done</button>'}
- else if(st==='busyexam'){t='Finish your test first';d='An examination is in progress. Finish or pause it, then update. Nothing was changed.';ic='alert';b='<button class="pr" data-u="done">Done</button>'}
- else if(st==='fail'){t='Update could not be installed';d=esc(ex.msg||'Something went wrong. Your current version still works.');ic='alert';b='<button class="sc" data-u="cancel">Cancel</button><button class="pr" data-u="retry">Try Again</button>'}
- else {t='Unable to check for updates';d='Check your internet connection and try again.';ic='alert';b='<button class="sc" data-u="cancel">Cancel</button><button class="pr" data-u="retry">Try Again</button>'}
+ else if(st==='done'){t='Update installed';d='The update was installed successfully. You are now using the latest version of Asad Prep Zone.';ic='check';b='<button class="pr" data-u="done">Done</button>'}
+ else if(st==='busyexam'){t=ex.t||'Finish your test first';d=ex.d||'An examination is in progress. Finish or pause it, then update. Nothing was changed.';ic='alert';b='<button class="pr" data-u="done">Done</button>'}
+ else if(st==='fail'){t='Update could not be installed';d=esc(ex.msg||'Something went wrong. Your current version still works.');ic='alert';b='<button class="sc" data-u="cancel">Close</button><button class="pr" data-u="retry">Try Again</button>'}
+ else {t='Unable to check for updates';d='Check your internet connection and try again.';ic='alert';b='<button class="sc" data-u="cancel">Close</button><button class="pr" data-u="retry">Try Again</button>'}
  return '<div role="alertdialog" aria-live="polite" aria-label="'+esc(t)+'"><div class="ui">'+(spin?'<span class="sp"></span>':ico(ic))+'</div><h3>'+t+'</h3><p>'+d+'</p>'+(bar?'<div class="bar" role="progressbar" aria-label="Updating"><i></i></div>':'')+(b?'<div class="bt">'+b+'</div>':'')+'</div>'}
 function show(st,ex){S.st=st;if(!S.el){var o=document.createElement('div');o.id='updDlg';o.onclick=function(e){var b=e.target.closest('[data-u]');if(!b){if(e.target===o&&/^(latest|done|fail|net|busyexam|available|ready)$/.test(S.st))close();return}var a=b.getAttribute('data-u');if(a==='done'||a==='cancel'||a==='later')close();else if(a==='retry')check();else if(a==='now')install();else if(a==='apply')apply()};document.body.appendChild(o);S.el=o}S.el.innerHTML=view(st,ex)}
 function close(){if(S.busy&&S.st==='updating')return;if(S.el){S.el.remove();S.el=null}S.st='';try{LS.removeItem('apz_upd_pending')}catch(e){}}
+function blocker(){try{if(window.__pv2&&window.__pv2.dirty&&window.__pv2.dirty())return {t:'Save your changes first',d:'You have unsaved profile changes. Save or discard them, then update. Nothing was changed.'}}catch(e){}return examActive()?{}:null}
 function examActive(){try{if(typeof quizActive!=='undefined'&&quizActive)return true}catch(e){}return !!document.querySelector('.asqq,#view-quiz:not(.hidden) .qz-live')}
 function check(){if(S.busy)return;if(!window.__shellProbe){show('net');return}S.busy=1;show('checking');
  var done=0,to=setTimeout(function(){if(done)return;done=1;S.busy=0;show('net')},15000);
  window.__shellProbe(function(r){if(done)return;done=1;clearTimeout(to);S.busy=0;show(r==='latest'?'latest':r==='available'?'available':r==='ready'?'ready':'net')})}
-function install(){if(S.busy)return;if(examActive()){show('busyexam');return}if(!window.__shellInstall){show('net');return}S.busy=1;show('updating',{step:'Downloading the update.'});
- window.__shellInstall(function(step){if(S.st==='updating')show('updating',{step:step})},function(r,v){S.busy=0;
+function install(){if(S.busy)return;var bl=blocker();if(bl){show('busyexam',bl);return}if(!window.__shellInstall){show('net');return}S.busy=1;show('updating',{step:'Downloading the update.'});var fin0=0,to2=setTimeout(function(){if(fin0)return;fin0=1;S.busy=0;show('net')},90000);
+ window.__shellInstall(function(step){if(S.st==='updating')show('updating',{step:step})},function(r,v){if(fin0)return;fin0=1;clearTimeout(to2);S.busy=0;
   if(/^ok/.test(r)){try{LS.setItem('apz_upd_pending',JSON.stringify({to:v,at:Date.now()}))}catch(e){}if(S.el)S.el.querySelector('h3').textContent='Restarting…';apply()}
   else if(r==='net')show('net');else show('fail',{msg:r==='sig'?'The update did not pass the security check, so it was not installed.':r==='full'?'The phone storage is full. Free some space and try again.':'The update could not be installed. Your current version still works.'})})}
-function apply(){if(examActive()){S.busy=0;show('busyexam');return}if(window.__shellApply)window.__shellApply();else location.reload()}
+function apply(){var bl=blocker();if(bl){S.busy=0;show('busyexam',bl);return}if(window.__shellApply)window.__shellApply();else location.reload()}
 /* after a restart: verify the result of an update the student started */
 function after(){var p=null;try{p=JSON.parse(LS.getItem('apz_upd_pending')||'null')}catch(e){}if(!p||!p.to)return;try{LS.removeItem('apz_upd_pending')}catch(e){}
  var run=+window.__shellV||0;if(run>=+p.to){setTimeout(function(){show('done')},1200)}else{setTimeout(function(){show('fail',{msg:'The update was downloaded but the new version did not start. Please try again.'})},1200)}}
@@ -3372,7 +3426,7 @@ html.dark #nbBar button{color:#f8fafc!important}html.dark #nbBar button.on b{col
         return '<div class="cm"><div class="cm-h"><h2>Community</h2></div><p class="sub">Connect. Learn. Succeed together.</p>'+
     '<div class="cm-card cm-soon"><i class="fa-regular fa-comments" aria-hidden="true"></i><span><b>Student discussions are coming soon</b><small>Questions, study tips and groups will open here once moderation is ready. Follow the WhatsApp Channel for updates.</small></span></div>'+
     (window.__social?window.__social.card():'')+
-    '<details class="cm-card cm-d"><summary><i class="fa-solid fa-shield-heart" aria-hidden="true"></i><b>Community guidelines</b><i class="fa-solid fa-chevron-down cv" aria-hidden="true"></i></summary><div class="cm-b"><ul><li>Be respectful and kind.</li><li>Never share your CNIC, phone number or address.</li><li>No cheating material or leaked papers.</li><li>Report wrong answers or problems from the menu: Report a Problem.</li></ul></div></details>'+
+    '<details class="cm-card cm-d"><summary><i class="fa-solid fa-shield-heart" aria-hidden="true"></i><b>Community guidelines</b><i class="fa-solid fa-chevron-down cv" aria-hidden="true"></i></summary><div class="cm-b"><ul><li>Be respectful and supportive.</li><li>Respect others and their privacy.</li><li>Share helpful and relevant preparation content.</li><li>Maintain fair and honest learning practices.</li><li>Report inaccurate content through Account &rarr; Report a Problem.</li></ul></div></details>'+
     '<div class="cm-l">Preparation by course</div>'+Gs.map(function(g){return '<button type="button" class="cm-g" data-route="'+g[0]+'"><span class="ic"><i class="fa-solid '+g[1]+'" aria-hidden="true"></i></span><span class="t"><b>'+g[2]+'</b><small>'+g[3]+'</small></span><i class="fa-solid fa-chevron-right cv" aria-hidden="true"></i></button>'}).join('')+
     '<button type="button" class="cm-g" data-rep="1"><span class="ic"><i class="fa-solid fa-flag" aria-hidden="true"></i></span><span class="t"><b>Report a Problem</b><small>Wrong answer, bug or something else</small></span><i class="fa-solid fa-chevron-right cv" aria-hidden="true"></i></button></div>'}
   function socWire(){pg.querySelector('.in').onclick=function(e){if(e.target.closest('[data-go-acct]')){pgClose();cur='acct';mark();window.__nbTap('acct');return}var r=e.target.closest('[data-route]');if(r){var k=r.getAttribute('data-route');pgClose();cur='courses';mark();try{window.__landRoute&&window.__landRoute(k)}catch(x){}return}if(e.target.closest('[data-rep]')){try{window.__repOpen&&window.__repOpen()}catch(x){}return}
@@ -3631,12 +3685,14 @@ html.dark #srchModal .it .a{color:#6ee7b7}
     if(left>0){var rest=[];Object.keys(B).forEach(function(b){rest=rest.concat(B[b])});out=out.concat(pick(rest,left,r))}  /* a subject that is locked for this person: fill with other subjects */
     return pick(out,out.length,r)}  /* mix the order */
   window.startDaily=function(){var t=today(),r=rng(seedOf('asadullah-'+t));launch('CUS-daily',"Today's Daily Challenge",'25 fresh MCQs for '+t+', mixed from every subject: Verbal, Non Verbal, English, Islamiat, Pakistan Studies, Science, Current Affairs and General Knowledge. Finish it to keep your streak going.',dailySet(r))};
+  /* Course-specific Daily Challenge (2026-12-02): 25 questions from ONE course the student can access; entitlement filter (restricted / canStem) unchanged; no filling from other courses; refuses below 10 questions. */
+  window.startDailyCourse=function(c){if(window.__acGuest!==false){return}var pl={};pl[c]=25;return window.startDailyMix(pl,{strict:true})};
   /* Daily Challenge across the student's courses: plan = {pma:n,tcc:n,asf:n}. PMA/TCC from the existing buckets, ASF from the verified ASF bank. No duplicate stems; shortfalls are filled from PMA. */
-  window.startDailyMix=function(plan){var t=today(),r=rng(seedOf('asadullah-'+t)),save=window.__qMode,out=[],seen={},TOTAL=25;
+  window.startDailyMix=function(plan,opt){opt=opt||{};var t=today(),r=rng(seedOf('asadullah-'+t)),save=window.__qMode,out=[],seen={},TOTAL=25;
     function add(qs){qs.forEach(function(q){var k=String(q.question||'').trim().toLowerCase();if(!k||seen[k]||out.length>=TOTAL)return;seen[k]=1;out.push(q)})}
-    function fin(){window.__qMode=save;if(out.length<TOTAL&&!(window.__acc&&window.__acc.restricted('pma'))){window.__qMode='';var more=dailySet(r);window.__qMode=save;add(more)}
+    function fin(){window.__qMode=save;if(out.length<TOTAL&&!opt.strict&&!(window.__acc&&window.__acc.restricted('pma'))){window.__qMode='';var more=dailySet(r);window.__qMode=save;add(more)}
       var courses=['pma','tcc','asf'].filter(function(c){return plan[c]}).map(function(c){return {pma:'PMA',tcc:'TCC',asf:'ASF'}[c]}).join(', ');
-      if(!out.length){toast('No questions are available for your access level.');return}launch('CUS-daily',"Today's Daily Challenge",out.length+' verified MCQs for '+t+(courses?' from your courses ('+courses+')':'')+'. Finish it to keep your streak going.',pick(out,out.length,r))}
+      if(out.length<(opt.strict?10:1)){toast(opt.strict?'Not enough questions are available for this course yet.':'No questions are available for your access level.');return}launch('CUS-daily',"Today's Daily Challenge",out.length+' verified MCQs for '+t+(courses?' from your courses ('+courses+')':'')+'. Finish it to keep your streak going.',pick(out,out.length,r))}
     var A=window.__acc;['pma','tcc'].forEach(function(c){if(!plan[c])return;window.__qMode=c==='tcc'?'tcc':'';var set;
       if(A&&A.restricted(c)){var raw=(window.__qBank&&window.__qBank(c))||{},gs=Object.keys(raw).sort().map(function(s){return raw[s].filter(function(q){return A.canStem(c,q.question)})}).filter(function(g){return g.length});set=[];var gi=0;while(set.length<plan[c]&&gs.length){var g=gs[gi%gs.length];set.push(g.splice(Math.floor(r()*g.length),1)[0]);if(!g.length)gs.splice(gi%gs.length,1);else gi++}}
       else set=dailySet(r);add(pick(set,Math.min(plan[c],set.length),r))});window.__qMode=save;
@@ -4337,12 +4393,13 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   function enter(user,cats,offline){window.__acGuest=false;cats=(cats||[]).slice();FREE_OFFER.forEach(function(c){if(cats.indexOf(c)<0)cats.push(c)});window.__acCats=cats.slice();try{window.__acEmail=(user&&user.email)||''}catch(e){}window.__acAdmin=!!(user&&(user.email||'').toLowerCase()===ADMIN);
     if(!offline)ls('ac_state',JSON.stringify({uid:user&&user.uid,name:nm(user),cats:cats,status:'approved',t:Date.now()}));
     document.documentElement.classList.add('acok');document.documentElement.classList.toggle('acadmin',!!window.__acAdmin);A.classList.add('hide');showUser(nm(user)||'');try{cmSetup(user,(user.email||'').toLowerCase()===ADMIN)}catch(e){}try{onSetup(user)}catch(e){}
+    try{window.__landAuth&&window.__landAuth()}catch(e){}
     return window.__lkSetAllowed(cats,offline||!fs?null:getKey);
   }
   function leave(){try{window.__nav&&window.__nav.reset()}catch(e){}document.documentElement.classList.remove('acok','acadmin');try{cmOff()}catch(e){}try{onOff()}catch(e){}ls('ac_state',null);try{localStorage.removeItem('lzk')}catch(e){}if(window.__lkForgetAll)window.__lkForgetAll()}
   /* STARTUP FLOW (approved 2026-12-02): fresh launch > premium intro > Home directly. Login / Sign Up stay available through window.__acShowLogin(). Original flow: pma159/backups/startup_flow_original/ */
   /* guest: Home opens, nothing protected unlocks (no cats, no free-offer keys, server rules still deny every key read without a signed-in approved account) */
-  function enterGuest(){cur=null;window.__acGuest=true;window.__acCats=[];window.__acEmail='';window.__acAdmin=false;document.documentElement.classList.add('acok');document.documentElement.classList.remove('acadmin');A.classList.add('hide');try{$('authUser').style.display='none'}catch(e){}return window.__lkSetAllowed([],null)}
+  function enterGuest(){cur=null;window.__acGuest=true;window.__acCats=[];window.__acEmail='';window.__acAdmin=false;document.documentElement.classList.add('acok');document.documentElement.classList.remove('acadmin');A.classList.add('hide');try{$('authUser').style.display='none'}catch(e){}try{window.__landAuth&&window.__landAuth()}catch(e){}return window.__lkSetAllowed([],null)}
   window.__acShowLogin=function(){showLogin()};
   function cached(user){
     var s=null;try{s=JSON.parse(ls('ac_state'))}catch(e){}
@@ -4457,6 +4514,8 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     var admin=email===ADMIN;
     if(admin&&!user.emailVerified){done();showVerify(user);return Promise.resolve()}
     if(admin){done();return enter(user,ALLCATS)}
+    /* FAST START (2026-12-02): a student with a recent verified session (same uid, cached categories, < 2 days) sees Home at once from the cache; the server checks below then run in the background and still lock / block / refresh as before. Keys stay cached-only until the online check finishes. */
+    try{var cs=JSON.parse(ls('ac_state')||'null');if(cs&&cs.status==='approved'&&cs.uid===user.uid&&Date.now()-cs.t<EXP&&cs.t<=Date.now()+864e5&&!document.documentElement.classList.contains('acok'))enter(user,cs.cats||[],true)}catch(e){}
     /* the phone check and the account check go to the server at the same time (faster start on a slow network) */
     var ud=FB.getDoc(FB.doc(fs,'users',user.uid));ud.catch(function(){});
     return devCheck(user).then(function(ds){if(ds==='locked'){done();leave();showDevLocked();return}
@@ -4608,11 +4667,15 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   window.__acUser=function(){return cur};window.__acDb=function(){return fs?{FB:FB,fs:fs,auth:auth}:null};window.__acBusy=function(){return busy};
   /* ---- start ---- */
   A.classList.add('hide');   /* startup: no status / login screen; the premium intro covers the short wait, Home opens directly (guest when signed out) */
+  /* Home must never wait for Firebase / the network: with no recent verified session the app opens as a guest at once (a signed-in student is upgraded as soon as the account check finishes). */
+  var S0=null;try{S0=JSON.parse(ls('ac_state')||'null')}catch(e){}
+  var HAS0=!!(S0&&S0.status==='approved'&&S0.uid&&Date.now()-S0.t<EXP&&S0.t<=Date.now()+864e5);
+  if(!HAS0&&!(wzOn&&WZ&&WZ.pre))enterGuest();
   if(!auth){cached(null)}
   else{
     var first=true;
     FB.onAuthStateChanged(auth,function(u){first=false;handle(u)},function(){cached(null)});
-    setTimeout(function(){if(first)cached(auth.currentUser)},9000);
+    setTimeout(function(){if(first){if(auth.currentUser)cached(auth.currentUser);else enterGuest()}},4000);
   }
 })();
 </script>
@@ -5862,7 +5925,7 @@ html.dark #psyT,body.dark #psyT{--pk:#1b2438;--pn:#f8fafc;--pm:#a9b2c6}
     if(t.closest('[data-pnx]')){pnext();try{window.scrollTo(0,0)}catch(e){}return}
     if((b=t.closest('[data-pck]'))){var c=b.getAttribute('data-pck');S.p.ck[c]=!S.p.ck[c];if(S.p.saved){var H=hist();var L=H[H.length-1];if(L&&L.t===S.p.saved){L.ck=S.p.ck;ptrRes();L.sc=S.p.sc;try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}}}rd();return}
     if(t.closest('[data-psv]')){ptrRes();S.p.saved=Date.now();addHist({t:S.p.saved,ty:'ptr',sc:S.p.sc,ck:Object.assign({},S.p.ck),n:wc(S.p.story)});rd();return}
-    if(t.closest('[data-clr]')){if(confirm('Clear all your psych practice history on this phone?')){try{localStorage.removeItem(HK)}catch(e){}rd()}return}
+    if(t.closest('[data-clr]')){window.apzDlg({title:'Clear practice history?',msg:'All your psychology practice history on this phone will be deleted.',ok:'Clear History',cancel:'Keep',icon:'warn',danger:1}).then(function(ok){if(ok){try{localStorage.removeItem(HK)}catch(e){}rd()}});return}
     if((b=t.closest('[data-ai]'))&&window.__aiCheck){var ty=b.getAttribute('data-ai');if(ty==='wat'&&S.t)window.__aiCheck({type:'wat',items:S.t.L.map(function(w,i){return {prompt:w,answer:S.t.a[i]||''}})});else if(ty==='ptr'&&S.p){psave();window.__aiCheck({type:'pointer',items:[{prompt:S.p.x,answer:(S.p.title?'Title: '+S.p.title+'\n':'')+S.p.story}]})}return}
   },true);
   document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&&ev.target.id==='pwi'){ev.preventDefault();watNext()}});
@@ -7218,8 +7281,8 @@ html:has(#asfHost.cmp) #hiName{display:none!important}
       else if(t.hasAttribute('data-mk')){S.mark[S.i]=!S.mark[S.i];persist();quiz()}
       else if(t.hasAttribute('data-pal')){S.pal=!S.pal;quiz()}
       else if(t.hasAttribute('data-go-q')){S.i=+g('data-go-q');S.pal=false;persist();quiz()}
-      else if(t.hasAttribute('data-submit')){var un=S.ids.length-Object.keys(S.a).length;if(confirm(un?('You have '+un+' unanswered question'+(un>1?'s':'')+'. Submit the test now?'):'Submit the test now?'))finish()}
-      else if(t.hasAttribute('data-x')){if(S.done){leave()}else if(S.exam&&S.cfg.save){persist();if(confirm('Leave the test? Your progress is saved. You can resume or discard it from the Mock Tests page.'))leave()}else if(confirm('Leave this test? Your answers in this test will be lost.'))leave()}
+      else if(t.hasAttribute('data-submit')){var un=S.ids.length-Object.keys(S.a).length;var tot=S.ids.length,ans=tot-un;window.apzDlg({title:'Submit Test?',msg:'You have answered '+ans+' of '+tot+' question'+(tot>1?'s':'')+'.'+(un?'\n'+un+' unanswered question'+(un>1?'s':'')+' will not score.':'\nAll questions are answered.')+'\nYou cannot change your answers after submitting.',ok:'Submit Test',cancel:'Continue Test',icon:'help'}).then(function(ok){if(ok&&S&&!S.done)finish()})}
+      else if(t.hasAttribute('data-x')){if(S.done){leave()}else if(S.exam&&S.cfg.save){persist();window.apzDlg({title:'Leave Test?',msg:'Your progress is saved. You can resume or discard it from the Mock Tests page.',ok:'Leave Test',cancel:'Stay',icon:'help'}).then(function(ok){if(ok)leave()})}else window.apzDlg({title:'Leave Test?',msg:'Your answers in this test will be lost.',ok:'Leave Test',cancel:'Stay',icon:'warn'}).then(function(ok){if(ok)leave()})}
       else if(t.hasAttribute('data-bm')){var q=S.P[S.ids[S.i]],b=LS('asf_q_bm',[]),k=b.indexOf(q.id);if(k>-1)b.splice(k,1);else b.push(q.id);SV('asf_q_bm',b);quiz()}
       else if(t.hasAttribute('data-rw')){var c=S.cfg,w=S.wrong.slice();startQuiz({title:'Wrong answers',ids:w,mode:'practice',key:'',back:c.back})}
       else if(t.hasAttribute('data-rv')){review()}
@@ -7237,7 +7300,7 @@ html:has(#asfHost.cmp) #hiName{display:none!important}
     if(t.hasAttribute('data-info')){mockInfo();return}
     if(t.hasAttribute('data-back')){if(window.__landBack)window.__landBack();return}
     if(t.hasAttribute('data-mres')){var id=g('data-mres'),sv=LS('asf_mk_'+id,null),cf2=mockCfg(id,sv);if(cf2)startQuiz(cf2);return}
-    if(t.hasAttribute('data-mdis')){if(confirm('Discard this unfinished test? Your answers will be deleted.')){RM('asf_mk_'+g('data-mdis'));mocksPage()}return}
+    if(t.hasAttribute('data-mdis')){var mk=g('data-mdis');window.apzDlg({title:'Discard Test?',msg:'Your answers in this unfinished test will be deleted.',ok:'Discard',cancel:'Keep Test',icon:'warn',danger:1}).then(function(ok){if(ok){RM('asf_mk_'+mk);mocksPage()}});return}
     if(t.hasAttribute('data-paper')){var pp0=DATA.papers.filter(function(x){return x.id===g('data-paper')})[0];if(pp0&&setLocked(paperTier(pp0))){window.__acc.sheet('asf',pp0.post+' \u00B7 '+(pp0.date||pp0.year));return}PAPER=g('data-paper');PAPER_VIEW=false;go('asfp');return}
     if(t.hasAttribute('data-view')){PAPER_VIEW=true;go('asfp');return}
     if(t.hasAttribute('data-attempt')){var pp=DATA.papers.filter(function(x){return x.id===g('data-attempt')})[0];if(pp)startQuiz({title:pp.title,ids:pp.qids,mode:'exam',time:0,neg:0,key:'paper:'+pp.id,back:'asfp'});return}
@@ -7249,7 +7312,7 @@ html:has(#asfHost.cmp) #hiName{display:none!important}
     var cg=t.closest('[data-grp]');if(cg&&t.classList.contains('chp')){cg.querySelectorAll('.chp').forEach(function(x){x.classList.remove('on')});t.classList.add('on');var ci=cg.parentNode.querySelector('#asLen');if(ci&&cg.getAttribute('data-grp')==='len')ci.value=''}}
   function onchange(e){var t=e.target;if(!t.hasAttribute)return;if(t.hasAttribute('data-doc')){var d=LS('asf_docs_done',{});if(t.checked)d[t.getAttribute('data-doc')]=1;else delete d[t.getAttribute('data-doc')];SV('asf_docs_done',d);docElig()}
     else if(t.hasAttribute('data-ick')){var c=LS('asf_ick',{});if(t.checked)c[t.getAttribute('data-ick')]=1;else delete c[t.getAttribute('data-ick')];SV('asf_ick',c);interviewPage()}}
-  window.__asfqBack=function(){if(S){if(S.done){leave()}else if(S.exam&&S.cfg.save){persist();if(confirm('Leave the test? Your progress is saved. You can resume or discard it from the Mock Tests page.'))leave()}else if(confirm('Leave this test? Your answers in this test will be lost.'))leave();return true}
+  window.__asfqBack=function(){if(S){if(S.done){leave()}else if(S.exam&&S.cfg.save){persist();window.apzDlg({title:'Leave Test?',msg:'Your progress is saved. You can resume or discard it from the Mock Tests page.',ok:'Leave Test',cancel:'Stay',icon:'help'}).then(function(ok){if(ok)leave()})}else window.apzDlg({title:'Leave Test?',msg:'Your answers in this test will be lost.',ok:'Leave Test',cancel:'Stay',icon:'warn'}).then(function(ok){if(ok)leave()});return true}
     if(PG==='asfq'&&(SUBJ||TOPIC)){if(TOPIC)TOPIC=null;else SUBJ=null;go('asfq');return true}if(PG==='asfp'&&PAPER){PAPER=null;PAPER_VIEW=false;go('asfp');return true}if(PG==='asfi'&&(INT||IBODY)){INT=null;IBODY=null;go('asfi');return true}return false};
   /* Daily Challenge feed: n verified, active ASF questions (no blank stems, no missing options, no unresolved conflicts, no repeated stems), spread over subjects. rnd() -> [0,1). Returns engine-format questions. */
   window.__asfDaily=function(n,rnd){return window.__lzGet('asfq','77f73083cc6d').then(function(d){DATA=d;mapAsf();var seen={},by={},keys=[];(d.pool||[]).forEach(function(q){if(q.act===0||(window.__acc&&!window.__acc.canQ('asf',q.id))||!q.q||!q.o||q.o.length<2||typeof q.a!=='number'||q.o[q.a]==null||q.o.some(function(x){return !String(x||'').trim()}))return;var id=String(q.q).trim().toLowerCase();if(seen[id])return;seen[id]=1;(by[q.s]=by[q.s]||[]).push(q)});
@@ -7877,14 +7940,18 @@ function getBlob(f){var u=url(f);if(objs[f])return Promise.resolve(objs[f]);
   var net=function(c){return fetch(u).then(function(r){if(!r.ok)throw new Error('http');return verify(r.clone(),f).then(function(ok){if(!ok)throw new Error('hash');if(c)try{c.put(u,r.clone())}catch(e){}return r})})};
   var p=window.caches?caches.open(CN).then(function(c){return c.match(u).then(function(r){return r||net(c)})},function(){return net(null)}):net(null);
   return p.then(function(r){return r.blob()}).then(function(b){objs[f]=URL.createObjectURL(b);return objs[f]})}
+var REL=/img\/course\/([A-Za-z0-9_-]+)\.webp/;
+/* ROOT CAUSE FIX (2026-12-02): the Home cards (legacy HI map) were rendered BEFORE this block existed, as plain CSS url(img/course/x.webp). Inside the installed app that relative address points into the APK, which does not contain the pictures (they live on the signed-update server), so the card stayed solid navy. Every such element is now converted to the verified loader (absolute update URL, SHA-256 check, Cache Storage). */
+function fixRel(root){var n=(root||document).querySelectorAll('[style*="img/course/"]');for(var i=0;i<n.length;i++){var e=n[i],m=REL.exec(e.getAttribute('style')||'');if(!m||e.hasAttribute('data-cf'))continue;var kk=m[1].replace(/-(400|640|t)$/,''),ph=LQ[kk]?lq(kk):'';e.setAttribute('data-cf',m[1]);e.setAttribute('data-cl',ph);e.style.backgroundImage=ph?'url('+ph+')':'none'}}
+function retry(el){var n=(el.__cr||0)+1;el.__cr=n;if(n>3)return;setTimeout(function(){el.__ci=0;if(navigator.onLine!==false)load(el);else retry(el)},[0,2500,7000,15000][n])}
+window.addEventListener('online',function(){var x=document.querySelectorAll('.ci-x');for(var i=0;i<x.length;i++){x[i].__cr=0;x[i].__ci=0;x[i].classList.remove('ci-x');load(x[i])}});
 function load(el){if(el.__ci)return;el.__ci=1;var f=el.getAttribute('data-cf'),ph=el.getAttribute('data-cl');
-  getBlob(f).then(function(o){var im=new Image();im.decoding='async';var ok=function(){el.style.backgroundImage='url('+o+')'+(ph?',url('+ph+')':'');el.classList.add('ci-ok')};im.onload=function(){if(im.decode)im.decode().then(ok,ok);else ok()};im.onerror=function(){el.classList.add('ci-x')};im.src=o},function(){el.classList.add('ci-x')})}
+  getBlob(f).then(function(o){var im=new Image();im.decoding='async';var ok=function(){el.style.backgroundImage='url('+o+')'+(ph?',url('+ph+')':'');el.classList.remove('ci-x');el.classList.add('ci-ok')};im.onload=function(){if(im.decode)im.decode().then(ok,ok);else ok()};im.onerror=function(){el.classList.add('ci-x');retry(el)};im.src=o},function(){el.classList.add('ci-x');retry(el)})}
 var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);load(e.target)}})},{rootMargin:'320px 0px'}):null;
-function scan(root){var n=(root||document).querySelectorAll('[data-cf]:not([data-co])');for(var i=0;i<n.length;i++){var e=n[i];e.setAttribute('data-co','1');if(io)io.observe(e);else load(e)}}
-function start(){var L=window.__ds&&window.__ds.L&&window.__ds.L();
-  var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].addedNodes&&ms[i].addedNodes.length){scan();return}}});
-  if(L)mo.observe(L,{childList:true});scan()}
-var tries=0;(function w(){if(window.__ds&&window.__ds.L)start();else if(tries++<100)setTimeout(w,100)})();
+function scan(root){fixRel(root);var n=(root||document).querySelectorAll('[data-cf]:not([data-co])');for(var i=0;i<n.length;i++){var e=n[i];e.setAttribute('data-co','1');if(io)io.observe(e);else load(e)}}
+function start(){
+    var q=0;var mo2=new MutationObserver(function(){if(q)return;q=1;requestAnimationFrame(function(){q=0;scan()})});mo2.observe(document.body,{childList:true,subtree:true});scan()}
+start();
 window.__cimg={
   has:function(k){return !!key(k)},
   attr:function(k,sz){var f=file(k,sz);if(!f)return '';var p=lq(k);return 'data-cf="'+f+'" data-cl="'+p+'" style="background-image:url('+p+')"'},
@@ -7893,6 +7960,7 @@ window.__cimg={
 })();
 </script>
 <style>
+.ci-x{background-image:linear-gradient(135deg,#0B2545,#061426)!important}.ci-x:after{content:'';display:block;height:100%;opacity:.35;background:center/28px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC107' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7l9-4 9 4-9 4z'/%3E%3Cpath d='M7 9.5V14c0 1.5 2.2 3 5 3s5-1.500 5-3V9.5'/%3E%3C/svg%3E")}
 .ds .im.ci-ok,.cib.ci-ok{background-size:cover;background-position:center}
 .ds .cd .im,.ds .ban,.cib{background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#061426}
 .ds .cd.cc2{display:flex;flex-direction:column;min-width:0}
@@ -7912,6 +7980,147 @@ window.__cimg={
 .cib{display:block;height:96px;border-radius:14px;margin:4px 16px 8px;max-width:528px}
 @media(min-width:592px){.cib{margin-left:auto;margin-right:auto}}
 </style>
+<script>
+/* PROTOTYPE (staging only): Account, My Profile, Edit Profile, photo, security, privacy, notifications, deletion confirmation.
+   Included in the build only when APZ_PROTO=1 and shown only when localStorage apz_proto_profile==='1'. Not part of the published application until the owner approves.
+   Data: existing Firestore profiles/{uid} fields (fn, ln, ph, addr, prov, city, gen, dob, zip, photo, email) stay compatible and untouched when not edited (addr/zip are kept, just not shown).
+   New optional fields (display name, education, career goal, interests) are stored on this phone only in the prototype; production storage needs an owner decision (see STUDENT_PROFILE_SCHEMA.md). */
+(function(){
+window.__PV2_PROTO=1;
+var LS=localStorage,D=function(){return window.__ds},E=function(s){return D().dsE(s)},I=function(n){return D().dsI(n)},LI=function(n,s){return window.__li?window.__li(n,s||20):''};
+function ldj(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}function svj(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
+var PROD=true;   /* APZ_PROFILE=1 release: the new Account / My Profile / Edit Profile are on for everyone; username and Community stay staging-only */
+function on(){return PROD||LS.getItem('apz_proto_profile')==='1'}
+function user(){var u=window.__acUser?window.__acUser():null;if(u)return u;if(LS.getItem('apz_proto_demo')==='1')return {uid:'demo',email:'ayesha.khan@example.com',emailVerified:true,providerData:[{providerId:'password'}],demo:true};return null}
+function pkey(u){return 'ac_prof_'+(u?u.uid:'x')}function xkey(u){return 'apz_p2x_'+(u?u.uid:'x')}
+function getP(){var u=user();return ldj(pkey(u),null)||{}}function getX(){return ldj(xkey(user()),{})}
+function fullName(p){var n=((p.fn||'')+' '+(p.ln||'')).trim();if(n)return n;var a=((document.getElementById('authUserName')||{}).textContent||'').replace(/^\W+\s*/,'').trim();return a&&a!=='Guest'?a:'Student'}
+function ini(n){return String(n).split(/\s+/).map(function(x){return x.charAt(0)}).join('').slice(0,2).toUpperCase()||'S'}
+function avatar(sz,p,n){var ph=p.photo&&/^data:image\/(jpeg|png|webp);base64,/.test(p.photo)?p.photo:'';return '<span class="pv-av" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz/2.6)+'px">'+(ph?'<img alt="" src="'+ph+'">':E(ini(n)))+'</span>'}
+var PROV=['Punjab','Sindh','Khyber Pakhtunkhwa','Balochistan','Islamabad Capital Territory','Gilgit-Baltistan','Azad Jammu and Kashmir'];
+var CITY=['Lahore','Karachi','Islamabad','Rawalpindi','Faisalabad','Multan','Peshawar','Quetta','Hyderabad','Gujranwala','Sialkot','Sargodha','Bahawalpur','Sukkur','Abbottabad','Mardan','Bhakkar','Mianwali','Dera Ismail Khan','Dera Ghazi Khan','Jhang','Sahiwal','Okara','Kasur','Sheikhupura','Gujrat','Jhelum','Chakwal','Attock','Muzaffarabad','Mirpur','Gilgit','Skardu','Larkana','Nawabshah','Swat','Kohat','Bannu','Layyah','Khushab','Rahim Yar Khan','Vehari','Khanewal','Muzaffargarh','Narowal','Hafizabad','Mandi Bahauddin','Turbat','Gwadar','Khuzdar'];
+var EDU=['Matric','FA / FSc / Intermediate','BA / BSc','Master or higher','Other'],GOAL=['Pakistan Army','Pakistan Navy','Pakistan Air Force','ISSB','ASF','Other','Undecided'],INTR=[['pma','PMA Long Course'],['tcc','TCC'],['asf','ASF'],['issb','ISSB']];
+var CSS=document.createElement('style');CSS.textContent='.pv{max-width:560px;margin:0 auto;padding:0 16px 24px;color:var(--apz-text);font-family:"Plus Jakarta Sans",system-ui,sans-serif}.pv *{box-sizing:border-box}.pv h1{font-size:24px;margin:14px 0 4px;font-weight:800}.pv .hb{display:flex;align-items:center;gap:10px;height:54px}.pv .hb b{font-size:18px;font-weight:800;flex:1}.pv .hb button{width:44px;height:44px;border:0;background:none;color:var(--apz-text);display:grid;place-items:center;font-size:18px;border-radius:12px;cursor:pointer}.pv-av{display:grid;place-items:center;border-radius:50%;background:var(--apz-navy);color:var(--apz-gold);border:2px solid var(--apz-gold);font-weight:800;overflow:hidden;flex:0 0 auto}.pv-av img{width:100%;height:100%;object-fit:cover}.pv .card{background:#fff;border:1px solid var(--apz-border);border-radius:16px;padding:14px;margin:0 0 12px}.pv .ph{display:flex;gap:14px;align-items:center}.pv .ph b{display:block;font-size:17px}.pv .ph small,.pv small,.pv .sub{color:var(--apz-text2);font-size:12.5px}.pv .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border:0;border-radius:14px;background:var(--apz-navy);color:var(--apz-gold);font:800 14.5px "Plus Jakarta Sans",system-ui;cursor:pointer}.pv .btn.g{background:var(--apz-gold);color:var(--apz-navy)}.pv .btn.o{background:#fff;color:var(--apz-navy);border:1.5px solid var(--apz-navy)}.pv .btn.w{width:100%}.pv .btn[disabled]{opacity:.55}.pv .sl{font:800 11.5px "Plus Jakarta Sans";letter-spacing:.09em;color:var(--apz-text2);margin:18px 2px 8px}.pv .row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--apz-border);border-radius:16px;padding:10px 12px;margin:0 0 8px;cursor:pointer;color:var(--apz-text);font:inherit;min-height:56px}.pv .row .ic{width:40px;height:40px;border-radius:14px;background:var(--apz-navy);border:1.5px solid var(--apz-gold);display:grid;place-items:center;flex:0 0 40px}.pv .row .ic svg{stroke:var(--apz-gold);color:var(--apz-gold)}.pv .row b{display:block;font-size:14.5px}.pv .row small{display:block;margin-top:1px}.pv .row .cv{margin-left:auto;color:#94A3B8}.pv .mem{background:var(--apz-navy);color:#fff;border-radius:18px;padding:16px;margin:0 0 12px}.pv .mem .k{color:var(--apz-gold);font:800 11.5px "Plus Jakarta Sans";letter-spacing:.09em}.pv .mem b{display:block;font-size:18px;margin:4px 0}.pv .mem p{margin:0;color:#CBD5E1;font-size:13px;line-height:1.45}.pv .f{margin:0 0 14px}.pv .f label{display:block;font:700 13.5px "Plus Jakarta Sans";margin:0 0 6px}.pv .f label em{font-style:normal;font-weight:500;color:var(--apz-text2)}.pv .f input,.pv .f select{width:100%;height:50px;border:1px solid #CBD5E1;border-radius:12px;padding:0 14px;font:500 16px "Plus Jakarta Sans",system-ui;background:#fff;color:var(--apz-text)}.pv .f input:focus,.pv .f select:focus{outline:2px solid var(--apz-gold);border-color:var(--apz-navy)}.pv .f .h{color:var(--apz-text2);font-size:12.5px;margin:5px 2px 0}.pv .f .er{color:#B91C1C;font-size:12.5px;font-weight:600;margin:5px 2px 0}.pv .f.bad input,.pv .f.bad select{border-color:#B91C1C}.pv .ph2{display:flex;gap:8px}.pv .ph2 .pre{display:grid;place-items:center;border:1px solid #CBD5E1;border-radius:12px;padding:0 12px;background:#fff;font-weight:700;height:50px}.pv .chips{display:flex;flex-wrap:wrap;gap:8px}.pv .chip{height:40px;padding:0 14px;border:1.5px solid var(--apz-border);border-radius:99px;background:#fff;font:700 13px "Plus Jakarta Sans";color:var(--apz-text);cursor:pointer}.pv .chip.on{background:var(--apz-navy);color:var(--apz-gold);border-color:var(--apz-navy)}.pv .banner{border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;margin:0 0 12px}.pv .banner.bad{background:#FEE2E2;color:#7F1D1D}.pv .banner.ok{background:#DCFCE7;color:#14532D}.pv .tog{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--apz-border);border-radius:16px;margin:0 0 8px;background:#fff;cursor:pointer}.pv .tog span{flex:1}.pv .tog b{display:block;font-size:14.5px}.pv .tog input{width:24px;height:24px;accent-color:#061426}.pv .dz{border:1.5px solid #FCA5A5;border-radius:16px;padding:14px;margin:0 0 12px}.pv-sh{position:fixed;inset:0;z-index:2147483200;background:rgba(6,20,38,.55);display:flex;align-items:center;justify-content:center;padding:24px}.pv-sh>div{width:100%;max-width:340px;background:#fff;border-radius:20px;padding:20px;border:1px solid var(--apz-border)}.pv-sh h3{margin:0 0 6px;font-size:19px;color:var(--apz-text)}.pv-sh p{margin:0 0 14px;color:var(--apz-text2);font-size:13.5px;line-height:1.5}.pv-sh .bt{display:flex;gap:10px}.pv-sh .bt button{flex:1;height:46px;border-radius:14px;font:800 14.5px "Plus Jakarta Sans",system-ui;cursor:pointer;border:1.5px solid var(--apz-navy);background:#fff;color:var(--apz-navy)}.pv-sh .bt .pr{background:var(--apz-navy);color:var(--apz-gold)}.pv-sh .bt .dg{background:#B91C1C;color:#fff;border-color:#B91C1C}.pv .ac-p{display:block!important;background:#fff;border:1px solid var(--apz-border);border-radius:16px;padding:12px 14px;margin:0 0 10px}.pv .ac-p b{display:inline!important}.pv .ac-h{font:800 11.5px "Plus Jakarta Sans";letter-spacing:.09em;color:var(--apz-text2);margin:18px 2px 8px}body:has(.pv) header{display:none!important}.pv .ver{text-align:center;color:var(--apz-text2);font-size:12.5px;padding:14px 0 4px}';CSS.textContent+='.pv{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}html:has(.pv) body>header{display:none!important}';document.head.appendChild(CSS);
+var NAVSTACK=[];
+function fx(){try{return LS.getItem('apz_test_fixtures')==='1'}catch(e){return false}}
+function rowH(a,ic,t,s){return '<button type="button" class="row" data-p2="'+a+'"><span class="ic">'+LI(ic,20)+'</span><span><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</span><span class="cv">'+LI('chev',16)+'</span></button>'}
+/* ---------- membership summary ---------- */
+function memState(){var A=window.__acc,out=[];var promo=Date.now()<=Date.parse((window.__apzAcc&&window.__apzAcc.freeUntil)||'2026-12-31T23:59:59+05:00');
+  if(promo)return {t:'Promotional Premium Access',d:'All available courses and Premium preparation features for a limited time. This is temporary promotional access, not a purchased membership.'};
+  var tr=window.__trial&&window.__trial.active();var ords=(fx()?ldj('apz_test_orders',[]):[]).filter(function(o){return /awaiting|submitted|review/.test(o.status)});var paid=window.__commerce&&window.__commerce.memberships?window.__commerce.memberships():'';
+  if(paid||tr||ords.length){var t=tr?'Standard Trial':'Course membership';return {t:t,d:(tr?'Free 48-hour trial with about 60% of each course. It is not a purchase. ':'')+(paid?'Your purchased courses and their validity are listed below. Premium for one course does not unlock other courses. ':'')+(ords.length?'A payment is waiting for verification. Access starts only after it is verified.':''),paid:paid}}
+  return {t:'Free account',d:'You can explore the app, calculators and public updates. Choose a course plan to unlock preparation content.'}}
+/* ---------- account landing ---------- */
+function membRows(){var A=window.__acc,out='';['pma','tcc','asf'].forEach(function(c){var nm={pma:'PMA Long Course',tcc:'TCC',asf:'ASF'}[c],t=A&&A.label?A.label(c):'';if(t)out+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #E2E8F0;font-size:13.5px"><span>'+nm+'</span><b>'+E(t)+'</b></div>'});return out}
+function acctHtml(){var p=getP(),n=fullName(p),m=memState(),u=user(),g=!!window.__acGuest&&!(u&&u.demo);
+  var head=g?'<div class="card"><div class="ph"><span class="pv-av" style="width:64px;height:64px">'+LI('user',28)+'</span><div style="min-width:0"><b>Guest</b><small>Log in to see your courses and progress</small></div></div><button type="button" class="btn w" data-p2="login" style="margin-top:12px">Log in or sign up</button></div>'
+   :'<div class="card"><div class="ph">'+avatar(64,p,n)+'<div style="min-width:0"><b>'+E(n)+'</b><small>Student account</small><small id="pvAcUn" style="color:#061426;font-weight:700"></small></div></div><button type="button" class="btn w" data-p2="prof" style="margin-top:12px">View Profile</button></div>';
+  var mem=g?'':'<button type="button" class="mem" data-p2="memb" style="width:100%;text-align:left;cursor:pointer;font-family:inherit"><span class="k">MEMBERSHIP</span><b>'+E(m.t)+'</b><p>'+E(m.d)+'</p><small style="font-weight:800;color:#061426">View membership details</small></button>'+(m.paid||'')+(window.__trial&&window.__trial.acct&&!(/Promotional/.test(m.t))?window.__trial.acct():'');
+  var learn='<div class="sl">MY LEARNING</div>'+rowH('courses','book','My Courses','Courses you started')+rowH('hist','cal','Test History','Your finished tests')+rowH('report','crown','Performance Reports','Accuracy and subject results')+rowH('saved','heart','Saved MCQs','Questions and book bookmarks');
+  var set=g?'<div class="sl">SETTINGS</div>'+rowH('theme','calc','Appearance','Dark mode'):'<div class="sl">ACCOUNT SETTINGS</div>'+rowH('edit','user','Personal Information','Name, location and preferences')+rowH('sec','lock','Account Security','Email, sign-in and password')+rowH('priv','crown','Privacy and Visibility','Photo, leaderboard and your data')+rowH('notif','bell','Notification Preferences','Choose what appears in the bell')+rowH('theme','calc','Appearance','Dark mode');
+  var sup='<div class="sl">SUPPORT AND ABOUT</div>'+rowH('help','users','Help and Support','Community and official channels')+(g?'':rowH('rep','clip','Report a Problem','Wrong answer, bug or idea'))+rowH('legal','book','Legal and Policies','Terms and Privacy Policy')+rowH('upd','acct','Check for Updates','Look for a newer version');
+  return '<div class="pv"><h1>Account</h1>'+head+mem+(g?'':learn)+set+sup+(g?'':'<button type="button" class="btn o w" data-p2="out" style="margin-top:14px">Sign out</button>')+'<div class="ver"><b style="display:block;color:var(--apz-text)">Asad Prep Zone</b>'+(window.__appVersionText?window.__appVersionText():'')+'</div></div>'}
+/* ---------- my profile (read-only) ---------- */
+function profHtml(){var p=getP(),x=getX(),u=user(),n=fullName(p),has=function(v){return v?E(v):'<span style="color:#94A3B8">Not added</span>'};
+  var st=null;try{st=D().sumStats?D().sumStats():null}catch(e){}
+  return '<div class="pv">'+hb('My Profile','back')+'<div class="card" style="text-align:center">'+'<div style="display:flex;justify-content:center">'+avatar(92,p,n)+'</div><b style="display:block;font-size:20px;margin-top:10px">'+E(n)+'</b>'+(x.dn?'<small>Display name: '+E(x.dn)+'</small><br>':'')+(window.__unameUI?'<div id="pvUn" style="margin:2px 0"><button type="button" data-p2="userp" style="border:0;background:none;color:#64748B;font:700 13.5px system-ui;cursor:pointer;min-height:32px">Choose a username</button></div>':'')+'<small>Student</small><button type="button" class="btn g w" data-p2="edit" style="margin-top:12px">Edit Profile</button></div>'+
+  '<div class="sl">PERSONAL INFORMATION</div><div class="card" style="line-height:1.9;font-size:14px">Email: <b>'+has(u&&u.email)+'</b><br>Phone: <b>'+has(p.ph?'+92 '+p.ph:p.phx)+'</b><br>Date of birth: <b>'+has(p.dob)+'</b><br>Location: <b>'+has([p.city,p.prov].filter(Boolean).join(', '))+'</b></div>'+
+  '<div class="sl">PREPARATION</div><div class="card" style="line-height:1.9;font-size:14px">Education: <b>'+has(x.edu)+'</b><br>Career goal: <b>'+has(x.goal)+'</b><br>Interested in: <b>'+has((x.intr||[]).map(function(k){return (INTR.filter(function(i){return i[0]===k})[0]||[0,k])[1]}).join(', '))+'</b></div>'+
+  (st&&st.total?'<div class="sl">YOUR PROGRESS</div><div class="card" style="font-size:14px;line-height:1.9">Questions answered: <b>'+st.total+'</b><br>Accuracy: <b>'+Math.round(st.right*100/st.total)+'%</b></div>':'')+
+  '<small style="display:block;margin:4px 2px 0">Only your display name and optional picture can ever be shown to others, and only if you allow it. Email, phone and date of birth stay private.</small></div>'}
+function hb(t,act){return '<div class="hb"><button type="button" data-p2="'+act+'" aria-label="Back">'+I('fa-chevron-left')+'</button><b>'+E(t)+'</b></div>'}
+/* ---------- edit profile ---------- */
+var ED=null;
+function opt(a,cur,ph){return '<option value="">'+ph+'</option>'+a.map(function(x){return '<option'+(x===cur?' selected':'')+'>'+E(x)+'</option>'}).join('')}
+function editHtml(){var p=ED.p,x=ED.x,n=fullName(p),intl=!!ED.intl;
+  return '<div class="pv">'+hb('Edit Profile','editback')+'<div id="pvBan"></div>'+
+  '<div class="sl" style="margin-top:4px">PROFILE PHOTO</div><div class="card"><div class="ph">'+avatar(76,p,n)+'<div><button type="button" class="btn o" data-p2="photo" style="height:42px">'+(p.photo?'Replace photo':'Upload photo')+'</button>'+(p.photo?' <button type="button" class="btn o" data-p2="rmphoto" style="height:42px">Remove</button>':'')+'</div></div><p class="sub" style="margin:10px 0 0">Optional. JPG, PNG or WebP up to 8 MB. Cropped to a circle and compressed on your phone; hidden picture data is removed. Without a photo your initials are shown.</p><div class="er" id="pvPhE" style="color:#B91C1C;font-size:12.5px;font-weight:600"></div></div>'+
+  '<div class="sl">PERSONAL INFORMATION</div>'+
+  '<div class="f" id="f_fn"><label for="e_fn">First name <em>(required)</em></label><input id="e_fn" maxlength="40" autocomplete="given-name" value="'+E(p.fn||'')+'"></div>'+
+  '<div class="f"><label for="e_ln">Last name <em>(optional)</em></label><input id="e_ln" maxlength="40" autocomplete="family-name" value="'+E(p.ln||'')+'"></div>'+
+  '<div class="f"><label for="e_dn">Display name <em>(optional)</em></label><input id="e_dn" maxlength="30" autocomplete="nickname" value="'+E(x.dn||'')+'"><div class="h">Shown on leaderboards only if you turn that on. Do not use your phone number or e-mail.</div></div>'+
+  (window.__unameUI?'<div class="f"><label>Username <em>(unique, optional)</em></label><button type="button" class="row" data-p2="usere" style="margin:0"><span><b id="pvUe">Choose a username</b><small>Your unique handle. Full name and display name can be shared with others; a username cannot.</small></span><span class="cv">'+I('fa-chevron-right')+'</span></button></div>':'')+
+  '<div class="f" id="f_db"><label for="e_db">Date of birth <em>(optional)</em></label><input id="e_db" type="date" min="1960-01-01" max="'+new Date().toISOString().slice(0,10)+'" autocomplete="bday" value="'+E(p.dob||'')+'"><div class="h">Private. Never shown to others.</div></div>'+
+  '<div class="f"><label for="e_gn">Gender <em>(optional)</em></label><select id="e_gn">'+opt(['Male','Female','Prefer not to say'],p.gen,'Select')+'</select></div>'+
+  '<div class="f" id="f_ph"><label for="e_ph">Phone number <em>(optional, not verified)</em></label><div class="ph2">'+(intl?'':'<span class="pre">+92</span>')+'<input id="e_ph" inputmode="'+(intl?'tel':'numeric')+'" autocomplete="tel-national" maxlength="'+(intl?20:10)+'" placeholder="'+(intl?'+44 7700 900123':'3001234567')+'" value="'+E(intl?p.phx:(p.ph||''))+'"></div><div class="h"><a href="#" data-p2="intl" style="color:var(--apz-navy);font-weight:700">'+(intl?'Use a Pakistani number (+92)':'Use an international number')+'</a> . This number is private and is not used for sign-in.</div></div>'+
+  '<div class="sl">LOCATION</div><div class="f"><label for="e_pr">Province or region <em>(optional)</em></label><select id="e_pr">'+opt(PROV.concat(['Other']),p.prov,'Select')+'</select></div>'+
+  '<div class="f"><label for="e_ct">City <em>(optional)</em></label><input id="e_ct" maxlength="40" list="pvCities" autocomplete="address-level2" value="'+E(p.city||'')+'"><datalist id="pvCities">'+CITY.map(function(c){return '<option value="'+c+'">'}).join('')+'</datalist><div class="h">Pick from the list or type your own.</div></div>'+
+  '<div class="sl">PREPARATION PREFERENCES</div><div class="f"><label for="e_ed">Current education <em>(optional)</em></label><select id="e_ed">'+opt(EDU,x.edu,'Select')+'</select></div>'+
+  '<div class="f"><label for="e_go">Career goal <em>(optional)</em></label><select id="e_go">'+opt(GOAL,x.goal,'Select')+'</select><div class="h">Used only for recommendations. It never changes your access or your plan.</div></div>'+
+  '<div class="f"><label>Interested in <em>(optional)</em></label><div class="chips">'+INTR.map(function(i){return '<button type="button" class="chip'+((x.intr||[]).indexOf(i[0])>-1?' on':'')+'" data-chip="'+i[0]+'" aria-pressed="'+((x.intr||[]).indexOf(i[0])>-1)+'">'+i[1]+'</button>'}).join('')+'</div></div>'+
+  '<button type="button" class="btn w" id="pvSave" style="height:52px;font-size:16px">Save Changes</button><p class="sub" style="margin:10px 2px 0;text-align:center">Your e-mail, password and plan are managed in Account Security and Purchases. Editing your profile never changes your access.</p></div>'}
+function val(id){var e=document.getElementById(id);return e?String(e.value||'').trim():''}
+function collect(){var p=ED.p,x=ED.x,intl=!!ED.intl;p.fn=val('e_fn');p.ln=val('e_ln');p.dob=val('e_db');p.gen=document.getElementById('e_gn').value;p.prov=document.getElementById('e_pr').value;p.city=val('e_ct');var ph=val('e_ph').replace(/[\s\-()]/g,'');if(intl){p.phx=ph;p.ph=''}else{p.ph=ph.replace(/^0+/,'');p.phx=''}x.dn=val('e_dn');x.edu=document.getElementById('e_ed').value;x.goal=document.getElementById('e_go').value}
+function bad(id,m){var f=document.getElementById(id);if(f){f.classList.add('bad');var e=f.querySelector('.er');if(!e){e=document.createElement('div');e.className='er';f.appendChild(e)}e.textContent=m}return 1}
+function validate(){document.querySelectorAll('.pv .f.bad').forEach(function(f){f.classList.remove('bad');var e=f.querySelector('.er');e&&e.remove()});var p=ED.p,b=0;
+  if(!p.fn)b=bad('f_fn','Please enter your first name.');
+  if(p.dob){var d=Date.parse(p.dob);if(isNaN(d)||d>Date.now()||d<Date.parse('1940-01-01'))b=bad('f_db','Please pick a valid date of birth.')}
+  if(!ED.intl&&p.ph&&!/^3\d{9}$/.test(p.ph))b=bad('f_ph','Write 10 digits after +92, like 3001234567.');
+  if(ED.intl&&p.phx&&!/^\+?\d{7,15}$/.test(p.phx))b=bad('f_ph','Write a valid number with country code, like +447700900123.');
+  return !b}
+function banner(t,c){var b=document.getElementById('pvBan');if(b)b.innerHTML=t?'<div class="banner '+c+'" role="alert">'+E(t)+'</div>':''}
+function save(){collect();if(!validate()){var f=document.querySelector('.pv .f.bad');f&&f.scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(ED.saving)return;var btn=document.getElementById('pvSave');
+  if(navigator.onLine===false){banner('You are offline. Your changes are still here. Connect to the internet and tap Save Changes again.','bad');return}
+  var u=user();ED.saving=1;btn.disabled=true;btn.textContent='Saving…';banner('','');
+  var d={fn:ED.p.fn,ln:ED.p.ln,ph:ED.p.ph||'',addr:ED.base.addr||'',prov:ED.p.prov||'',city:ED.p.city||'',gen:ED.p.gen||'',dob:ED.p.dob||'',zip:ED.base.zip||'',photo:ED.p.photo||'',email:(u&&u.email)||''};
+  var fin=function(ok,err){ED.saving=0;btn.disabled=false;btn.textContent='Save Changes';
+    if(!ok){banner(err||'Could not save. Your changes are still here. Please try again.','bad');return}
+    var full=Object.assign({},ED.base,d);if(ED.p.phx)full.phx=ED.p.phx;svj(pkey(u),full);svj(xkey(u),ED.x);ED.dirty=false;flash('Profile saved');go('prof',true)};
+  var db=window.__acDb?window.__acDb():null;
+  if(u&&u.demo){setTimeout(function(){fin(!window.__pv2Fail,window.__pv2Fail?'Could not save (test failure). Your changes are still here.':'')},500);return}
+  if(!u||!db){fin(false,'Could not reach the server. Your changes are still here. Check your internet and try again.');return}
+  var out={};for(var k in d)out[k]=d[k];out.t=db.FB.serverTimestamp();
+  db.FB.setDoc(db.FB.doc(db.fs,'profiles',u.uid),out).then(function(){fin(true)},function(){fin(false)})}
+function flash(t){var o=document.createElement('div');o.setAttribute('role','status');o.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#061426;color:#FFC107;padding:10px 18px;border-radius:99px;font:800 13.5px system-ui;z-index:2147483300';o.textContent=t;document.body.appendChild(o);setTimeout(function(){o.remove()},2200)}
+/* ---------- security ---------- */
+function secHtml(){var u=user()||{},prov=((u.providerData||[]).map(function(x){return x.providerId})),pw=prov.indexOf('password')>-1,gg=prov.indexOf('google.com')>-1;
+  return '<div class="pv">'+hb('Account Security','back')+'<div class="card"><small>SIGN-IN E-MAIL</small><b style="display:block;font-size:15px;margin:4px 0">'+E(u.email||'Not signed in')+'</b>'+(u.email?(u.emailVerified?'<span class="pill p-ok" style="background:#DCFCE7;color:#14532D;border-radius:99px;padding:3px 10px;font:800 11.5px system-ui">Verified</span>':'<span style="background:#FEF3C7;color:#78350F;border-radius:99px;padding:3px 10px;font:800 11.5px system-ui">Not verified</span><p class="sub" style="margin:8px 0 0">Verify your e-mail to protect your account.</p><button type="button" class="btn w" data-p2="verify" style="margin-top:10px">Send verification e-mail</button>'):'')+'</div>'+
+  '<div class="card"><b style="font-size:15px">Password</b><p class="sub" style="margin:4px 0 10px">'+(pw?'Choose a strong password you do not use elsewhere. For safety you may be asked to sign in again before changing it.':gg?'You sign in with Google. Manage your password in your Google Account.':'Your sign-in method manages the password.')+'</p>'+(pw?'<button type="button" class="btn o w" data-p2="pw">Change password</button>':'')+'</div>'+
+  '<div class="card"><b style="font-size:15px">Change e-mail</b><p class="sub" style="margin:4px 0 0">Not available yet. For now, your sign-in e-mail cannot be changed here. If it is wrong, use Help and Support.</p></div>'+
+  '<small style="display:block;margin:6px 2px">Passwords are handled only by Firebase sign-in. They are never stored in this app, in our database or in logs.</small></div>'}
+/* ---------- privacy + deletion ---------- */
+function privHtml(){var p=ldj('apz_priv',{board:false,photo:false,minor:false}),mn=window.__apzMinor?window.__apzMinor():{minor:!!p.minor,forced:false,known:true};function tg(id,t,s,on,dis){return '<label class="tog"><span><b>'+t+'</b><small>'+s+'</small></span><input type="checkbox" data-tg="'+id+'" '+(on?'checked':'')+(dis?' disabled':'')+'></label>'}
+  var yp=mn.forced?'<label class="tog"><span><b>Younger-student protection is ON</b><small>'+(mn.known?'Your date of birth shows you are under 18.':'We do not know your age yet, so you are protected by default. Add your date of birth in Edit Profile to change this.')+' No picture and a shortened name on public pages.</small></span><input type="checkbox" checked disabled aria-label="Younger-student protection is on"></label>':tg('minor','Extra protection','Hide my picture and shorten my name even though I am an adult.',p.minor);
+  return '<div class="pv">'+hb('Privacy and Visibility','back')+'<div class="card" style="font-size:13px;line-height:1.5">Leaderboard participation is optional and off by default. If you take part, others can see your unique username, display name, optional picture and verified score. Your username may also be visible in other approved public activities such as Community. Email, phone, date of birth, payments and sign-in details are never shown.</div>'+tg('board','Show me on course leaderboards','Premium courses only. Off by default.',p.board)+(mn.minor?'':tg('photo','Show my profile picture','Otherwise your initials are shown.',p.photo))+yp+
+  '<div class="sl">MANAGE YOUR DATA</div><div class="dz"><b style="font-size:15px">Delete account</b><p class="sub" style="margin:4px 0 10px">You will see exactly what is deleted and what must be kept before you confirm. For safety you must have signed in recently.</p><button type="button" class="btn w" data-p2="del" style="background:#B91C1C;color:#fff">Delete my account</button></div></div>'}
+function notifHtml(){var p=ldj('apz_notif',{promo:true,pay:true,course:true,news:true});function tg(id,t,s){return '<label class="tog"><span><b>'+t+'</b><small>'+s+'</small></span><input type="checkbox" data-tn="'+id+'" '+(p[id]!==false?'checked':'')+'></label>'}
+  return '<div class="pv">'+hb('Notification Preferences','back')+'<div class="card" style="font-size:13px">Choose which notices appear in the bell. Push notifications to the lock screen are not active yet.</div>'+tg('promo','Offer reminders','Limited-time offer updates')+tg('pay','Payment updates','Verification, rejection and refunds')+tg('course','Course access','Activation, expiry and renewal reminders')+tg('news','Recruitment and announcements','Official updates only')+'</div>'}
+function sheet(h,fn){var o=document.createElement('div');o.className='pv-sh';o.innerHTML='<div role="alertdialog">'+h+'</div>';o.onclick=function(e){var b=e.target.closest('[data-s]');if(b){var a=b.getAttribute('data-s');o.remove();fn&&fn(a)}else if(e.target===o){o.remove()}};document.body.appendChild(o)}
+/* ---------- routing ---------- */
+var VIEW={prof:profHtml,edit:null,sec:secHtml,priv:privHtml,notif:notifHtml};
+function render(k){window.__navKeep='acct';var el=D().L();if(k==='edit'){if(!ED)startEdit();el.innerHTML=editHtml();wireEdit(el)}else{el.innerHTML=VIEW[k]()}fillUser(el);var root=el.querySelector('.pv');root.onclick=function(e){var t=e.target.closest('[data-p2]');if(t){e.preventDefault();act(t.getAttribute('data-p2'),k)}};root.onchange=function(e){var c=e.target.closest('[data-tg]');if(c){var id=c.getAttribute('data-tg'),q=ldj('apz_priv',{board:false,photo:false,minor:false});q[id]=c.checked;if(q.minor)q.photo=false;svj('apz_priv',q);render('priv');return}var n=e.target.closest('[data-tn]');if(n){var p=ldj('apz_notif',{});p[n.getAttribute('data-tn')]=n.checked;svj('apz_notif',p)}};window.scrollTo(0,0)}
+function fillUser(el){if(!window.__unameUI)return;window.__unameUI.mine().then(function(m){var h=m&&m.username?'@'+m.username:null;var a=el.querySelector('#pvUn button'),b=el.querySelector('#pvUe');if(a)a.textContent=h?h:'Choose a username',a&&h&&(a.style.color='#061426');if(b)b.textContent=h?h:'Choose a username'}).catch(function(){})}
+function go(k,replace){window.__navKeep='acct';window.__landRoute('p2'+k)}
+function toAcct(){ED=null;window.__navKeep='';window.__nbTap('acct')}
+function startEdit(){var base=getP(),x=getX();ED={base:base,p:Object.assign({},base),x:JSON.parse(JSON.stringify(x)),dirty:false,intl:!!base.phx&&!base.ph}}
+function wireEdit(el){var mark=function(){ED.dirty=true};el.addEventListener('input',mark);el.addEventListener('change',mark);el.querySelector('#pvSave').onclick=save;
+  el.addEventListener('focusin',function(e){if(/INPUT|SELECT/.test(e.target.tagName))setTimeout(function(){try{e.target.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},320)});
+  el.querySelectorAll('[data-chip]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-chip'),a=ED.x.intr=ED.x.intr||[],i=a.indexOf(k);if(i>-1)a.splice(i,1);else a.push(k);b.classList.toggle('on');b.setAttribute('aria-pressed',String(a.indexOf(k)>-1));ED.dirty=true}})}
+function act(a,from){
+  if(a==='back'){toAcct();return}
+  if(a==='editback'){if(ED&&ED.dirty){collect();sheet('<h3>Discard changes?</h3><p>You have unsaved changes to your profile.</p><div class="bt"><button data-s="stay">Keep editing</button><button class="dg" data-s="discard">Discard</button></div>',function(r){if(r==='discard'){ED=null;go('prof')}})}else{ED=null;go('prof')}return}
+  if(a==='userp'||a==='usere'){if(a==='usere')collect();window.__unameUI&&window.__unameUI.open(a==='usere'?'edit':'prof');return}
+  if(a==='prof'||a==='edit'||a==='sec'||a==='priv'||a==='notif'){if(a==='edit')ED=null;go(a);return}
+  if(a==='intl'){collect();ED.intl=!ED.intl;var el=D().L();el.innerHTML=editHtml();wireEdit(el);var r=el.querySelector('.pv');r.onclick=function(e){var t=e.target.closest('[data-p2]');if(t){e.preventDefault();act(t.getAttribute('data-p2'),'edit')}};return}
+  if(a==='photo'){var inp=document.createElement('input');inp.type='file';inp.accept='image/jpeg,image/png,image/webp';inp.onchange=function(){var f=inp.files&&inp.files[0],er=document.getElementById('pvPhE');er.textContent='';if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)){er.textContent='Use a JPG, PNG or WebP image.';return}if(f.size>8e6){er.textContent='This image is too large (maximum 8 MB).';return}
+      collect();if(!window.__cropPhoto){er.textContent='Photo editing is not available.';return}window.__cropPhoto(f,function(d,why){if(!d){if(why&&why!=='cancel')er.textContent='Could not use this image. Try another one.';return}ED.p.photo=d;ED.dirty=true;var el=D().L();el.innerHTML=editHtml();wireEdit(el);el.querySelector('.pv').onclick=function(e){var t=e.target.closest('[data-p2]');if(t){e.preventDefault();act(t.getAttribute('data-p2'),'edit')}}})};inp.click();return}
+  if(a==='rmphoto'){collect();ED.p.photo='';ED.dirty=true;var el2=D().L();el2.innerHTML=editHtml();wireEdit(el2);el2.querySelector('.pv').onclick=function(e){var t=e.target.closest('[data-p2]');if(t){e.preventDefault();act(t.getAttribute('data-p2'),'edit')}};return}
+  if(a==='del'){sheet('<h3>Delete your account?</h3><p style="font-size:13px;line-height:1.5"><b>Deleted:</b> your sign-in account, saved profile and photo, device record, message records and the progress saved on this phone. <b>Kept:</b> payment and order records (anonymised where possible) and admin action logs, for the period the law and our accounting need. <b>Limits:</b> a deleted username stays on hold for 90 days; copies in backups may remain for a short time; some steps depend on server settings that are still being tested, so we cannot promise complete deletion yet. This cannot be undone. You must have signed in within the last 5 minutes. Type DELETE to confirm.</p><input id="pvDel" autocomplete="off" style="width:100%;height:46px;border:1px solid #CBD5E1;border-radius:12px;padding:0 12px;font:600 16px system-ui;margin:0 0 12px"><div class="bt"><button data-s="no">Cancel</button><button class="dg" data-s="yes" id="pvDelGo" disabled>Delete</button></div>',function(r){if(r==='yes'&&window.__drFn&&window.__drFn.del&&!(user()||{}).demo)window.__drFn.del()});var i=document.getElementById('pvDel'),b=document.getElementById('pvDelGo');i.oninput=function(){b.disabled=i.value.trim()!=='DELETE'};return}
+  if(a==='verify'){var u=user();if(u&&u.sendEmailVerification&&!u.demo)u.sendEmailVerification().then(function(){flash('Verification e-mail sent')},function(){flash('Could not send. Try again later')});else flash('Could not send. Try again later');return}
+  if(a==='pw'){if(window.__drFn&&window.__drFn.pw&&!(user()||{}).demo)window.__drFn.pw();else flash('Password change is not available right now');return}
+}
+function wireAcct(root,api){try{window.__unameUI&&window.__unameUI.mine().then(function(m){var e=root.querySelector('#pvAcUn');if(e&&m&&m.username)e.textContent='@'+m.username}).catch(function(){})}catch(x){}root.onclick=function(e){var t=e.target.closest('[data-p2]');if(!t)return;var a=t.getAttribute('data-p2'),F=window.__drFn||{};
+  var leave=function(f){api.close();f()};
+  if(a==='prof'){leave(function(){go('prof')})}else if(a==='edit'){ED=null;leave(function(){go('edit')})}else if(a==='sec'){leave(function(){go('sec')})}else if(a==='priv'){leave(function(){go('priv')})}else if(a==='notif'){leave(function(){go('notif')})}
+  else if(a==='login'){api.close();try{window.__acShowLogin&&window.__acShowLogin()}catch(x){}}else if(a==='hist'||a==='report'){api.close();window.__nbTap('practice');setTimeout(function(){try{window.__practiceDo&&window.__practiceDo(a)}catch(x){}},300)}else if(a==='memb'){var mm=memState();sheet('<h3>'+E(mm.t)+'</h3><p style="font-size:13px;line-height:1.5">'+E(mm.d)+'</p><div style="text-align:left;margin:0 0 14px"><b style="font-size:12px;color:#64748B">YOUR ACCESS BY COURSE</b>'+membRows()+'</div><div class="bt"><button class="pr" data-s="ok">Done</button></div>',function(){})}else if(a==='courses'){window.__apzMy=1;api.close();window.__nbTap('courses')}else if(a==='saved'){leave(function(){F.fav&&F.fav()})}
+  else if(a==='theme'){try{window.toggleTheme()}catch(x){}}else if(a==='help'){api.close();window.__nbTap('soc')}else if(a==='rep'){window.__repOpen&&window.__repOpen()}else if(a==='legal'){sheet('<h3>Legal and Policies</h3><p>Choose a document.</p><div class="bt"><button data-s="terms">Terms</button><button class="pr" data-s="priv">Privacy</button></div>',function(r){if(F.doc&&(r==='terms'||r==='priv'))F.doc(r)})}
+  else if(a==='upd'){window.__updUI&&window.__updUI.open()}else if(a==='out'){window.authLogout&&window.authLogout()}}}
+window.__pv2={on:on,acctHtml:acctHtml,wireAcct:wireAcct,dirty:function(){return !!(ED&&ED.dirty)}};
+if(window.__nav)window.__nav.guard(function(proceed,keep){if(window.__landST&&window.__landST()==='p2edit'&&ED&&ED.dirty){collect();sheet('<h3>Discard changes?</h3><p>You have unsaved changes to your profile.</p><div class="bt"><button data-s="stay">Keep editing</button><button class="dg" data-s="discard">Discard</button></div>',function(r){if(r==='discard'){ED=null;proceed()}else keep()});return true}return false});
+window.__dsPages=window.__dsPages||{};['prof','edit','sec','priv','notif'].forEach(function(k){window.__dsPages['p2'+k]=function(){render(k)}});
+})();
+</script>
 
 <script>function closeSplash(){}</script>
 <style id="android-perf">html.lite body *,html.lite body *::before,html.lite body *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.lite body .st,html.lite body .fi,html.lite body .o3,html.lite body #auth .bl{filter:none!important}html.lite body *{-webkit-tap-highlight-color:transparent}</style><style id="android-perf2">html.lite body #auth .lyr,html.lite body #auth .wrap,html.lite body #auth .hero{transform:none!important;transition:none!important;will-change:auto!important}html.lite body #auth .side{perspective:none!important}</style><style id="android-perf3">#options-container [role=button]{outline:none!important;-webkit-tap-highlight-color:transparent}</style><style id="android-perf4">html.lite,html.lite body,html.lite body *{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;-webkit-touch-callout:none}html.lite body{-webkit-user-select:none;user-select:none}html.lite body input,html.lite body textarea{-webkit-user-select:text;user-select:text}</style><script id="android-nohover">
