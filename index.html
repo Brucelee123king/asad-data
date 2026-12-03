@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612031859,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612031930,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -5106,13 +5106,13 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   /* device rule A: one phone (app, slot r) + one computer/browser (slot w) per student */
   function devCheck(user){if(drOn())return drDevCheck(user);var ref=FB.doc(fs,'devices',user.uid),me=devId(),k=webview?'r':'w';
     return FB.getDoc(ref).then(function(d){var x=d.exists()?d.data():null;
-      if(x&&typeof x[k]==='string'){if(x[k]===me)return 'ok';DVD.reg=regDate(x);return DEVOK?'locked':'retry:storage'}
+      if(x&&typeof x[k]==='string'){if(x[k]===me)return 'ok';DVD.reg=regDate(x);DRS.reg={registeredAt:regMs(x)||null};return DEVOK?'locked':'retry:storage'}
       if(!DEVOK)return 'retry:storage';   /* never register an id that cannot be kept */
       var o={t:FB.serverTimestamp()};o[k]=me;
       return FB.setDoc(ref,o,{merge:true}).then(function(){return 'ok'},function(e){
         if(!/permission/.test((e&&e.code)||''))return 'unknown';
         /* the write was refused: read again, and only call it a conflict when the server really holds another id */
-        return FB.getDoc(ref).then(function(d2){var y=d2.exists()?d2.data():null;if(y&&typeof y[k]==='string'){DVD.reg=regDate(y);return y[k]===me?'ok':'locked'}return 'retry:denied'},function(){return 'retry:denied'})})}).catch(function(){return 'unknown'})}
+        return FB.getDoc(ref).then(function(d2){var y=d2.exists()?d2.data():null;if(y&&typeof y[k]==='string'){DVD.reg=regDate(y);DRS.reg={registeredAt:regMs(y)||null};return y[k]===me?'ok':'locked'}return 'retry:denied'},function(){return 'retry:denied'})})}).catch(function(){return 'unknown'})}
   /* ---- device screen (restyled 2026-12-03: Asad Prep Zone branding, white / navy / gold) ---- */
   var DVC={'transferred':'DL-6','locked':'DL-1','retry:storage':'DL-3','retry:denied':'DL-4','retry:net':'DL-5'};
   function dvCss(){if(document.getElementById('apzDvCss'))return;var c=document.createElement('style');c.id='apzDvCss';c.textContent=
@@ -5140,7 +5140,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   function dvText(kind){var ph=webview;
     if(kind==='transferred')return {t:'Access Transferred',p:'Your account access was transferred to another registered phone.',s:['If you did not request this change, contact support and secure your account.','You can log out, or sign in again to start a new transfer if you changed phones.']};
     if(kind==='locked'&&drOn())return {t:'Device Limit Reached',p:ph?'Your account is already registered on another phone.':'Your account is already registered on another computer or browser.',s:ph?(DRS.eligible?['Transfer your access to this phone. Your previous phone will no longer be authorized, and your courses and progress will remain unchanged.']:['Additional review is required before this phone can be registered. You can send a reset request.']):['Changed your computer or browser? Send a reset request or contact support.']};
-    if(kind==='locked')return {t:'Device Limit Reached',p:ph?'This account is already linked to another phone.':'This account is already linked to another computer or browser.',lead:'For account security, each account supports:',list:[[PHD,'One registered phone'],[PCI,'One registered computer or browser']],s:['Changed your phone or experiencing a sign-in issue? Contact our support team for assistance.']};
+    if(kind==='locked')return ph?{t:'Device Limit Reached',p:'Your account is already registered on another phone.',s:['Changed your phone or reinstalled the app? Contact support and your access can be moved to this phone.']}:{t:'Device Limit Reached',p:'Your account is already registered on another computer or browser.',lead:'For account security, each account supports:',list:[[PHD,'One registered phone'],[PCI,'One registered computer or browser']],s:['Changed your computer or browser? Contact our support team for assistance.']};
     if(kind==='retry:storage')return {t:'Could not verify this device',p:'This phone could not save its device identity.',s:['Free some storage space or restart the app, then tap Check Access Again.','Your account is not locked.']};
     if(kind==='retry:net')return {t:'Could not verify this device',p:'We could not reach the server.',s:['Check your internet connection, then tap Check Access Again.','Your account is not locked.']};
     return {t:'Could not verify this device',p:'The device check did not finish.',s:['Please tap Check Access Again in a moment.','Your account is not locked. If this keeps happening, contact our support team.']}}
@@ -5150,16 +5150,17 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   var DVD={reg:''};
   function dvMeaning(kind){return ({'transferred':'DL-6: this phone was replaced by a verified device transfer.','locked':'DL-1: the registered '+(webview?'phone':'computer/browser')+' for this account does not match this installation.','retry:storage':'DL-3: this phone could not keep its device identity.','retry:denied':'DL-4: the server did not confirm the device registration.','retry:net':'DL-5: the server could not be reached.'})[kind]||'The device check did not finish.'}
   function dvDiag(){return 'Slot: '+(webview?'phone':'computer/browser')+' | Registered: '+(DVD.reg||'unknown')+' | Identity: '+(DEVFRESH?'created on this launch':'kept from an earlier launch')}
+  function regMs(x){try{var t=x&&x.t,d=t&&t.toDate?t.toDate():(t&&t.seconds?new Date(t.seconds*1000):null);return d?d.getTime():0}catch(e){return 0}}
   function regDate(x){try{var t=x&&x.t,d=t&&t.toDate?t.toDate():(t&&t.seconds?new Date(t.seconds*1000):null);return d?d.toISOString().slice(0,10):''}catch(e){return ''}}
   function showDevScreen(kind){XF=false;try{window.__apzAuthForce&&window.__apzAuthForce()}catch(e){}try{window.__apzFT&&window.__apzFT.flush()}catch(e){}dvCss();hideAll();A.classList.add('hide');var o=document.getElementById('apzDv'),x=dvText(kind),code=DVC[kind]||'DL-4';
     if(!o){o=document.createElement('div');o.id='apzDv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','dvT');document.body.appendChild(o)}
     o.innerHTML='<div class="dvh"><span class="capimg" aria-hidden="true"></span><div class="dvb"><b>ASAD PREP ZONE</b><small>CAREER PREPARATION</small></div></div>'+
      '<div class="dvm"><div class="dvi">'+PHI+'</div><h1 id="dvT">'+dvEsc(x.t)+'</h1><p class="dvp">'+dvEsc(x.p)+'</p>'+(x.lead?'<p class="dvs" style="margin-bottom:8px">'+dvEsc(x.lead)+'</p>':'')+
      (x.list?'<ul class="dvl2">'+x.list.map(function(r){return '<li>'+r[0]+'<span>'+dvEsc(r[1])+'</span></li>'}).join('')+'</ul>':'')+
-     x.s.map(function(s){return '<p class="dvs">'+dvEsc(s)+'</p>'}).join('')+(kind==='locked'&&drOn()&&DRS.reg&&webview?'<div id="dvRg">'+regCard()+newCard()+'</div>':'')+
+     x.s.map(function(s){return '<p class="dvs">'+dvEsc(s)+'</p>'}).join('')+(kind==='locked'&&DRS.reg&&webview?'<div id="dvRg">'+regCard()+newCard()+'</div>':'')+
      '<div id="dvS" class="dvt" role="status" aria-live="polite"></div>'+
      (kind==='locked'&&drOn()?(DRS.eligible&&webview?'<button type="button" class="dvbt dvc" id="dvT2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#FFC107" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg><span>Transfer to This Phone</span></button>':'<button type="button" class="dvbt dvc" id="dvR">Request Device Reset</button>')+'<button type="button" class="dvbt dvg" id="dvC">Check Access Again</button>':'<button type="button" class="dvbt dvc" id="dvC">Check Access Again</button>')+
-     '<button type="button" class="dvbt dvg" id="dvI">'+IGI+(kind==='locked'&&drOn()?'<span>Contact Support</span>':'<span>Contact on Instagram</span><small>@asadprepzone</small>')+'</button>'+
+     '<button type="button" class="dvbt dvg" id="dvI">'+IGI+(kind==='locked'?'<span>Contact Support</span>':'<span>Contact on Instagram</span><small>@asadprepzone</small>')+'</button>'+
      '<button type="button" class="dvl" id="dvL">Log Out</button>'+
      '<button type="button" class="dvsd" id="dvD" aria-expanded="false" aria-controls="dvDt">Support details</button>'+
      '<div class="dvdt" id="dvDt" hidden>Support reference: <b>'+code+'</b><br>'+dvEsc(dvMeaning(kind))+'<br>'+dvEsc(dvDiag())+'<br>Share this reference with support when reporting this issue.</div></div><div class="dvf">&copy; ASAD PREP ZONE</div>';
@@ -5182,7 +5183,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   function devName(m){m=String(m||'');return !m?'Android Phone':(/^SM-/i.test(m)?'Samsung '+m:m)}
   function drDay(ms){try{var d=new Date(ms),n=new Date(),t=function(x){return x.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})},k=function(x){return x.getFullYear()*400+x.getMonth()*31+x.getDate()},df=k(n)-k(d);return df===0?'Today, '+t(d):df===1?'Yesterday, '+t(d):d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+', '+t(d)}catch(e){return ''}}
   function dcard(title,name,lines,status){return '<div class="drc"><b>'+dvEsc(title)+'</b><div class="drr"><i aria-hidden="true">'+PHD+'</i><div><span>'+dvEsc(name)+'</span>'+lines.filter(Boolean).map(function(l){return '<small>'+dvEsc(l)+'</small>'}).join('')+'</div>'+(status?'<em>'+dvEsc(status)+'</em>':'')+'</div></div>'}
-  function regCard(){var r=DRS.reg||{};return dcard('Registered Phone',devName(r.model),[r.os||'Android',r.lastAuthorizedAt?'Last active: '+drDay(r.lastAuthorizedAt):''],'Registered')}
+  function regCard(){var r=DRS.reg||{};return dcard('Registered Phone',devName(r.model),[r.os||'Android',r.lastAuthorizedAt?'Last active: '+drDay(r.lastAuthorizedAt):(r.registeredAt?'Registered '+drDay(r.registeredAt):'')],'Registered')}
   function newCard(){var d=devInfo();return dcard('New Device',devName(d.model),['This phone'])}
   function xfBack(){showDevScreen('locked')}
   function xfOpen(){XF=true;drShell('<h1 id="dvT" tabindex="-1">Transfer Your Access</h1><p class="dvp">Your account is registered on another phone. Transferring moves access to this phone.</p>'+regCard()+newCard()+
