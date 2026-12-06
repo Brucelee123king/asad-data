@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612060635,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612061340,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -9,8 +9,8 @@ function chk(x,sig){return crypto.subtle.importKey('jwk',K,{name:'ECDSA',namedCu
  return crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,u8(sig),new TextEncoder().encode(x))})}
 var busy=0,ready=0;
 function safe(){try{if(document.hidden)return true;var q=document.getElementById('view-quiz');if(q&&!q.classList.contains('hidden')&&typeof quizActive!=='undefined'&&quizActive)return false;
- if(document.getElementById('apzIn2'))return false;if(document.querySelector('#obWz,#pfPage,#rmSh,#rmPk,#pfSh,#wzSh,#crOv,#updDlg'))return false;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false}catch(e){}return true}
-function apply(){if(!safe()){setTimeout(apply,document.getElementById('apzIn2')?1200:5000);return}try{var n=document.createElement('div');n.textContent='Updating...';n.setAttribute('style','position:fixed;left:50%;top:calc(14px + var(--sat,0px));transform:translateX(-50%);z-index:2147483647;background:#16a34a;color:#fff;font:700 13px system-ui,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)');document.body.appendChild(n)}catch(e){}
+ if(document.getElementById('apzIn2')||(window.__apzRs&&window.__apzRs.active))return false;if(document.querySelector('#obWz,#pfPage,#rmSh,#rmPk,#pfSh,#wzSh,#crOv,#updDlg'))return false;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false}catch(e){}return true}
+function apply(){if(!safe()){setTimeout(apply,document.getElementById('apzIn2')||(window.__apzRs&&window.__apzRs.active)?1200:5000);return}try{var n=document.createElement('div');n.textContent='Updating...';n.setAttribute('style','position:fixed;left:50%;top:calc(14px + var(--sat,0px));transform:translateX(-50%);z-index:2147483647;background:#16a34a;color:#fff;font:700 13px system-ui,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25)');document.body.appendChild(n)}catch(e){}
  try{sessionStorage.setItem('apzU','1')}catch(e){}setTimeout(function(){location.reload()},350)}
 function check(){if(busy||ready||navigator.onLine===false||!window.crypto||!crypto.subtle)return;busy=1;
 fetch(B+'shell.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var cur=Math.max(V,+L.getItem('shell_v')||0);
@@ -1331,7 +1331,7 @@ html body #auth .side{padding-top:calc(64px + var(--sat))!important}
  var img=I.querySelector('img');img.onerror=function(){img.style.display='none'};   /* safe fallback: the name and tagline still show */
  var over=false,minDone=false,loaded=document.readyState==='complete',started=false,mo=null;
  /* the app is ready when the page has loaded and either the signed-in/guest app is open (html.acok) or the old gate is not covering (no #auth, or #auth visible: an account-state screen) */
- function appReady(){var A=document.getElementById('auth'),h=document.documentElement,c=h.classList;return !A||(c.contains('acok')&&(c.contains('landon')||c.contains('pmaon')))||!A.classList.contains('hide')}   /* ready = Home (or the open route) is really on screen, not just the account state */
+ function appReady(){var A=document.getElementById('auth'),h=document.documentElement,c=h.classList;if(window.__apzRs&&window.__apzRs.active)return true;return !A||(c.contains('acok')&&(c.contains('landon')||c.contains('pmaon')))||!A.classList.contains('hide')}   /* ready = Home (or the open route) is really on screen, not just the account state */
  function fin(){if(over)return;over=true;setTimeout(flush,quiet?260:480);if(mo)mo.disconnect();I.style.pointerEvents='none';I.classList.add('out');try{sessionStorage.setItem('apzI','1');sessionStorage.removeItem('apzU')}catch(e){}setTimeout(rm,quiet?400:700)}
  function tryFin(){if(minDone&&loaded&&appReady())fin()}
  function run(){if(go)return;go=1;I.classList.add('go');setTimeout(function(){I.style.pointerEvents='none'},1670);setTimeout(function(){minDone=true;tryFin()},2125)}
@@ -1343,6 +1343,49 @@ html body #auth .side{padding-top:calc(64px + var(--sat))!important}
  if(window.MutationObserver){mo=new MutationObserver(tryFin);mo.observe(document.documentElement,{attributes:true,attributeFilter:['class']});addEventListener('load',function(){var A=document.getElementById('auth');if(A&&mo)mo.observe(A,{attributes:true,attributeFilter:['class']})},{once:true})}
  if(quiet){minDone=true;tryFin()}else requestAnimationFrame(function(){requestAnimationFrame(start)});
  setTimeout(fin,6000);   /* safety: never block the app */
+})();
+</script>
+<style id="apzRsCss">
+/* Update 21 (approved Style A): branded NEUTRAL startup state. While a previously signed-in student's identity is being verified nothing else is shown: no guest Home, no cards, no bottom navigation. */
+#apzRs{display:none;position:fixed;inset:0;z-index:2147483600;background:#fff;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:24px 24px 6vh;text-align:center;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#061426;opacity:1}
+html.apzRs #apzRs{display:flex}
+#apzRs.out{opacity:0;pointer-events:none;transition:opacity .14s ease-out}
+#apzRs .rs-lg{display:block;width:clamp(120px,36vw,170px);height:auto;margin:0 0 14px}
+#apzRs .rs-nm{font:800 clamp(18px,5.2vw,24px)/1.15 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.14em;color:#061426;margin:0 0 22px}
+#apzRs .rs-sp{width:30px;height:30px;border-radius:50%;border:3px solid #E7EAEE;border-top-color:#FFC107;box-sizing:border-box;margin:0 0 14px}
+/* the spinner is essential feedback: it turns in Lite Mode (which forces 0.01 ms animations) and with reduced motion */
+html body #apzRs .rs-sp{animation:apzRsSpin .9s linear infinite!important}
+@keyframes apzRsSpin{to{transform:rotate(360deg)}}
+#apzRs .rs-tx{font:600 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:#64748B;margin:0;max-width:280px}
+#apzRs .rs-ac{display:none;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+#apzRs.stuck .rs-ac{display:flex}
+#apzRs.stuck .rs-sp{display:none}
+#apzRs .rs-ac button{min-height:48px;min-width:200px;border-radius:14px;font:700 15px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#apzRs .rs-try{border:0;background:#061426;color:#fff}
+#apzRs .rs-gst{border:0;background:transparent;color:#061426}
+#apzRs button:focus-visible{outline:2px solid #FFC107;outline-offset:2px}
+</style>
+<div id="apzRs" role="status" aria-live="polite" aria-label="Restoring your session"><img class="rs-lg" alt="" aria-hidden="true" hidden><p class="rs-nm">ASAD PREP ZONE</p><div class="rs-sp" aria-hidden="true"></div><p class="rs-tx" id="apzRsTx">Restoring your session…</p><div class="rs-ac"><button type="button" class="rs-try" id="apzRsTry">Try again</button><button type="button" class="rs-gst" id="apzRsGst">Continue as guest</button></div></div>
+<script>
+/* Update 21: session restoration state. Active from the very first frame when this phone holds a signed-in student record (ac_state with a uid, even an old one, is kept until an explicit sign-out), and ends ONLY when the identity is decided:
+   a verified student (enter), an authoritative signed-out result (enterGuest / leave), a stop screen (device / blocked / verify), or the student's own "Continue as guest". It is never ended by a timer, so a previously signed-in student never sees a guest page.
+   The signed-shell update reload (loader safe()) waits while it is active. */
+(function(){
+ var h=document.documentElement,R=document.getElementById('apzRs'),S0=null,T=0,tx=document.getElementById('apzRsTx');
+ try{S0=JSON.parse(localStorage.getItem('ac_state')||'null')}catch(e){}
+ var api=window.__apzRs={active:false,prior:!!(S0&&S0.uid&&S0.status==='approved'),t0:0,why:'',kind:'',onRetry:null,onGuest:null};
+ try{var li=document.querySelector('#apzIn2 img');if(li&&li.src){var im=R.querySelector('.rs-lg');im.src=li.src;im.hidden=false}}catch(e){}   /* the official logo of the intro (no second copy of the image) */
+ function say(m){tx.textContent=m}
+ api.begin=function(){if(api.active)return;api.active=true;api.t0=Date.now();api.why='';api.kind='';R.classList.remove('out','stuck');say('Restoring your session…');h.classList.add('apzRs');
+  clearTimeout(T);T=setTimeout(function(){if(api.active&&!R.classList.contains('stuck'))api.stuck(navigator.onLine===false?'offline':'slow')},9000)};
+ /* identity decided: reveal the destination that is already prepared underneath */
+ api.done=function(why){if(!api.active)return;api.active=false;api.why=why||'';clearTimeout(T);R.classList.add('out');setTimeout(function(){if(!api.active){h.classList.remove('apzRs');R.classList.remove('out','stuck')}},180)};
+ /* identity cannot be confirmed right now (offline / slow): an honest message and a way out; never a guest page by itself */
+ api.stuck=function(kind){if(!api.active)return;api.kind=kind||'slow';R.classList.add('stuck');say(kind==='offline'?'You are offline. Connect to the internet to restore your session.':'This is taking longer than usual. Check your connection and try again.')};
+ document.getElementById('apzRsTry').addEventListener('click',function(){R.classList.remove('stuck');say('Restoring your session…');clearTimeout(T);T=setTimeout(function(){if(api.active)api.stuck(navigator.onLine===false?'offline':'slow')},9000);if(api.onRetry)api.onRetry()});
+ document.getElementById('apzRsGst').addEventListener('click',function(){if(api.onGuest)api.onGuest();else api.done('guest')});
+ addEventListener('online',function(){if(api.active&&api.onRetry){R.classList.remove('stuck');say('Restoring your session…');api.onRetry()}});
+ if(api.prior)api.begin();
 })();
 </script>
 <style>
@@ -3164,7 +3207,7 @@ html.dark #payS .pp{background:#061426;color:#f8fafc}html.dark #payS .pi{backgro
   function issbWait(){return !window.__acAdmin&&Date.now()<ISSB_OPEN}
   function issbLeft(){var t=Math.max(0,Math.floor((ISSB_OPEN-Date.now())/1000)),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),x=t%60,z=function(n){return (n<10?'0':'')+n};return (d?d+'d ':'')+z(h)+':'+z(m)+':'+z(x)}
   function cdTick(){var fo=window.__freeOffer||[];['pma','int'].forEach(function(id){var c=L.querySelector('.lcard[data-go="'+id+'"]');if(c&&fo.indexOf(id)>-1&&!c.querySelector('.fo')){var s=document.createElement('span');s.className='fo';s.innerHTML='🎁 Limited offer • FREE till <b>15 Dec</b>';c.appendChild(s)}});var ic=L.querySelector('.lcard[data-go="issb"]');if(ic){var ch=ic.querySelector('.fo');if(issbWait()){if(!ch){ch=document.createElement('span');ch.className='fo soon';ic.appendChild(ch)}var tx='⏳ Opens in '+issbLeft();if(ch.textContent!==tx)ch.textContent=tx}else{if(ch&&ch.classList.contains('soon'))ch.remove();if(!ic.querySelector('.fo')){var s2=document.createElement('span');s2.className='fo';s2.textContent='🎁 Limited offer • FREE';ic.appendChild(s2)}}}L.querySelectorAll('.lcard .bov').forEach(function(x){x.remove()});L.querySelectorAll('.lcard.buyon').forEach(function(x){x.classList.remove('buyon')})}
-  function locks(){var g4h=L.querySelector('.lg4');if(g4h)g4h.style.display=window.__acAdmin?'':'none';var g4b=L.querySelector('.lg4'),lo=L.querySelector('.lcard[data-go="issb"] .lockov');if(g4b&&lo&&!g4b.querySelector('.lockov')){var cl=lo.cloneNode(true);cl.innerHTML=cl.innerHTML.replace(/lkGissb/g,'lkGpdf');g4b.appendChild(cl)}cdTick();var g4=L.querySelector('.lg4');if(g4)g4.classList.toggle('own',BKL.some(function(b){return hasBook(b[3])}));L.querySelectorAll('.lcard[data-go]').forEach(function(b){var lk=!isOpen(b.getAttribute('data-go'));b.classList.toggle('locked',lk);if(lk)b.setAttribute('aria-label','Locked: ask the admin to enable it');else b.removeAttribute('aria-label')});L.querySelectorAll('.cdmc[data-go]').forEach(function(b){var k=b.getAttribute('data-go'),st=modSt(k),e=b.querySelector('.cdst');b.classList.toggle('locked',st==='Locked');st=modLab(k,st);if(e&&e.textContent!==st)e.textContent=st})}
+  function locks(){var g4h=L.querySelector('.lg4');if(g4h)g4h.style.display=window.__acAdmin?'':'none';var g4b=L.querySelector('.lg4'),lo=L.querySelector('.lcard[data-go="issb"] .lockov');if(g4b&&lo&&!g4b.querySelector('.lockov')){var cl=lo.cloneNode(true);cl.innerHTML=cl.innerHTML.replace(/lkGissb/g,'lkGpdf');g4b.appendChild(cl)}cdTick();var g4=L.querySelector('.lg4');if(g4)g4.classList.toggle('own',BKL.some(function(b){return hasBook(b[3])}));L.querySelectorAll('.lcard[data-go]').forEach(function(b){var lk=!isOpen(b.getAttribute('data-go'));b.classList.toggle('locked',lk);if(lk)b.setAttribute('aria-label','Not available yet');else b.removeAttribute('aria-label')});L.querySelectorAll('.cdmc[data-go]').forEach(function(b){var k=b.getAttribute('data-go'),st=modSt(k),e=b.querySelector('.cdst');b.classList.toggle('locked',st==='Locked');st=modLab(k,st);if(e&&e.textContent!==st)e.textContent=st})}
   var msgT=null;function lockMsg(t){var m=document.getElementById('landMsg');if(!m){m=document.createElement('div');m.id='landMsg';document.body.appendChild(m)}m.innerHTML=t||'<b>Locked.</b> To get access, message the admin on <b>Instagram @asadprepzone</b>.<span class="lmgo">Tap here to open Social</span>';m.hidden=false;clearTimeout(msgT);msgT=setTimeout(function(){m.hidden=true},5000);if(!m.__w){m.__w=1;m.onclick=function(e){e.stopPropagation();m.hidden=true;try{window.__nbTap&&window.__nbTap('soc')}catch(x){}};document.addEventListener('pointerdown',function(e){if(!m.hidden&&!m.contains(e.target)){m.hidden=true;clearTimeout(msgT)}},true);window.addEventListener('scroll',function(){if(!m.hidden){m.hidden=true;clearTimeout(msgT)}},{passive:true})}}
   function atMenu(){return !v.classList.contains('hidden')&&typeof curSec!=='undefined'&&curSec===null}
   function show(){try{var lbk=document.getElementById('landBack');if(lbk){var tq=ST==='pma'&&(window.__qMode==='tcc'||window.__qMode==='asf')?window.__qMode:'';if(lbk.__tq!==tq){lbk.__tq=tq;lbk.innerHTML='<i class="fa-solid fa-arrow-left"></i> '+(tq==='tcc'?'TCC':tq==='asf'?'ASF':'Main page')}}}catch(e){}if(ST==='pmahome')locks();document.documentElement.classList.toggle('landon',ST!=='pma');document.documentElement.classList.toggle('pmaon',ST==='pma'&&atMenu())}
@@ -3634,6 +3677,7 @@ html #nbBar button i,html #nbBar button svg{transition:color 240ms cubic-bezier(
 html body #nbPage{opacity:1!important;transform:none!important;transition:none!important}
 #nbVeil{position:fixed;left:0;right:0;top:0;bottom:calc(66px + env(safe-area-inset-bottom,0px));background:#fff;opacity:0;pointer-events:none;z-index:2147483640;transition:opacity 100ms linear}
 #nbVeil.in{transition:opacity 170ms ease-out}
+html.nbhide #nbVeil{bottom:0}
 @media(min-width:900px){#nbVeil{bottom:0;left:88px}}
 @media(prefers-reduced-motion:reduce){html body #nbBar #nbInd{transition:transform 160ms ease-out!important}html body #nbBar #nbInd.nbnoanim{transition:none!important}#nbVeil{display:none!important}#nbBar button i,#nbBar button svg{transition:none!important}}
 /* desktop: the same four destinations as a navigation rail on the left */
@@ -3746,7 +3790,7 @@ html.dark #nbBar button{color:#f8fafc!important}html.dark #nbBar button.on b{col
      fn runs while the veil is opaque (destination is prepared before it is revealed). Direct (no animation) for: reduced motion, active test, programmatic/silent navigation, nested calls, or window.__apzFTOff. o.cancel: a newer request replaces a pending one (tab taps); otherwise a pending one is flushed first so no navigation is ever dropped. */
   function ftRun(f){swapping++;try{f()}finally{swapping--}}
   function FT(fn,o){o=o||{};var n=window.__nav;
-    if(swapping||!veil||rm()||busy()||window.__apzFTOff||!window.__apzFTReady||(n&&(n.silent||n.tabSwitching))){ftRun(fn);return}
+    if(swapping||!veil||rm()||(busy()&&!o.test)||window.__apzFTOff||!window.__apzFTReady||(n&&(n.silent||n.tabSwitching))){ftRun(fn);return}
     if(vPend){var pf=vPend.fn;vPend=null;clearTimeout(vT);if(!o.cancel)ftRun(pf)}
     var tok=++vTok;clearTimeout(vT);veil.classList.remove('in');
     function swap(){if(tok!==vTok||vPend!==swap)return;vPend=null;clearTimeout(vT);ftRun(fn);veil.classList.add('in');veil.style.opacity='0';vT=setTimeout(function(){if(tok===vTok)veil.classList.remove('in')},220)}
@@ -4524,7 +4568,9 @@ html.dark #qStar.on{background:rgba(120,53,15,.5)}
     var nums=t.filter(function(w){return /\d/.test(w)}),words=t.filter(function(w){return !/\d/.test(w)}).sort();
     return words.join(' ')+'#'+nums.join(' ');   /* word order ignored; numbers keep their order (60% of 90 is not 90% of 60) */
   }
-  function ansKey(q){var t=(q.options&&q.options[q.correct])||'';return String(t).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+  /* identity of a question = wording + marked answer. A PICTURE question (q.stem holds its pictures) also includes the pictures: its written stem is only a caption ("Find the missing figure"),
+     so two different figures with the same answer letter are NOT the same question (Update 21: 64 Non-Verbal questions had collapsed into 6 false repeats) */
+  function ansKey(q){var t=(q.options&&q.options[q.correct])||'',s=String(t).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(q.stem){try{s+='|'+JSON.stringify(q.stem).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}catch(e){}}return s}
   window.__rngCore={strip:strip,normKey:normKey,ansKey:ansKey};
   /* custom tests (CUS-*) must not appear as tiles / counts inside the 1000 MCQs section */
   function hideCus(fn){return function(){var st={};Object.keys(ALL).forEach(function(k){if(k.indexOf('CUS-')===0){st[k]=ALL[k];delete ALL[k]}});try{return fn.apply(this,arguments)}finally{Object.assign(ALL,st)}}}
@@ -4903,7 +4949,7 @@ html.s18on:not(.landon) main{padding-top:calc(24px + var(--sat,env(safe-area-ins
     /* the count line is the leaf text that STARTS with "N Tests" (a description such as "PMA 159 test experiences" is not a count) */
     var sm=[].slice.call(b.querySelectorAll('div,span,small,p')).filter(function(e){return !e.children.length||e.children.length===1&&e.children[0].tagName==='I'}).map(txt).filter(function(x){return /[A-Za-z0-9]/.test(x)}),mt='';for(var j=0;j<sm.length;j++)if(/^\d[\d,]*\s*Tests?\b/i.test(sm[j])||/^PMA [\d ]+to \d+ • \d+ Tests/.test(sm[j])){mt=sm[j];break}
     var ds=sm.filter(function(x){return x!==mt&&x!==ttl&&!/^(Open|Start)$/i.test(x)})[0]||'',tm=/(\d[\d,]*)\s*Tests?\b/i.exec(mt.replace(/^PMA [\d ]+to \d+ • /,'')),qm=/(\d[\d,]*)\s*MCQs/i.exec(mt);
-    return {t:'c',b:b,ttl:ttl||clean(txt(b)).slice(0,60),d:ds,tn:tm?+tm[1].replace(/,/g,''):0,qn:qm?+qm[1].replace(/,/g,''):0,lk:lk||/not enabled/i.test(txt(b))}}
+    return {t:'c',b:b,ttl:ttl||clean(txt(b)).slice(0,60),d:ds,tn:tm?+tm[1].replace(/,/g,''):0,qn:qm?+qm[1].replace(/,/g,''):0,lk:lk}}
   /* genuine per-test status for THIS account and THIS course (the storage layer maps the keys per course and per account) */
   /* genuine per-test status for THIS account and THIS course (the storage layer maps the keys per course and per account).
      r10h_ entries (results_block): c = score %, w/s = wrong/skipped %, r/x/k = correct/wrong/skipped counts, n = questions; old entries may be bare numbers (score %).
@@ -4940,7 +4986,7 @@ html.s18on:not(.landon) main{padding-top:calc(24px + var(--sat,env(safe-area-ins
     function flush(){if(cells){h+='<div class="s18-g">'+cells+'</div>';cells=''}}
     function pt(l,no){var m=/^(.*?)\s*[\u2013\u2014-]\s*(Part|Test)\s*(\d+)\s*$/i.exec(l);return m?{m:m[1],n:m[2].toUpperCase()+' '+('0'+m[3]).slice(-2)}:{m:l,n:'TEST '+('0'+no).slice(-2)}}
     rows.forEach(function(r,i){if(r.t==='c'){if(kind&&kind!=='c')flush();kind='c';var m=[];if(r.tn)m.push(fmt(r.tn)+(r.tn===1?' test':' tests'));if(r.qn)m.push(fmt(r.qn)+' questions');
-        cells+='<button type="button" class="s18-r'+(r.lk?' lk':'')+'" data-s18i="'+i+'"><span class="s18-ic" aria-hidden="true"><i class="fa-solid '+(r.lk?'fa-lock':(U?U.icon(r.ttl):'fa-file-lines'))+'"></i></span><span class="s18-x"><b>'+esc(r.ttl)+'</b>'+(m.length?'<small>'+esc(m.join(' · '))+'</small>':'')+(r.lk?'<small class="s18-st">Not enabled for your account</small>':'')+'</span><span class="s18-ch" aria-hidden="true"><span>'+(r.lk?'Locked':'Open')+'</span><i class="fa-solid fa-chevron-right"></i></span></button>';shown++;return}
+        cells+='<button type="button" class="s18-r'+(r.lk?' lk':'')+'" data-s18i="'+i+'"><span class="s18-ic" aria-hidden="true"><i class="fa-solid '+(r.lk?'fa-lock':(U?U.icon(r.ttl):'fa-file-lines'))+'"></i></span><span class="s18-x"><b>'+esc(r.ttl)+'</b>'+(m.length?'<small>'+esc(m.join(' · '))+'</small>':'')+'</span><span class="s18-ch" aria-hidden="true"><span>'+(r.lk?'Locked':'Open')+'</span><i class="fa-solid fa-chevron-right"></i></span></button>';shown++;return}
       if(kind&&kind!=='t')flush();kind='t';
       var lab=seen[r.ttl]>1&&r.bd&&r.bd!==r.ttl?r.ttl+' ('+r.bd+')':r.ttl;if(q&&lab.toLowerCase().indexOf(q)<0)return;shown++;
       var x=st(r.k,r.n),no=tests.indexOf(r)+1,P=pt(lab,no);if(SAME)P={m:P.n.replace(/^(PART|TEST)\s*0*(\d+)$/,function(z,w,d){return w.charAt(0)+w.slice(1).toLowerCase()+' '+d}),n:''};var act=r.lk?'Locked':x.rs?'Resume':(x.best!==null||x.att)?'Retake Test':'Start Test',
@@ -4966,7 +5012,7 @@ html.s18on:not(.landon) main{padding-top:calc(24px + var(--sat,env(safe-area-ins
   new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t===BOX||BOX.contains(t))continue;sched();return}}).observe(VS,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
   window.addEventListener('apz-owner',function(){SIG='';sched()});window.addEventListener('pageshow',function(){SIG='';sched()});
   var f=window.showSelect;if(typeof f==='function')window.showSelect=function(){var r=f.apply(this,arguments);SIG='';draw();return r};
-  window.__s18={draw:function(){SIG='';draw()},rows:function(){return LAST?LAST.rows.map(function(r){return {t:r.t,k:r.k,n:r.n,ttl:r.ttl,bd:r.bd,lk:r.lk,tn:r.tn,qn:r.qn}}):[]},on:function(){return H.classList.contains('s18on')}};
+  window.__s18={st:st,dur:dur,draw:function(){SIG='';draw()},rows:function(){return LAST?LAST.rows.map(function(r){return {t:r.t,k:r.k,n:r.n,ttl:r.ttl,bd:r.bd,lk:r.lk,tn:r.tn,qn:r.qn}}):[]},on:function(){return H.classList.contains('s18on')}};
   sched();
 })();
 </script>
@@ -5205,10 +5251,10 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   var L=window.__LOCK;if(!L)return;
   var $=function(i){return document.getElementById(i)};
   var NAMES={o:'1000 MCQs',pma:'PMA 159 MCQs',fa:'Forces Academy Lahore MCQs',hk:'Hakeem Force Academy MCQs',lc:'PMA 158 Long Course MCQs',pg:'Pro Genius Academy MCQs',nv:'Non Verbal PMA Test',cn:'Constitution of Pakistan',iv:'100 Most Repeated Questions',en:'Academic PMA MCQs',lf:'Light Forces Academy MCQs',hf:'Haroon Force Academy'};
-  var DAY=86400000,EXP=(L.expiryDays||7)*DAY,ids=Object.keys(L.cats),ST={},busy=false,ALLOWED=null,GETKEY=null;
+  var DAY=86400000,EXP=(L.expiryDays||7)*DAY,ids=Object.keys(L.cats),ST={},busy=false,ALLOWED=null,GETKEY=null,SYNCP=null,LOADING=0,WAITERS=[];
   var subtle=window.crypto&&window.crypto.subtle,okEnv=!!subtle&&typeof DecompressionStream!=='undefined';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
-  function toast(m){var t=$('lkToast');t.textContent=m;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(function(){t.style.display='none'},8000)}
+  function toast(m){var t=$('lkToast');t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.textContent=m;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(function(){t.style.display='none'},8000)}
   window.__lkToast=toast;
   function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
   function hex(u){var s='';for(var i=0;i<u.length;i++)s+=('0'+u[i].toString(16)).slice(-2);return s}
@@ -5229,7 +5275,39 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   function getJSON(path){return fetch(L.base+path,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
   var fetchLock=function(){return getJSON('lock.json?t='+Date.now())};
   var fetchCat=function(id,v){return getJSON('data/'+id+'.json?v='+encodeURIComponent(v||Date.now()))};
+  /* Update 21: the collection keys are only a delivery mechanism, never a user-facing access gate.
+     open     = the questions are loaded
+     pending  = the signed-in student is allowed and the keys are still loading (a normal, short state after sign-in or restore)
+     failed   = loading finished without content (offline, server problem)
+     denied   = this account (or a guest) has no allowance for the collection
+   __isLocked keeps its old meaning (no questions loaded yet) for the code that must not read the empty placeholders. */
   window.__isLocked=function(id){return !!L.cats[id]&&!ST[id]};
+  window.__lkState=function(id){
+    if(!L.cats[id]||ST[id])return 'open';
+    /* a fast start from the saved session has an allowance but no key getter until the online account check ends: that is still "pending", not "failed" */
+    var vb=false;try{vb=!GETKEY&&navigator.onLine!==false&&typeof window.__acBusy==='function'&&!!window.__acBusy()}catch(e){}
+    if(!ALLOWED||LOADING>0||busy||vb)return ALLOWED&&!ALLOWED[id]?'denied':'pending';
+    return ALLOWED[id]?'failed':'denied'};
+  var NOTICE={pending:'Preparing your questions…',failed:'Could not load this collection right now. Check your connection and try again.',denied:'This collection is not available on your account.',guest:'Sign in to open this collection.'};
+  /* resolves true once the questions of the collection are loaded, false when they cannot be (never rejects, never waits forever) */
+  window.__lkReady=function(id,max){
+    if(!window.__isLocked(id))return Promise.resolve(true);
+    var t0=Date.now(),lim=max||20000;
+    return new Promise(function(res){
+      (function poll(){
+        if(!window.__isLocked(id))return res(true);
+        var s=window.__lkState(id);
+        if(s==='denied')return res(false);
+        if(s==='failed'){
+          if(navigator.onLine&&!poll.re&&GETKEY){poll.re=1;fromServerKey(id).then(function(){refreshAll();poll()});return}
+          return res(false)}
+        if(Date.now()-t0>lim)return res(false);
+        setTimeout(poll,60)})()})};
+  function unavailable(id){
+    var s=window.__lkState(id);
+    if(s==='denied')toast(window.__acGuest?NOTICE.guest:NOTICE.denied);
+    else{toast(NOTICE.failed);try{sync()}catch(e){}}}
+  window.__lkNotice=unavailable;
   function refreshAll(){
     try{if(window.__flatReset)window.__flatReset();if(window.__rngReset)window.__rngReset()}catch(e){}
     try{renderSelect();renderPMA();renderFA();renderHK();renderLC();if(typeof renderPG==='function')renderPG();if(typeof renderNV==='function')renderNV();applySec()}catch(e){}
@@ -5246,15 +5324,23 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
       applyData(id,r.data);ls('lk_k_'+id,hex(r.raw));ls('lk_v_'+id,r.file.v);ls('lk_t_'+id,String(Date.now()));
       return idbSet(id,r.file)});
   }
-  window.__openLock=function(id,cb){toast('This category is not enabled for your account. Ask the admin to enable it.')};
+  window.__openLock=function(id,cb){unavailable(id)};
   var _os=window.openSec;
-  window.openSec=function(id){if(id&&window.__isLocked(id)){toast('This category is not enabled for your account. Ask the admin to enable it.');return}return _os.apply(this,arguments)};
+  window.openSec=function(id){
+    if(id&&window.__isLocked(id)){
+      var self=this,a=arguments,s=window.__lkState(id);
+      if(s==='pending')toast(NOTICE.pending);
+      window.__lkReady(id).then(function(ok){
+        var t=$('lkToast');
+        if(ok){if(t&&t.textContent===NOTICE.pending)t.style.display='none';/* re-dispatch through the outermost openSec so the Back history records the screen the student is still on */window.openSec.apply(self,a)}
+        else unavailable(id)});
+      return}
+    return _os.apply(this,arguments)};
   function decorate(){
     var m=$('sec-menu');if(!m)return;
     m.querySelectorAll('button[onclick^="openSec("]').forEach(function(b){
       var mm=/openSec\('([a-z]+)'\)/.exec(b.getAttribute('onclick')||'');if(!mm)return;
-      var lk=window.__isLocked(mm[1]);var sm=b.querySelector('.text-white\\/80');
-      if(sm){if(lk&&!sm.getAttribute('data-lk')){sm.setAttribute('data-lk','1');sm.textContent='🔒 Not enabled for you - ask the admin'}}
+      /* Update 21: no lock label; the row opens the collection (waiting for its keys when needed) */
     });
   }
   var _rm=window.renderMenu;if(typeof _rm==='function')window.renderMenu=function(){var r=_rm.apply(this,arguments);try{decorate()}catch(e){}return r};
@@ -5266,7 +5352,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   }
   function fromServerKey(id){
     if(!GETKEY||!navigator.onLine)return Promise.resolve();
-    return GETKEY(id).then(function(pw){return unlockWith(id,pw)}).catch(function(e){if(e&&e.pw)toast('"'+(NAMES[id]||id)+'" is being updated by the admin. Try again a little later.')})
+    return GETKEY(id).then(function(pw){return unlockWith(id,pw)}).catch(function(e){if(e&&e.pw)toast('"'+(NAMES[id]||id)+'" is being updated. Please try again in a moment.')})
   }
   function syncOne(id,lock){
     var h=ls('lk_k_'+id);
@@ -5281,10 +5367,12 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     }).catch(function(){});
   }
   function sync(){
-    if(busy||!okEnv||!navigator.onLine||!ALLOWED)return Promise.resolve();
+    if(!okEnv||!navigator.onLine||!ALLOWED)return Promise.resolve();
+    if(busy&&SYNCP)return SYNCP;
+    if(busy)return Promise.resolve();
     if(typeof quizActive!=='undefined'&&quizActive)return Promise.resolve();
     busy=true;
-    return fetchLock().then(function(lock){return Promise.all(ids.filter(function(i){return ALLOWED[i]}).map(function(id){return syncOne(id,lock)}))}).catch(function(){}).then(function(){busy=false;ls('lk_sync',String(Date.now()));refreshAll()});
+    return SYNCP=fetchLock().then(function(lock){return Promise.all(ids.filter(function(i){return ALLOWED[i]}).map(function(id){return syncOne(id,lock)}))}).catch(function(){}).then(function(){busy=false;SYNCP=null;ls('lk_sync',String(Date.now()));refreshAll()});
   }
   window.__lkSync=sync;
   /* called by the login part: which categories this person may open + how to get a category password from the server */
@@ -5293,7 +5381,9 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     var jobs=ids.map(function(id){
       if(!ALLOWED[id]){return forget(id).then(function(){if(ST[id])relock(id)})}
       return loadSaved(id)});
-    var rf=function(){if(window.__apzAfterIntro)window.__apzAfterIntro(refreshAll);else refreshAll()};return Promise.all(jobs).then(function(){rf();return sync()}).then(function(){rf()});
+    var rf=function(){if(window.__apzAfterIntro)window.__apzAfterIntro(refreshAll);else refreshAll()};
+    LOADING++;var done=function(){LOADING=Math.max(0,LOADING-1)};
+    return Promise.all(jobs).then(function(){rf();return sync()}).then(function(){done();rf()},function(){done();rf()});
   };
   window.__lkForgetAll=function(){ALLOWED={};return Promise.all(ids.map(function(id){return forget(id).then(function(){if(ST[id])relock(id)})})).then(refreshAll)};
   window.__lkAllowed=function(){return ALLOWED};
@@ -5388,17 +5478,19 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     try{window.__apzAv&&window.__apzAv.refresh()}catch(e){}try{window.__landAuth&&window.__landAuth()}catch(e){}if(ix13){try{window.__nav&&window.__nav.reset()}catch(e){}}try{window.__apzAuthClose&&window.__apzAuthClose()}catch(e){}try{dvClose()}catch(e){}
     if(window.__afterLogin){var af0=window.__afterLogin;window.__afterLogin=null;setTimeout(function(){try{af0()}catch(e){}},700)}
     if(window.__pendingRoute){var pr0=window.__pendingRoute;window.__pendingRoute=null;setTimeout(function(){try{window.__landRoute(pr0)}catch(e){}},500)}
+    try{window.__apzRs&&window.__apzRs.done('student')}catch(e){}
     return window.__lkSetAllowed(cats,offline||!fs?null:getKey);
   }
-  function leave(){try{dvClose()}catch(e){}try{window.__apzOwner&&window.__apzOwner('')}catch(e){}try{window.__nav&&window.__nav.reset()}catch(e){}try{window.__acGuest=true;window.__apzAv&&window.__apzAv.refresh()}catch(e){}document.documentElement.classList.remove('acok','acadmin');try{onOff()}catch(e){}ls('ac_state',null);ls('ac_name',null);try{localStorage.removeItem('lzk')}catch(e){}if(window.__lkForgetAll)window.__lkForgetAll()}
+  function leave(){try{window.__apzRs&&window.__apzRs.done('leave')}catch(e){}try{dvClose()}catch(e){}try{window.__apzOwner&&window.__apzOwner('')}catch(e){}try{window.__nav&&window.__nav.reset()}catch(e){}try{window.__acGuest=true;window.__apzAv&&window.__apzAv.refresh()}catch(e){}document.documentElement.classList.remove('acok','acadmin');try{onOff()}catch(e){}ls('ac_state',null);ls('ac_name',null);try{localStorage.removeItem('lzk')}catch(e){}if(window.__lkForgetAll)window.__lkForgetAll()}
   /* STARTUP FLOW (approved 2026-12-02): fresh launch > premium intro > Home directly. Login / Sign Up stay available through window.__acShowLogin(). Original flow: pma159/backups/startup_flow_original/ */
   /* guest: Home opens, nothing protected unlocks (no cats, no free-offer keys, server rules still deny every key read without a signed-in approved account) */
-  function enterGuest(){cur=null;try{window.__apzOwner&&window.__apzOwner('')}catch(e){}window.__acGuest=true;window.__acCats=[];window.__acEmail='';window.__acAdmin=false;document.documentElement.classList.add('acok');document.documentElement.classList.remove('acadmin');A.classList.add('hide');try{$('authUser').style.display='none'}catch(e){}try{window.__apzAv&&window.__apzAv.refresh()}catch(e){}try{window.__landAuth&&window.__landAuth()}catch(e){}return window.__lkSetAllowed([],null)}
+  function enterGuest(){cur=null;try{window.__apzRs&&window.__apzRs.done('guest')}catch(e){}try{window.__apzOwner&&window.__apzOwner('')}catch(e){}window.__acGuest=true;window.__acCats=[];window.__acEmail='';window.__acAdmin=false;document.documentElement.classList.add('acok');document.documentElement.classList.remove('acadmin');A.classList.add('hide');try{$('authUser').style.display='none'}catch(e){}try{window.__apzAv&&window.__apzAv.refresh()}catch(e){}try{window.__landAuth&&window.__landAuth()}catch(e){}return window.__lkSetAllowed([],null)}
   window.__apzHome=function(){if(window.__nbTapNow)window.__nbTapNow('home');else if(window.__nbTap)window.__nbTap('home');else if(window.__landHome)window.__landHome()};
   window.__acShowLogin=function(){if(window.__apzAuth)window.__apzAuth.open('login');else showLogin()};
   function cached(user){
     var s=null;try{s=JSON.parse(ls('ac_state'))}catch(e){}
     if(s&&s.status==='approved'&&(!user||s.uid===user.uid)&&Date.now()-s.t<EXP&&s.t<=Date.now()+864e5)return enter(user,s.cats||[],true);
+    if(user&&window.__apzRs&&window.__apzRs.active){window.__apzRs.stuck(navigator.onLine===false?'offline':'slow');return Promise.resolve()}   /* Update 21: a signed-in student whose approval cannot be re-verified right now sees an honest neutral message (Try again / Continue as guest), never a guest page by itself */
     return enterGuest();   /* no valid cached session (offline, expired or signed out): Home opens as a guest, protected content stays locked */
   }
   /* ---- step-by-step sign-up (one question per page, like Instagram); no waiting page: everyone enters the app, the 3 preparations stay locked until the admin ticks them ---- */
@@ -5510,10 +5602,10 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     if(!user){done();leave();if(!(wzOn&&WZ&&WZ.pre))enterGuest();return Promise.resolve()}
     var email=(user.email||'').toLowerCase();
     var admin=email===ADMIN;
-    if(admin&&!user.emailVerified){done();try{window.__apzShowVerify&&window.__apzShowVerify(user)}catch(e){}return Promise.resolve()}
+    if(admin&&!user.emailVerified){done();try{window.__apzRs&&window.__apzRs.done('verify');window.__apzShowVerify&&window.__apzShowVerify(user)}catch(e){}return Promise.resolve()}
     if(admin){done();return enter(user,ALLCATS)}
     /* NEW accounts (created after the new sign-up release) must verify their e-mail first; existing students are not affected */
-    if(window.__apzNeedVerify&&window.__apzNeedVerify(user)){done();window.__apzShowVerify(user);return Promise.resolve()}
+    if(window.__apzNeedVerify&&window.__apzNeedVerify(user)){done();try{window.__apzRs&&window.__apzRs.done('verify')}catch(e){}window.__apzShowVerify(user);return Promise.resolve()}
     /* FAST START (2026-12-02): a student with a recent verified session (same uid, cached categories, < 2 days) sees Home at once from the cache; the server checks below then run in the background and still lock / block / refresh as before. Keys stay cached-only until the online check finishes. */
     try{var cs=JSON.parse(ls('ac_state')||'null');if(cs&&cs.status==='approved'&&cs.uid===user.uid&&Date.now()-cs.t<EXP&&cs.t<=Date.now()+864e5&&!document.documentElement.classList.contains('acok'))enter(user,cs.cats||[],true)}catch(e){}
     /* the phone check and the account check go to the server at the same time (faster start on a slow network) */
@@ -5599,7 +5691,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   function dvDiag(){return 'Slot: '+(webview?'phone':'computer/browser')+' | Registered: '+(DVD.reg||'unknown')+' | Identity: '+(DEVFRESH?'created on this launch':'kept from an earlier launch')}
   function regMs(x){try{var t=x&&x.t,d=t&&t.toDate?t.toDate():(t&&t.seconds?new Date(t.seconds*1000):null);return d?d.getTime():0}catch(e){return 0}}
   function regDate(x){try{var t=x&&x.t,d=t&&t.toDate?t.toDate():(t&&t.seconds?new Date(t.seconds*1000):null);return d?d.toISOString().slice(0,10):''}catch(e){return ''}}
-  function showDevScreen(kind){XF=false;try{window.__apzAuthForce&&window.__apzAuthForce()}catch(e){}try{window.__apzFT&&window.__apzFT.flush()}catch(e){}dvCss();A.classList.add('hide');var o=document.getElementById('apzDv'),x=dvText(kind),code=DVC[kind]||'DL-4';
+  function showDevScreen(kind){XF=false;try{window.__apzRs&&window.__apzRs.done('screen')}catch(e){}try{window.__apzAuthForce&&window.__apzAuthForce()}catch(e){}try{window.__apzFT&&window.__apzFT.flush()}catch(e){}dvCss();A.classList.add('hide');var o=document.getElementById('apzDv'),x=dvText(kind),code=DVC[kind]||'DL-4';
     if(!o){o=document.createElement('div');o.id='apzDv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','dvT');document.body.appendChild(o)}
     o.innerHTML='<div class="dvh"><span class="capimg" aria-hidden="true"></span><div class="dvb"><b>ASAD PREP ZONE</b><small>CAREER PREPARATION</small></div></div>'+
      '<div class="dvm"><div class="dvi">'+(kind==='blocked'||kind==='noaccess'?SHI:PHI)+'</div><h1 id="dvT">'+dvEsc(x.t)+'</h1><p class="dvp">'+dvEsc(x.p)+'</p>'+(x.lead?'<p class="dvs" style="margin-bottom:8px">'+dvEsc(x.lead)+'</p>':'')+
@@ -5731,50 +5823,66 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   /* Home must never wait for Firebase / the network: with no recent verified session the app opens as a guest at once (a signed-in student is upgraded as soon as the account check finishes). */
   var S0=null;try{S0=JSON.parse(ls('ac_state')||'null')}catch(e){}
   var HAS0=!!(S0&&S0.status==='approved'&&S0.uid&&Date.now()-S0.t<EXP&&S0.t<=Date.now()+864e5);
-  if(!HAS0&&!(wzOn&&WZ&&WZ.pre))enterGuest();
+  /* Update 21: a phone that holds a signed-in student record (even an old one) starts in the neutral restore state (restore_block) and NEVER shows a guest Home: the destination is decided only by enter / enterGuest / leave / a stop screen. */
+  var RS=window.__apzRs,RSP=!!(RS&&RS.active);
+  if(!HAS0&&!RSP&&!(wzOn&&WZ&&WZ.pre))enterGuest();
+  if(RS){
+    RS.onRetry=function(){if(!RS.active)return;var u=auth&&auth.currentUser;if(u)handle(u);else if(auth)handle(null);else cached(null)};
+    RS.onGuest=function(){enterGuest()};
+  }
   if(!auth){cached(null)}
   else{
-    var first=true;
-    FB.onAuthStateChanged(auth,function(u){first=false;handle(u)},function(){cached(null)});
-    setTimeout(function(){if(first&&!document.documentElement.classList.contains('acok')){if(auth.currentUser)cached(auth.currentUser);else enterGuest()}},4000);
+    var first=true,nullT=0;
+    /* the first answer "nobody is signed in" while a student record exists is only believed when the SDK says its state is ready, or after a short grace period for a late non-null answer (auth hydration is not a logout) */
+    FB.onAuthStateChanged(auth,function(u){
+      if(u&&nullT){clearTimeout(nullT);nullT=0}
+      if(!u&&first&&RS&&RS.active&&typeof auth.authStateReady!=='function'){first=false;nullT=setTimeout(function(){nullT=0;handle(null)},1200);return}
+      first=false;handle(u)},function(){cached(null)});
+    setTimeout(function(){if(first&&!document.documentElement.classList.contains('acok')){if(auth.currentUser)cached(auth.currentUser);else if(RS&&RS.active)RS.stuck(navigator.onLine===false?'offline':'slow');else enterGuest()}},4000);
   }
 })();
 </script>
 
 
 <style>
-#rsDim{position:fixed;inset:0;z-index:2147483000;background:rgba(6,20,38,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s}
+/* Update 21 (approved Leave Test dialog, Style B): ONE reusable centered modal for "Leave this test?" and "Continue your test?". White card, 1px border, no glow, no hard shadow;
+   fades in/out (no slide); the production Lite Mode forces 0.01 ms durations, so the fade is restated with a high-specificity rule (reduced motion = instant). */
+#rsDim{position:fixed;inset:0;z-index:2147483000;background:rgba(6,20,38,.5);opacity:0;pointer-events:none;transition:opacity .18s ease-out}
 #rsDim.on{opacity:1;pointer-events:auto}
-/* leave / resume box: cream (design 5) + big stopped clock (design 10); shining bar in the test colour */
-#rsSh{--cb:#ffffff;--ct:#061426;--cm:#64748b;--cl:#e2e8f0;--cd:#e2e8f0;--cbb:#ffffff;--cbt:#64748b;--ac:#64748b;--rsc:#0d9488;
-  position:fixed;left:0;right:0;bottom:0;z-index:2147483001;max-width:520px;margin:0 auto;background:var(--cb);color:var(--ct);border-radius:28px 28px 0 0;padding:22px 22px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-html.dark #rsSh{--cb:#64748b;--ct:#f8fafc;--cm:#64748b;--cl:#64748b;--cd:#64748b;--cbb:linear-gradient(180deg,#64748b,#64748b);--cbt:#f8fafc;--ac:#e2e8f0;box-shadow:0 -10px 40px rgba(0,0,0,.6)}
-#rsSh.on{transform:none}
-html.rsLock,html.rsLock body{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}html.rsLock #rsSh,html.rsLock #rsSh *{touch-action:pan-y}#rsSh{overscroll-behavior:contain}
-#rsSh .rs-tag{display:block;color:var(--ac);font-weight:800;letter-spacing:.12em;font-size:11px;text-transform:uppercase;padding-right:40px}
-#rsSh h2{margin:6px 0 0;font-size:24px;font-weight:800;color:var(--ct)}
-#rsSh .rs-ck{text-align:center;margin:12px 0 4px}#rsSh .rs-cl{color:var(--ac);font-weight:800;font-size:12px;letter-spacing:.08em}
-#rsSh .rs-t{display:block;font-size:62px;font-weight:800;letter-spacing:2px;line-height:1.1;font-variant-numeric:tabular-nums}#rsSh .rs-ck span{color:var(--cm);font-size:13px;font-weight:700}
-#rsSh .rs-bar{position:relative;height:16px;border-radius:99px;background:linear-gradient(180deg,#05080f,#121b2b);margin:16px 0 8px;padding:3px;box-shadow:inset 0 2px 5px rgba(0,0,0,.8),inset 0 -1px 1px rgba(255,255,255,.08),0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.18)}
-#rsSh .rs-bar i{position:relative;display:block;height:100%;border-radius:99px;transition:width .5s;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--rsc) 25%,transparent) 0%,var(--rsc) 45%,color-mix(in srgb,var(--rsc) 55%,#fff) 85%,#fff 100%);
-  box-shadow:0 0 6px var(--rsc),0 0 14px var(--rsc),0 0 26px color-mix(in srgb,var(--rsc) 60%,transparent);animation:rsGlow 1.8s ease-in-out infinite}
-#rsSh .rs-bar i:before{content:"";position:absolute;right:-4px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,color-mix(in srgb,var(--rsc) 60%,#fff) 45%,transparent 72%);filter:blur(.5px)}
-#rsSh .rs-bar i:after{content:"";position:absolute;top:2px;left:6px;right:10px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7))}
-@keyframes rsGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
-html.lite #rsSh .rs-bar i{animation-duration:1.8s!important;animation-iteration-count:infinite!important}
-@media(prefers-reduced-motion:reduce){html.lite body #rsSh .rs-bar i,html body #rsSh .rs-bar i{animation:none!important}}
-#rsSh .rs-ln{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--cl);font-size:15px}#rsSh .rs-ln span{color:var(--cm)}#rsSh .rs-ln:last-of-type{border:0}
-#rsSh .rs-b1{display:block;width:100%;height:56px;border-radius:18px;border:1px solid var(--cd);background:var(--cbb);color:var(--cbt);font-size:16px;font-weight:800;margin-top:16px;box-shadow:0 8px 20px rgba(100,116,139,.16);cursor:pointer}
-#rsSh .rs-b2{display:block;width:100%;border:0;background:none;color:var(--ac);font-weight:800;font-size:15px;margin-top:12px;padding:6px;cursor:pointer}
-#rsSh .rs-x{position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--cl);border:0;display:flex;align-items:center;justify-content:center;color:var(--cm);font-size:15px;cursor:pointer}
+#rsSh{position:fixed;left:50%;top:50%;z-index:2147483001;box-sizing:border-box;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;background:#fff;color:#061426;border:1px solid var(--apz-border,#D4DBE4);border-radius:22px;padding:22px 20px 18px;text-align:center;font-family:"Plus Jakarta Sans",system-ui,sans-serif;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.97);transition:opacity .18s ease-out,transform .18s ease-out;overscroll-behavior:contain}
+#rsSh.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+@media (prefers-reduced-motion:no-preference){html body #rsSh{transition:opacity .18s ease-out,transform .18s ease-out!important}html body #rsDim{transition:opacity .18s ease-out!important}}
+@media (prefers-reduced-motion:reduce){html body #rsSh,html body #rsDim{transition:none!important}}
+html.rsLock,html.rsLock body{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}html.rsLock #rsSh,html.rsLock #rsSh *{touch-action:pan-y}
+#rsSh .rs-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--apz-border,#D4DBE4);display:flex;align-items:center;justify-content:center;color:#061426;font-size:15px;cursor:pointer;padding:0}
+#rsSh .rs-ic{position:relative;width:76px;height:76px;margin:2px auto 12px;display:grid;place-items:center}
+#rsSh .rs-ic:before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #FFF1C2;border-top-color:#FFC107;border-right-color:#FFC107;transform:rotate(-35deg)}
+#rsSh .rs-ic i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--apz-ico-bg,#061426);color:var(--apz-ico-fg,#FFC107);font-size:23px}
+#rsSh h2{margin:0;font-size:22px;line-height:1.2;font-weight:800;color:#061426}
+#rsSh .rs-tag{margin:6px 0 14px;font-size:14px;line-height:1.35;font-weight:600;color:#64748B;overflow-wrap:anywhere}
+#rsSh .rs-bx{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#rsSh .rs-bx div{border:1px solid var(--apz-border,#D4DBE4);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff}
+#rsSh .rs-bx span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#64748B}
+#rsSh .rs-bx b{font-size:21px;font-weight:800;line-height:1.2;color:#061426;font-variant-numeric:tabular-nums}
+#rsSh .rs-bar{position:relative;height:8px;border-radius:99px;background:#E7EAEE;margin:18px 9px 6px}
+#rsSh .rs-bar i{position:relative;display:block;height:100%;border-radius:99px;background:#061426;transition:width .35s ease-out}
+#rsSh .rs-bar i:after{content:"";position:absolute;right:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid #FFC107;box-sizing:border-box}
+#rsSh .rs-ck{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;padding:9px 16px;border-radius:99px;background:#FFF6D6;border:1px solid #FFE08A;color:#061426;width:max-content;max-width:100%}
+#rsSh .rs-ck i{font-size:15px;color:#061426}#rsSh .rs-cl{font-size:12px;font-weight:800;letter-spacing:.08em}#rsSh .rs-t{font-size:20px;font-weight:800;letter-spacing:.5px;line-height:1.1;font-variant-numeric:tabular-nums}
+#rsSh .rs-sv{margin:10px 0 0;font-size:13px;line-height:1.4;font-weight:600;color:#64748B}#rsSh .rs-sv.bad{color:#B91C1C}
+#rsSh .rs-sv span{display:block}
+#rsSh .rs-b1{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:14px;border-radius:14px;border:0;background:#061426;color:#FFC107;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:none;padding:0 12px}
+#rsSh .rs-b2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:10px;border-radius:14px;border:1px solid #061426;background:#fff;color:#061426;font:700 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;box-shadow:none;padding:0 12px}
+#rsSh button:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
 </style>
 <div id="rsDim"></div>
-<div id="rsSh" inert role="dialog" aria-modal="true"><button class="rs-x" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-  <small class="rs-tag"></small><h2></h2>
-  <div class="rs-ck"><div class="rs-cl"></div><b class="rs-t"></b><span>time left</span></div>
-  <div class="rs-bar"><i></i></div>
-  <div class="rs-ln"><span>Question</span><b class="rs-q"></b></div><div class="rs-ln"><span>Answered</span><b class="rs-a"></b></div><div class="rs-ln"><span>Saved</span><b>Answers and time</b></div>
+<div id="rsSh" inert role="dialog" aria-modal="true" aria-labelledby="rsT" aria-describedby="rsD"><button class="rs-x" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <span class="rs-ic" aria-hidden="true"><i class="fa-solid fa-stopwatch"></i></span>
+  <h2 id="rsT"></h2><p class="rs-tag"></p>
+  <div class="rs-bx"><div><span>Question</span><b class="rs-q"></b></div><div><span>Answered</span><b class="rs-a"></b></div></div>
+  <div class="rs-bar" role="img"><i></i></div>
+  <div class="rs-ck"><i class="fa-regular fa-clock" aria-hidden="true"></i><span class="rs-cl">TIME LEFT</span><b class="rs-t"></b></div>
+  <p class="rs-sv" id="rsD"></p>
   <button class="rs-b1" type="button"></button><button class="rs-b2" type="button"></button></div>
 <script>
 /* Resume a test: progress of an unfinished test is kept on this phone (localStorage 'rs_<testKey>').
@@ -5786,20 +5894,22 @@ html.lite #rsSh .rs-bar i{animation-duration:1.8s!important;animation-iteration-
   function sig(){try{return String(quizData.length)+'|'+String((quizData[0]||{}).question||'').slice(0,40)}catch(e){return ''}}
   function load(){try{var s=JSON.parse(localStorage.getItem(K())||'null');if(!s||s.g!==sig()||!(s.t>0)||!s.a)return null;if(!s.a.some(function(x){return x!==null})&&!s.i)return null;return s}catch(e){return null}}
   function clear(){try{localStorage.removeItem(K())}catch(e){}}
-  function save(){try{if(typeof quizActive==='undefined'||!quizActive||!currentTestKey||document.getElementById('view-quiz').classList.contains('hidden'))return;localStorage.setItem(K(),JSON.stringify({g:sig(),i:currentQuestionIndex,a:userAnswers,t:timeRemaining,at:Date.now(),f:window.__x18Fl?window.__x18Fl():[]}))}catch(e){}}
+  function save(){try{if(typeof quizActive==='undefined'||!quizActive||!currentTestKey||document.getElementById('view-quiz').classList.contains('hidden'))return false;var v=JSON.stringify({g:sig(),i:currentQuestionIndex,a:userAnswers,t:timeRemaining,at:Date.now(),f:window.__x18Fl?window.__x18Fl():[]});localStorage.setItem(K(),v);return localStorage.getItem(K())===v}catch(e){return false}}   /* true only after the data was read back: the dialog never claims a save that did not happen */
   window.__rsSave=save;window.__rsHas=function(){return !!load()};
   function fmt(t){t=Math.max(0,t|0);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
   function tname(){try{var b=document.getElementById('home-badge');var m=b&&/\((.*)\)/.exec(b.textContent||'');return m?m[1]:String(currentTestKey).replace('-',' – ')}catch(e){return ''}}
   function lockBg(on){document.documentElement.classList.toggle('rsLock',!!on)}
   function close(){dim.classList.remove('on');sh.classList.remove('on');sh.inert=true;lockBg(false)}
-  function theme(){try{var nc=getComputedStyle(document.documentElement).getPropertyValue('--nc').trim();if(nc){sh.style.setProperty('--rsc',nc);return}var e=document.getElementById('progress-bar-fill');if(!e)return;var c=getComputedStyle(e),bg=c.backgroundImage&&c.backgroundImage!=='none'?c.backgroundImage:c.backgroundColor;if(bg&&!/rgba\(0, 0, 0, 0\)|transparent/.test(bg)){sh.style.setProperty('--rsbg',bg);var m=String(bg).match(/rgba?\([^)]*\)/);if(m)sh.style.setProperty('--rsc',m[0])}else sh.style.removeProperty('--rsbg')}catch(x){}}
-  function open(o){theme();lockBg(true);
-    $('.rs-tag').textContent=tname();$('h2').textContent=o.title;$('.rs-cl').textContent=o.cl||'CLOCK STOPPED';
-    var n=o.a.length,ans=o.a.filter(function(x){return x!==null}).length;
+  function open(o){lockBg(true);
+    $('.rs-tag').textContent=tname();$('h2').textContent=o.title;
+    var n=o.a.length,ans=o.a.filter(function(x){return x!==null&&x!==undefined}).length;
     $('.rs-q').textContent=(o.i+1)+' of '+n;$('.rs-a').textContent=ans;$('.rs-t').textContent=fmt(o.t);
-    $('.rs-bar i').style.width=Math.max(4,Math.round(100*ans/Math.max(1,n)))+'%';
+    $('.rs-bar i').style.width=Math.max(3,Math.round(100*ans/Math.max(1,n)))+'%';$('.rs-bar').setAttribute('aria-label','Answered '+ans+' of '+n);
+    var sv=$('.rs-sv');sv.classList.toggle('bad',o.saved===false);
+    sv.innerHTML=(o.saved===false?'<span>Progress could not be saved on this phone.</span>':'<span><i class="fa-solid fa-check" aria-hidden="true"></i> Saved answers and time</span>')+(o.paused?'<span>The timer is paused while this window is open.</span>':'');
     $('.rs-b1').innerHTML=o.b1;$('.rs-b2').innerHTML=o.b2;onX=o.x;on1=o.f1;on2=o.f2;
-    dim.classList.add('on');sh.classList.add('on');sh.inert=false}
+    dim.classList.add('on');sh.classList.add('on');sh.inert=false;try{$('.rs-b1').focus({preventScroll:true})}catch(e){}}
+  var ft=function(fn){if(window.__apzFT)window.__apzFT(fn);else fn()};   /* the shared page transition (Update 21) */
   function fire(f){close();if(f)try{f()}catch(e){console.error(e)}}
   $('.rs-x').onclick=function(){fire(onX)};dim.onclick=function(){fire(onX)};
   $('.rs-b1').onclick=function(){fire(on1)};$('.rs-b2').onclick=function(){fire(on2)};
@@ -5810,9 +5920,9 @@ html.lite #rsSh .rs-bar i{animation-duration:1.8s!important;animation-iteration-
     currentQuestionIndex=Math.min(Math.max(0,s.i|0),quizData.length-1);timeRemaining=s.t;try{window.__x18FlSet&&window.__x18FlSet(s.f||[])}catch(e){}
     try{renderPalette()}catch(e){}loadQuestion(currentQuestionIndex);updateTimerDisplays();save()}
   function askResume(s){
-    open({cl:'PAUSED',title:'Continue your test?',i:s.i|0,a:s.a,t:s.t,
+    open({title:'Continue your test?',i:s.i|0,a:s.a,t:s.t,saved:true,
       b1:'<i class="fa-solid fa-play"></i>&nbsp; Resume from Question '+((s.i|0)+1),b2:'<i class="fa-solid fa-rotate-right"></i>&nbsp; Restart from the beginning',
-      x:null,f1:function(){restore(s)},f2:function(){clear();bypass=true;try{origStart()}finally{bypass=false}save()}})}
+      x:null,f1:function(){ft(function(){restore(s)})},f2:function(){ft(function(){clear();bypass=true;try{origStart()}finally{bypass=false}save()})}})}
 
   var origStart=window.startQuiz;
   window.startQuiz=function(){
@@ -5824,10 +5934,10 @@ html.lite #rsSh .rs-bar i{animation-duration:1.8s!important;animation-iteration-
   /* leaving */
   function resumeTimer(){try{if(timerInterval)clearInterval(timerInterval);if(typeof quizActive==='undefined'||!quizActive)return;timerInterval=setInterval(function(){timeRemaining--;updateTimerDisplays();if(timeRemaining<=0){clearInterval(timerInterval);try{closeSubmitModal()}catch(e){}autoSubmitQuiz()}},1000)}catch(e){}}
   function askLeave(onLeave,onStay){
-    save();try{if(timerInterval)clearInterval(timerInterval)}catch(e){}var stay=function(){resumeTimer();onStay&&onStay()};
-    open({title:'Leave this test?',
+    var ok=save();try{if(timerInterval)clearInterval(timerInterval)}catch(e){}var stay=function(){resumeTimer();onStay&&onStay()};
+    open({title:'Leave this test?',saved:ok,paused:true,
       i:currentQuestionIndex,a:userAnswers,t:timeRemaining,
-      b1:'Resume Test',b2:'Leave and save progress',x:stay,f1:stay,f2:function(){save();if(timerInterval)clearInterval(timerInterval);quizActive=false;onLeave&&onLeave()}})}
+      b1:'Resume Test',b2:ok?'Leave and save progress':'Leave without saving',x:stay,f1:stay,f2:function(){save();if(timerInterval)clearInterval(timerInterval);quizActive=false;ft(function(){onLeave&&onLeave()})}})}
   window.__rsLeave=askLeave;
   var origShow=window.showSelect;
   window.showSelect=function(){
@@ -5876,16 +5986,12 @@ html.lite #rsSh .rs-bar i{animation-duration:1.8s!important;animation-iteration-
 #view-home.thx{background:transparent!important;border:0!important;box-shadow:none!important;max-width:560px;margin:0 auto!important;overflow:visible!important;border-radius:0!important}
 #view-home.thx>:not(#th){display:none!important}
 #th{color:#061426;font-family:"Plus Jakarta Sans",system-ui,sans-serif;text-align:left;background:transparent;border:0;box-shadow:none;padding:0}
-#th .th-h{display:flex;align-items:center;gap:12px;margin:0 0 10px}
-#th .th-bk{flex:0 0 auto;width:48px;height:48px;border-radius:14px;border:1px solid var(--apz-border,#D4DBE4);background:#fff;color:#061426;display:grid;place-items:center;cursor:pointer;font-size:16px}
-#th .th-h small{display:block;min-width:0;font-size:12.5px;font-weight:700;color:#64748B;letter-spacing:.02em;line-height:1.35}
-#th .th-hero{display:flex;flex-direction:column;align-items:center;text-align:center;margin:6px 0 16px}
-#th .th-ic{width:64px;height:64px;border-radius:18px;background:var(--apz-ico-bg,#061426);color:var(--apz-ico-fg,#FFC107);display:grid;place-items:center;font-size:28px;margin:0 0 12px}
-#th h1{margin:0;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#061426;overflow-wrap:anywhere;max-width:100%}
-#th .th-pt{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:99px;background:#F1F5F9;color:#061426;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-#th .th-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
-#th .th-m div{background:#fff;border:1px solid var(--apz-border,#D4DBE4);border-radius:14px;padding:12px 8px;text-align:center}
-#th .th-m b{display:block;font-size:20px;font-weight:800;color:#061426;line-height:1.2}#th .th-m span{display:block;font-size:12px;color:#64748B;font-weight:600;margin-top:2px;line-height:1.3}
+#th .th-hd{margin:2px 0 14px}
+#th .th-nm{margin:0 0 14px}#th .th-nm h2{margin:0;font-size:20px;line-height:1.25;font-weight:800;color:#061426;overflow-wrap:anywhere}#th .th-nm small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#64748B}
+#th .th-m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+#th .th-m div{background:#fff;border:1px solid var(--apz-border,#D4DBE4);border-radius:16px;padding:14px 14px 12px;text-align:left}
+#th .th-m i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--apz-ico-bg,#061426);color:var(--apz-ico-fg,#FFC107);font-size:18px;margin:0 0 10px}
+#th .th-m b{display:block;font-size:26px;font-weight:800;color:#061426;line-height:1.1}#th .th-m span{display:block;font-size:13px;color:#64748B;font-weight:600;margin-top:3px;line-height:1.3}
 #th .th-c{margin:0 0 12px}
 #th .th-c h2{margin:0 0 8px;font-size:15px;font-weight:800;color:#061426}
 #th .th-c ul{margin:0;padding:0;list-style:none}#th .th-c li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#334155;padding:8px 0}
@@ -5898,8 +6004,8 @@ html.lite #rsSh .rs-bar i{animation-duration:1.8s!important;animation-iteration-
 #th .th-rs{display:flex;gap:10px;align-items:flex-start;background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45;color:#061426;margin:0 0 14px}
 #th .th-go{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#061426;color:#FFC107;font:800 16px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
 #th .th-go[disabled]{opacity:.6;cursor:default}
-#th .th-go:focus-visible,#th .th-bk:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
-@media (max-width:340px){#th .th-m{grid-template-columns:repeat(2,minmax(0,1fr))}#th .th-m div:last-child{grid-column:1/-1}}
+#th .th-go:focus-visible,#th .u1-bk:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
+
 </style>
 <script>
 (function(){
@@ -5917,16 +6023,16 @@ html.lite #rsSh .rs-bar i{animation-duration:1.8s!important;animation-iteration-
     var n=(typeof quizData!=='undefined'&&quizData)?quizData.length:0,secs=(typeof TEST_SECS!=='undefined')?TEST_SECS:Math.max(60,n*30);
     var rs=false;try{rs=!!(window.__rsHas&&window.__rsHas())}catch(e){}
     var tp=split(title());
-    th.innerHTML='<div class="th-h"><button type="button" class="th-bk" data-th="back" aria-label="Back to tests"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div>'+
-      '<div class="th-hero"><span class="th-ic" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span><h1>'+esc(tp[0])+'</h1>'+(tp[1]?'<span class="th-pt">'+esc(tp[1])+'</span>':'')+'</div>'+
-      '<div class="th-m" role="list"><div role="listitem"><b>'+n+'</b><span>Questions</span></div><div role="listitem"><b>'+esc(dur(secs))+'</b><span>Time limit</span></div><div role="listitem"><b>1 mark</b><span>Per correct answer</span></div></div>'+
+    th.innerHTML='<div class="u1-h th-hd"><button type="button" class="u1-bk" data-th="back" aria-label="Back to tests"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><div class="u1-t"><h1>Test Instructions</h1></div></div>'+
+      '<div class="th-nm"><h2>'+esc(tp[0])+'</h2>'+(tp[1]?'<small>'+esc(tp[1])+'</small>':'')+'</div>'+
+      '<div class="th-m"><div><i class="fa-solid fa-square-check" aria-hidden="true"></i><b>'+n+'</b><span>Questions</span></div><div><i class="fa-regular fa-clock" aria-hidden="true"></i><b>'+esc(dur(secs))+'</b><span>Duration</span></div></div>'+
       (rs?'<p class="th-rs"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>You have an unfinished attempt of this test. When you start, you can choose to resume it or start again.</span></p>':'')+
-      '<section class="th-c" aria-labelledby="thIn"><h2 id="thIn">Test guidelines</h2><ul>'+
+      '<section class="th-c" aria-labelledby="thIn"><h2 id="thIn">Instructions</h2><ul>'+
         '<li><i class="fa-solid fa-stopwatch" aria-hidden="true"></i><span>The timer starts when you tap Start Test.</span></li>'+
         '<li><i class="fa-solid fa-flag" aria-hidden="true"></i><span>Flag a question, or open the Question Panel to go to any question.</span></li>'+
         '<li><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Submit before the timer ends. When time runs out, the test is submitted automatically.</span></li>'+
       '</ul></section>'+
-      '<details class="th-all"><summary>View all test rules <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><ul>'+
+      '<details class="th-all"><summary>Full test rules <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><ul>'+
         '<li><b>Feedback.</b> Each answer is checked as soon as you choose it. You see your answer and the correct answer.</li>'+
         '<li><b>Changing answers.</b> An answer cannot be changed after you choose it.</li>'+
         '<li><b>Marking.</b> Score = correct answers out of '+n+'. Each correct answer is 1 mark. There is no negative marking.</li>'+
@@ -5940,7 +6046,7 @@ html.lite #rsSh .rs-bar i{animation-duration:1.8s!important;animation-iteration-
   th.addEventListener('click',function(e){var b=e.target.closest('[data-th]');if(!b)return;var a=b.getAttribute('data-th');
     if(a==='back'){if(typeof showSelect==='function')showSelect();return}
     /* one tap = one attempt: the button locks until the engine has switched views (startQuiz also ignores a second call while a test is active) */
-    if(a==='go'){if(LOCK||b.disabled)return;LOCK=1;b.disabled=true;setTimeout(function(){LOCK=0;try{b.disabled=false}catch(x){}},1200);var s=document.getElementById('start-quiz-btn');if(s)s.click();else if(typeof startQuiz==='function')startQuiz()}});
+    if(a==='go'){if(LOCK||b.disabled)return;LOCK=1;b.disabled=true;setTimeout(function(){LOCK=0;try{b.disabled=false}catch(x){}},1200);var s=document.getElementById('start-quiz-btn'),run=function(){if(s)s.click();else if(typeof startQuiz==='function')startQuiz()},sv=false;try{sv=!!(window.__rsHas&&window.__rsHas())}catch(x){}if(window.__apzFT&&!sv)window.__apzFT(run);else run()}});
   var f=window.selectTest;if(typeof f==='function')window.selectTest=function(){var r=f.apply(this,arguments);draw();setTimeout(draw,60);return r};
   window.__thDraw=draw;
 })();
@@ -6081,13 +6187,14 @@ html.lite #rsSh .rs-bar i{animation-duration:1.8s!important;animation-iteration-
         :'<p class="x-em">No questions in this group.</p>')+
       '<button type="button" class="x-tx" data-v="back">Back to Results</button>';
     V.__n=list.length;axi(V)}
+  function ft(fn){if(window.__apzFT)window.__apzFT(fn);else fn()}   /* the shared page transition (Update 21) */
   function openReview(f){review(f);vr.classList.add('rvon');window.scrollTo(0,0);try{var b=V.querySelector('[data-vf="'+RF+'"]');b&&b.focus({preventScroll:true})}catch(e){}}
   function closeReview(){if(!vr.classList.contains('rvon'))return false;vr.classList.remove('rvon');window.scrollTo(0,0);try{var b=R.querySelector('[data-r="v"]');b&&b.focus({preventScroll:true})}catch(e){}return true}
   window.__r10Back=function(){if(vr.classList.contains('hidden'))return false;return closeReview()};
   R.onclick=function(e){var b=e.target.closest('[data-r]');if(!b)return;var k=b.getAttribute('data-r');
-    if(k==='p')retry();else if(k==='v')openReview('all');else if(k==='vs')openReview('s');else if(k==='t'){if(typeof restartQuiz==='function')restartQuiz()}else if(k==='a'){if(typeof showSelect==='function')showSelect()}};
+    if(k==='p')retry();else if(k==='v')ft(function(){openReview('all')});else if(k==='vs')ft(function(){openReview('s')});else if(k==='t'){if(typeof restartQuiz==='function')ft(function(){restartQuiz()})}else if(k==='a'){if(typeof showSelect==='function')ft(function(){showSelect()})}};
   V.onclick=function(e){var f=e.target.closest('[data-vf]');if(f){review(f.getAttribute('data-vf'));try{V.querySelector('[data-vf="'+RF+'"]').focus({preventScroll:true})}catch(x){}return}
-    var b=e.target.closest('[data-v]');if(!b)return;var a=b.getAttribute('data-v');if(a==='back'){closeReview();return}
+    var b=e.target.closest('[data-v]');if(!b)return;var a=b.getAttribute('data-v');if(a==='back'){ft(closeReview);return}
     if(a==='prev'||a==='next'){review(undefined,RP+(a==='next'?1:-1));window.scrollTo(0,0);try{var t=V.querySelector('[data-v="'+a+'"]:not([disabled])')||V.querySelector('.x-pos');if(t){if(!t.hasAttribute('tabindex')&&t.tagName!=='BUTTON')t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}}catch(x){}return}
     var it=b.closest('[data-qi]'),i=it?+it.getAttribute('data-qi'):-1,q=quizData[i];if(!q)return;
     if(a==='sv'&&window.__qBm){var on=window.__qBm.toggle(q);b.setAttribute('aria-pressed',String(on));b.innerHTML='<i class="fa-'+(on?'solid':'regular')+' fa-bookmark" aria-hidden="true"></i> '+(on?'Saved':'Save');return}
@@ -6279,22 +6386,6 @@ html.dark .fp-hd h1{color:#ffc107}html.dark .fp-hd p{color:#94a3b8}
 #active-category-badge{background:#F1F5F9!important;color:#061426!important}
 .q-nbar #progress-bar-fill{--nc:#FFC107}
 #view-quiz .bg-amber-50{background:#fff8e1!important}
-/* resume / leave dialog (#rsSh): one white dialog, 1px border, navy primary button with gold text, no hard shadows */
-#rsSh{left:16px!important;right:16px!important;top:50%!important;bottom:auto!important;max-width:400px!important;border-radius:20px!important;padding:18px 16px 16px!important;transform:translateY(-50%) scale(.96)!important;opacity:0;pointer-events:none;transition:transform .22s,opacity .22s!important;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#rsSh.on{transform:translateY(-50%) scale(1)!important;opacity:1;pointer-events:auto}
-html:not(.dark) #rsSh{background:#fff;border:1px solid var(--apz-border,#D4DBE4);box-shadow:0 10px 30px rgba(6,20,38,.18)!important}
-#rsSh>*{grid-column:1/3}
-#rsSh .rs-tag{order:1;font-size:11px!important;padding-right:42px;color:#64748B}#rsSh h2{order:2;font-size:20px!important;margin:2px 0 12px!important;color:#061426}
-#rsSh>div.rs-ln:nth-of-type(3),#rsSh>div.rs-ln:nth-of-type(4){order:3;grid-column:auto;display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--apz-border,#D4DBE4)!important;border-radius:14px;background:#fff;box-shadow:none;padding:10px 6px!important}
-#rsSh>div.rs-ln:nth-of-type(3) span,#rsSh>div.rs-ln:nth-of-type(4) span{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#64748B}
-#rsSh>div.rs-ln:nth-of-type(3) b,#rsSh>div.rs-ln:nth-of-type(4) b{font-size:20px;font-weight:800;color:#061426}
-#rsSh .rs-bar{order:4;height:8px!important;margin:12px 0 4px!important}
-#rsSh .rs-ck{order:5;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 0!important;background:#F1F5F9;border-radius:12px;padding:8px 12px}
-#rsSh .rs-ck .rs-cl{font-size:11px}#rsSh .rs-t{display:inline!important;font-size:20px!important;letter-spacing:1px!important;color:#061426}#rsSh .rs-ck span{font-size:11px!important}
-#rsSh>div.rs-ln:nth-of-type(5){order:6;justify-content:center;gap:6px;padding:8px 0 0!important;font-size:12px!important;border:0!important}
-#rsSh .rs-b1{order:7;min-height:52px;margin-top:12px!important;border-radius:14px!important;background:#061426!important;color:#FFC107!important;border:0!important;box-shadow:none!important;font-weight:800}
-#rsSh .rs-b2{order:8;min-height:48px;margin-top:10px!important;border:1px solid var(--apz-border,#D4DBE4)!important;background:#fff!important;border-radius:14px;padding:12px!important;box-shadow:none;color:#061426!important;font-size:14px!important;font-weight:700}
-#rsSh .rs-x{width:36px!important;height:36px!important;right:12px!important;top:12px!important}
 </style>
 <style id="x18Css">
 /* Update 18 (Parts I + J): ONE professional examination workspace over the verified legacy engine (quizData, userAnswers, selectOption, loadQuestion,
@@ -6343,9 +6434,9 @@ html.x18on #x18f{display:block}
 #x18f .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 #x18f button{min-height:50px;border-radius:12px;font:800 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;border:1px solid #061426;background:#fff;color:#061426;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 6px}
 #x18f button[disabled]{opacity:.4;cursor:default}#x18f .nx{background:#061426;color:#FFC107}#x18f .qs small{font-weight:700;color:#64748B}
-#x18d{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482800;background:rgba(6,20,38,.5);display:none}#x18d.on{display:block}
-#x18p{position:fixed;left:0;right:0;bottom:0;z-index:2147482850;max-width:640px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:min(78vh,620px);display:none;flex-direction:column;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#061426}
-#x18p.on{display:flex}#x18p .ph{display:flex;align-items:center;gap:10px;margin:0 0 6px}#x18p h2{flex:1;margin:0;font-size:17px;font-weight:800}
+#x18d{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482800;background:rgba(6,20,38,.5);visibility:hidden;opacity:0;pointer-events:none;transition:opacity .18s ease-out,visibility 0s linear .18s}#x18d.on{visibility:visible;opacity:1;pointer-events:auto;transition-delay:0s}
+#x18p{position:fixed;left:0;right:0;bottom:0;z-index:2147482850;max-width:640px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:min(78vh,620px);display:flex;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .18s ease-out,transform .18s ease-out,visibility 0s linear .18s;flex-direction:column;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#061426}
+#x18p.on{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition-delay:0s}#x18p .ph{display:flex;align-items:center;gap:10px;margin:0 0 6px}#x18p h2{flex:1;margin:0;font-size:17px;font-weight:800}
 #x18p .cl{width:44px;height:44px;border-radius:12px;border:1px solid var(--apz-border,#D4DBE4);background:#fff;color:#061426;cursor:pointer;font-size:16px}
 #x18p dl.ss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}#x18p dl.ss div{border:1px solid var(--apz-border,#D4DBE4);border-radius:12px;padding:8px 4px;text-align:center}#x18p dl.ss dt{font-size:12px;color:#64748B;font-weight:700}#x18p dl.ss dd{margin:0;font-size:20px;font-weight:800}
 #x18p .pf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}#x18p .pf button{min-height:50px;border-radius:14px;border:1px solid #061426;background:#fff;color:#061426;font:800 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}#x18p .pf .go{background:#061426;color:#FFC107}
@@ -6356,20 +6447,28 @@ html.x18on #x18f{display:block}
 #x18p .gr button{position:relative;min-height:48px;border-radius:10px;border:1px solid var(--apz-border,#D4DBE4);background:#fff;color:#061426;font:800 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
 #x18p .gr button.a{background:#061426;border-color:#061426;color:#fff}#x18p .gr button.a:before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;left:4px;bottom:2px;font-size:8px;color:#FFC107}#x18p .gr button.cu{border:2px solid #FFC107;box-shadow:0 0 0 2px #061426}
 #x18p .gr button.fl:after{content:"\f024";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;top:2px;right:4px;font-size:9px;color:#B45309}#x18p .gr button.a.fl:after{color:#FFC107}
-#x18s{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147482860;width:min(420px,calc(100vw - 32px));background:#fff;border-radius:18px;padding:20px;display:none;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#061426;max-height:calc(100vh - 48px);overflow:auto}
-#x18s.on{display:block}#x18s h2{margin:0 0 10px;font-size:19px;font-weight:800}
-#x18s{text-align:center}#x18s .ic{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:var(--apz-ico-bg,#061426);color:var(--apz-ico-fg,#FFC107);font-size:24px}
-#x18s dl.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px;border:0}#x18s dl.ct div{border:1px solid var(--apz-border,#D4DBE4);border-radius:14px;padding:10px 4px}
-#x18s dt{margin:0;padding:0;border:0;font-size:12px;color:#64748B;font-weight:700}#x18s dd{margin:2px 0 0;padding:0;border:0;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center}
-#x18s p{margin:0 0 16px;font-size:14px;line-height:1.5;color:#334155}
-#x18s .bt{display:grid;grid-template-columns:1fr;gap:10px}#x18s button{min-height:52px;border-radius:14px;font:800 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;border:1px solid #061426;background:#fff;color:#061426}#x18s .go{background:#061426;color:#FFC107}
+/* Update 21 (approved Submit Test dialog, Style B): centered, navy/gold check icon, gold answered ring, actual unanswered count, navy Submit + outlined Continue; fades in and out */
+#x18s{position:fixed;left:50%;top:50%;z-index:2147482860;box-sizing:border-box;width:min(400px,calc(100vw - 32px));background:#fff;border:1px solid var(--apz-border,#D4DBE4);border-radius:22px;padding:22px 20px 18px;text-align:center;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#061426;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.97);transition:opacity .18s ease-out,transform .18s ease-out,visibility 0s linear .18s}
+#x18s.on{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,-50%);transition-delay:0s}
+#x18s .ic{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:var(--apz-ico-bg,#061426);color:var(--apz-ico-fg,#FFC107);font-size:24px}
+#x18s h2{margin:0 0 14px;font-size:26px;line-height:1.15;font-weight:800}
+#x18s .rg{position:relative;width:132px;height:132px;margin:0 auto 12px}#x18s .rg svg{display:block;width:100%;height:100%}
+#x18s .rg circle{fill:none;stroke-width:12}#x18s .rg .t{stroke:#E7EAEE}#x18s .rg .a{stroke:#FFC107;stroke-linecap:round}
+#x18s .rg div{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#x18s .rg b{font-size:27px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}#x18s .rg span{font-size:12px;font-weight:600;color:#64748B}
+#x18s .un{margin:0;font-size:16px;line-height:1.35;font-weight:700;color:#64748B}
+#x18s .fg{margin:4px 0 0;font-size:13px;font-weight:700;color:#B45309}
+#x18s .nt{margin:8px 0 0;font-size:13px;line-height:1.45;color:#64748B}
+#x18s .bt{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+#x18s button{min-height:52px;border-radius:14px;font:800 15px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;border:1px solid #061426;background:#fff;color:#061426}#x18s .go{background:#061426;color:#FFC107}
+/* the production Lite Mode forces 0.01 ms durations on everything: the fade of the dialog, the panel and the backdrop is restated explicitly (reduced motion = instant) */
+@media (prefers-reduced-motion:no-preference){
+html body #x18s{transition:opacity .18s ease-out,transform .18s ease-out,visibility 0s linear .18s!important}html body #x18s.on{transition-delay:0s!important}
+html body #x18p{transition:opacity .18s ease-out,transform .18s ease-out,visibility 0s linear .18s!important}html body #x18p.on{transition-delay:0s!important}
+html body #x18d{transition:opacity .18s ease-out,visibility 0s linear .18s!important}html body #x18d.on{transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){html body #x18s,html body #x18p,html body #x18d{transition:none!important}}
 #x18h button:focus-visible,#x18t button:focus-visible,#x18f button:focus-visible,#x18p button:focus-visible,#x18s button:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
 @media (max-width:340px){#x18h .tt b{font-size:14px}#x18f button{font-size:13px}}
-/* resume / leave sheet in the same design (resume_block keeps its logic) */
-html body #rsSh{--cb:#fff;--ct:#061426;--cm:#64748B;--rsc:#061426;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-html body #rsSh .rs-b1{background:#061426!important;color:#FFC107!important;box-shadow:none!important;border:0!important}
-html body #rsSh .rs-b2{background:#fff!important;color:#061426!important;border:1px solid #061426!important;box-shadow:none!important}
-html body #rsSh .rs-bar i{background:#061426!important}
 /* Update 20: question-to-question change fades ONLY the question content (60 ms out, 100 ms in). Header, timer, progress, toolbar and bottom controls never move.
    Explicit high-specificity rules because the release Lite Mode forces 0.01 ms durations on everything; reduced motion = no fade at all (the JS skips it too). */
 @keyframes x18fi{from{opacity:0}to{opacity:1}}
@@ -6419,7 +6518,7 @@ html body #view-quiz.x18 .x18-qb.x18fi{animation:x18fi 100ms ease-out both!impor
       c.setAttribute('aria-label',(q.lt?q.lt[j]:String.fromCharCode(65+j))+'. '+(c.children[1]?c.children[1].textContent.trim():'')+(txt?' ('+txt+')':''))});
     [].forEach.call(oc.children,function(el){if(el.getAttribute('role')==='button')return;var t=el.textContent||'';el.classList.toggle('x18ok',/Correct answer!|is correct/.test(t)&&!/Wrong/.test(t));el.classList.toggle('x18bad',/Wrong answer|Why your choice is wrong/.test(t))})}
   function hdrTime(){var tv=$('x18tv'),tm=$('x18tm');if(!tv)return;var r=typeof timeRemaining!=='undefined'?timeRemaining:0,ts=typeof TEST_SECS!=='undefined'?TEST_SECS:0;tv.textContent=mmss(r);tm.classList.toggle('lo',r<=Math.min(120,Math.ceil(ts*0.2)));
-    if(sd.classList.contains('on')){var x=$('x18sr');if(x)x.textContent=mmss(r)}}
+}
   function paint(){try{if(!n())return;var i=currentQuestionIndex,N=n(),A=ans(),q=quizData[i];
     $('x18ti').textContent=title();$('x18qn').textContent='Question '+(i+1)+' of '+N;$('x18an').textContent='Answered '+A+' of '+N;$('x18pb').style.width=(N?100*A/N:0)+'%';hdrTime();
     var fb=tb.querySelector('[data-x="flag"]'),f=!!EX.fl[i];fb.setAttribute('aria-pressed',String(f));fb.innerHTML='<i class="fa-'+(f?'solid':'regular')+' fa-flag" aria-hidden="true"></i><span>'+(f?'Flagged':'Flag')+'</span>';
@@ -6440,11 +6539,14 @@ html body #view-quiz.x18 .x18-qb.x18fi{animation:x18fi 100ms ease-out both!impor
   function closeSheet(){if(!ps.classList.contains('on'))return false;ps.classList.remove('on');if(!sd.classList.contains('on'))dm.classList.remove('on');try{opener&&opener.isConnected&&opener.focus({preventScroll:true})}catch(e){}return true}
   /* ---------- Submit Test dialog: genuine counts, finalize once ---------- */
   function openDlg(){if(!act())return;closeSheet();var N=n(),A=ans(),u=N-A;opener=document.activeElement;
-    sd.innerHTML='<span class="ic" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span><h2 id="x18sT">Submit Test?</h2><dl class="ct"><div><dt>Total</dt><dd>'+N+'</dd></div><div><dt>Answered</dt><dd>'+A+'</dd></div><div><dt>Unanswered</dt><dd>'+u+'</dd></div></dl>'+
-      '<p id="x18sD">Your answers will be final after you submit. You cannot change them.'+(u?' '+(u===1?'1 unanswered question':u+' unanswered questions')+' will be counted as skipped, not as wrong.':'')+'</p>'+
+    var C=2*Math.PI*50,off=N?(C*(1-A/N)).toFixed(2):C.toFixed(2),fg=nfl();
+    sd.innerHTML='<span class="ic" aria-hidden="true"><i class="fa-solid fa-check"></i></span><h2 id="x18sT">Submit Test?</h2>'+
+      '<div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="a" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" stroke-dasharray="'+C.toFixed(2)+'" stroke-dashoffset="'+off+'"'+(A?'':' stroke-opacity="0"')+'/></svg><div><b>'+A+'/'+N+'</b><span>Answered</span></div></div>'+
+      '<p class="un" id="x18sD">'+(u?(u===1?'1 unanswered question':u+' unanswered questions'):'All questions answered')+'</p>'+(fg?'<p class="fg">'+fg+' flagged for review</p>':'')+
+      '<p class="nt">Answers are final once submitted.'+(u?' Unanswered questions are counted as skipped, not as wrong.':'')+'</p>'+
       '<div class="bt"><button type="button" class="go" data-x="sub">Submit Test</button><button type="button" data-x="cont">Continue Test</button></div>';
     sd.classList.add('on');dm.classList.add('on');setTimeout(function(){try{sd.querySelector('[data-x="cont"]').focus({preventScroll:true})}catch(e){}},0)}
-  function closeDlg(){if(!sd.classList.contains('on'))return false;sd.classList.remove('on');if(!ps.classList.contains('on'))dm.classList.remove('on');try{opener&&opener.isConnected&&opener.focus({preventScroll:true})}catch(e){}return true}
+  function closeDlg(){if(EX.sub||!sd.classList.contains('on'))return false;sd.classList.remove('on');if(!ps.classList.contains('on'))dm.classList.remove('on');try{opener&&opener.isConnected&&opener.focus({preventScroll:true})}catch(e){}return true}
   /* hardware Back / UI Back (performBack): the sheet and the dialog close first; the review screen returns to the results */
   window.__x18Back=function(){if(closeDlg())return true;if(closeSheet())return true;if(window.__r10Back&&window.__r10Back())return true;return false};
   /* ---------- clicks ---------- */
@@ -6465,7 +6567,10 @@ html body #view-quiz.x18 .x18-qb.x18fi{animation:x18fi 100ms ease-out both!impor
     /* one tap = one move: a second tap inside the same 250 ms is ignored (no accidental double navigation) */
     if(a==='prev'||a==='next'){if(EX.lockNav)return;EX.lockNav=1;setTimeout(function(){EX.lockNav=0},250);if(a==='prev'){if(typeof prevQuestion==='function')fadeMove(function(){prevQuestion()})}else{if(i>=n()-1)window.confirmSubmitQuiz();else if(typeof nextQuestion==='function')fadeMove(function(){nextQuestion()})}return}
     if(a==='pal'){openSheet();return}if(a==='pclose'){closeSheet();return}if(a==='psub'){closeSheet();window.confirmSubmitQuiz();return}
-    if(a==='cont'){closeDlg();return}if(a==='sub'){b.disabled=true;if(typeof executeSubmitQuiz==='function')executeSubmitQuiz();return}}
+    if(a==='cont'){closeDlg();return}
+    /* Submit: confirmed ONCE; the fade-through runs first (the destination, the verified result, is prepared under the veil), the timer keeps running and its expiry wins:
+       an automatic submission inside the fade makes the guarded engine call below a no-op (no duplicate attempt, no lost answers, no extra time) */
+    if(a==='sub'){if(EX.sub)return;b.disabled=true;EX.sub=1;var go=function(){EX.sub=0;if(typeof executeSubmitQuiz==='function')executeSubmitQuiz()};if(window.__apzFT)window.__apzFT(go,{test:1});else go();return}}
   [hd,tb,ft,ps,sd].forEach(function(el){el.addEventListener('click',onX)});
   dm.addEventListener('click',function(){if(sd.classList.contains('on'))closeDlg();else closeSheet()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(closeDlg()||closeSheet()){e.preventDefault();e.stopPropagation()}}},true);
@@ -6474,7 +6579,15 @@ html body #view-quiz.x18 .x18-qb.x18fi{animation:x18fi 100ms ease-out both!impor
   wrap('loadQuestion',function(){paint();sync()});
   wrap('selectOption',paint);
   wrap('updatePaletteUI',paint);
-  wrap('selectTest',function(){EX.fl={};closeSheet();closeDlg()});
+  wrap('selectTest',function(){EX.fl={};EX.sub=0;closeSheet();closeDlg()});
+  /* Update 21: ONE shared motion path for the examination flow. Every student tap that opens a test (list row, Start / Retake / Resume on a part, history row, Home Resume, retry)
+     goes through the shared fade-through (100 ms out, destination prepared under the veil, 170 ms in). Programmatic calls (tests, restores, timers) stay direct. */
+  (function(){var st=window.selectTest;if(typeof st!=='function'||st.__ft)return;var TAP=-1e9;
+    /* a student gesture = a trusted click / key press, including the synthetic clicks the legacy menu rows forward to their original buttons (same gesture, a few ms later) */
+    ['click','keydown'].forEach(function(t){document.addEventListener(t,function(e){if(e.isTrusted)TAP=performance.now()},true)});
+    var w=function(){var t=this,a=arguments,e=window.event;
+      if(window.__apzFT&&((e&&e.isTrusted)||performance.now()-TAP<250)){return window.__apzFT(function(){st.apply(t,a)})}
+      return st.apply(this,arguments)};w.__ft=1;window.selectTest=w})();
   wrap('startQuiz',function(){sync();paint()},function(){if(!quizActive)EX.fl={}});
   /* the timer: the engine counts seconds with setInterval; on Android a background app's timers are throttled or paused, which silently stretched
      the test. The real time between ticks is now counted (no pause is introduced; the approved Leave and save sheet still stops the clock). */
@@ -9135,16 +9248,45 @@ function histAll(c){var out=[],ex=function(k,m){var x=/^XA(\d+)-/.exec(k);if(!x)
   out.sort(function(a,b){return (b.at||0)-(a.at||0)});return out}
 function fmtDate(at){if(!at)return 'Date not recorded';try{return new Date(at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
 function fmtT(s){s=Math.max(0,s|0);var m=Math.floor(s/60);return m+'m '+('0'+(s%60)).slice(-2)+'s'}
-function histRows(H){if(!H.length)return '<div class="pxe" role="status"><b>No attempts match.</b><small>Try another subject.</small></div>';
-  return H.map(function(a,i){var det=a.sum?'Summary only · answers were not recorded':(a.r!=null?a.r+' correct · '+(a.w||0)+' incorrect · '+(a.s||0)+' skipped':'');
-    return '<div class="pxa" role="listitem"><span class="pxp">'+a.pct+'%</span><span class="tx"><b>'+E(a.title)+'</b><small>'+E(fmtDate(a.at))+(a.n?' · '+plural(a.n,'question'):'')+(a.t?' · '+fmtT(a.t):'')+'</small>'+(det?'<small class="pxd">'+E(det)+'</small>':'')+'</span></div>'}).join('')}
+/* Update 21 (approved Style B): Test History = three summary cards, ONE analytics card (average ring + chronological score graph, 0-100 %), a short latest-change note and the attempt cards, newest first.
+   Everything comes from the student's own persisted attempts of this course (histAll): count = attempts, Average = mean of the attempt scores (NOT question-weighted accuracy), Best = highest score.
+   The graph is oldest -> latest by the stored attempt time (ties keep their stored order); the note compares the latest attempt with the one before it and says so plainly (different tests can be easier or harder). */
+function hsOrder(H){return H.slice().sort(function(a,b){return (a.at||0)-(b.at||0)||(a.key<b.key?-1:a.key>b.key?1:0)||(a.ix||0)-(b.ix||0)})}
+function hsStat(A){var n=A.length,sum=0,best=0;A.forEach(function(a){sum+=a.pct;if(a.pct>best)best=a.pct});return {n:n,avg:n?Math.round(sum/n):0,best:best}}
+function hsGraph(A){var L=A.slice(-12),W=320,Hh=170,l=34,r=14,t=22,bt=34,pw=W-l-r,ph=Hh-t-bt,n=L.length;
+  var X=function(i){return n===1?l+pw/2:l+pw*i/(n-1)},Y=function(v){return t+ph*(1-Math.max(0,Math.min(100,v))/100)};
+  var g='';[0,25,50,75,100].forEach(function(v){g+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="'+(v===0?'ax':'gl')+'"/><text x="'+(l-6)+'" y="'+(Y(v)+3.5)+'" class="yl" text-anchor="end">'+v+'%</text>'});
+  var pts=L.map(function(a,i){return X(i).toFixed(1)+','+Y(a.pct).toFixed(1)}).join(' ');
+  var lab=L.map(function(a,i){var x=X(i),show=n<=8||i%2===(n-1)%2;var d=a.at?new Date(a.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+    return '<circle cx="'+x.toFixed(1)+'" cy="'+Y(a.pct).toFixed(1)+'" r="4.5" class="pt"/><text x="'+x.toFixed(1)+'" y="'+(Y(a.pct)-9).toFixed(1)+'" class="vl" text-anchor="middle">'+a.pct+'%</text>'+(show?'<text x="'+x.toFixed(1)+'" y="'+(Hh-bt+15)+'" class="xl" text-anchor="middle">'+(n>1||true?'#'+(A.length-n+i+1):'')+'</text>'+(d?'<text x="'+x.toFixed(1)+'" y="'+(Hh-bt+28)+'" class="xd" text-anchor="middle">'+E(d)+'</text>':''):'')}).join('');
+  var desc='Score by attempt, oldest to latest: '+L.map(function(a,i){return 'attempt '+(A.length-n+i+1)+' '+a.pct+' percent'}).join(', ');
+  return '<svg class="hs-svg" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="'+E(desc)+'" preserveAspectRatio="xMidYMid meet">'+g+(n>1?'<polyline points="'+pts+'" class="ln"/>':'')+lab+'</svg>'+
+    '<div class="sr"><table><caption>Score by attempt</caption><thead><tr><th>Attempt</th><th>Date</th><th>Score</th></tr></thead><tbody>'+L.map(function(a,i){return '<tr><td>'+(A.length-n+i+1)+'</td><td>'+E(fmtDate(a.at))+'</td><td>'+a.pct+'%</td></tr>'}).join('')+'</tbody></table></div>'}
+function hsRing(avg){var R=38,C=2*Math.PI*R,d=(C*Math.max(0,Math.min(100,avg))/100).toFixed(1);
+  return '<div class="hs-ring" role="img" aria-label="Average score '+avg+' percent"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+R+'" class="tr"/><circle cx="50" cy="50" r="'+R+'" class="ar" stroke-dasharray="'+d+' '+C.toFixed(1)+'" transform="rotate(-90 50 50)"/></svg><span><b>'+avg+'%</b><small>Avg. Score</small></span></div>'}
+function hsNote(A){var n=A.length;if(n<2)return 'Take another test to see how your scores change.';
+  var a=A[n-1],b=A[n-2];if(!a.at)return 'Dates were not recorded for every attempt, so the latest change cannot be shown.';
+  var d=a.pct-b.pct,same=a.key&&a.key===b.key;
+  var t=d===0?'Your latest score matches your previous attempt.':'Your latest score is '+Math.abs(d)+' percentage point'+(Math.abs(d)===1?'':'s')+' '+(d>0?'higher':'lower')+' than your previous attempt.';
+  return t+(same?' Both attempts are of the same test.':' These are different tests, so this compares scores only.')}
+function hsRow(a,i){var det=a.sum?'Summary only · answers were not recorded':(a.r!=null?a.r+' correct · '+(a.w||0)+' incorrect · '+(a.s||0)+' skipped':'');
+  var body='<span class="pxp">'+a.pct+'%</span><span class="tx"><b>'+E(a.title)+'</b><small>'+E(fmtDate(a.at))+(a.n?' · '+plural(a.n,'question'):'')+'</small>'+(det?'<small class="pxd">'+E(det)+'</small>':'')+(a.t?'<span class="hs-tm"><i class="fa-regular fa-clock" aria-hidden="true"></i><span class="sr">Time taken </span>'+E(fmtT(a.t))+'</span>':'')+'</span>';
+  /* a real destination only: the test's own page (best score, attempts, Retake). Custom tests have no single test page, so no link is offered */
+  return a.key?'<button type="button" class="pxa hs-open" role="listitem" data-x="ho" data-k="'+E(a.key)+'" aria-label="'+E(a.title+', '+a.pct+' percent. Open this test')+'">'+body+'<i class="fa-solid fa-chevron-right hs-ch" aria-hidden="true"></i></button>':'<div class="pxa" role="listitem">'+body+'</div>'}
+function histRows(H){if(!H.length)return '<div class="pxe" role="status"><b>No attempts match.</b><small>Try another subject.</small></div>';return H.map(hsRow).join('')}
+function hsBody(H){var A=hsOrder(H),S=hsStat(A),T=function(ic,v,l,cls){return '<div class="hs-t'+(cls?' '+cls:'')+'"><span class="hs-ti" aria-hidden="true">'+I(ic)+'</span><b>'+v+'</b><small>'+l+'</small></div>'};
+  return '<section class="hs-sum" aria-label="Summary">'+T('fa-layer-group',S.n,S.n===1?'Attempt':'Attempts','a')+T('fa-bullseye',S.avg+'%','Average')+T('fa-trophy',S.best+'%','Best')+'</section>'+
+    '<section class="hs-an" aria-label="Score trend"><div class="hs-top">'+hsRing(S.avg)+'<div class="hs-tt"><h2>Score Trend</h2><p>Oldest to latest, scale 0\u2013100%</p></div></div>'+hsGraph(A)+'</section>'+
+    '<p class="hs-note" role="status"><span class="hs-ni" aria-hidden="true">'+I('fa-chart-line')+'</span><span>'+E(hsNote(A))+'</span></p>'+
+    '<p class="hs-fm">Average is the mean of your attempt scores (each attempt counts once).</p>'+
+    '<h2 class="u1-sec">Recent Attempts</h2><div id="pxList" role="list">'+histRows(H.slice().sort(function(a,b){return (b.at||0)-(a.at||0)||(b.ix||0)-(a.ix||0)}))+'</div>'}
 PG.hist={r:function(c,B,f){var H=histAll(c);if(!H.length)return pxEmpty('fa-clock-rotate-left','No finished tests yet.','Finish a test and every attempt is kept here, newest first.');
-  var avg=Math.round(H.reduce(function(s,a){return s+a.pct},0)/H.length),subs={};H.forEach(function(a){if(a.subj)subs[a.subj]=(subs[a.subj]||0)+1});var sk=Object.keys(subs).sort();
+  var subs={};H.forEach(function(a){if(a.subj)subs[a.subj]=(subs[a.subj]||0)+1});var sk=Object.keys(subs).sort();
   f.sj=f.sj&&subs[f.sj]?f.sj:'';
-  return '<section class="u1-hero em" aria-label="Test history summary"><span class="n">'+H.length+'</span><span class="t">'+(H.length===1?'attempt':'attempts')+' finished</span><span class="s">Average score '+avg+'%. Every attempt keeps its own result.</span></section>'+
-    (sk.length?'<div class="pxch" role="group" aria-label="Filter by subject"><button type="button" data-x="sj" data-s="" aria-pressed="'+(!f.sj)+'">All</button>'+sk.map(function(s){return '<button type="button" data-x="sj" data-s="'+E(s)+'" aria-pressed="'+(f.sj===s)+'">'+E(s)+' <small>'+subs[s]+'</small></button>'}).join('')+'</div>':'')+
-    '<h2 class="u1-sec">Recent attempts</h2><div id="pxList" role="list">'+histRows(H.filter(function(a){return !f.sj||a.subj===f.sj}))+'</div>'},
- h:function(e,root,c){var t=e.target.closest('[data-x="sj"]');if(!t)return;var f=PS.pf||(PS.pf={});f.sj=t.getAttribute('data-s')||'';[].forEach.call(root.querySelectorAll('.pxch [data-x=sj]'),function(b){b.setAttribute('aria-pressed',String((b.getAttribute('data-s')||'')===f.sj))});root.querySelector('#pxList').innerHTML=histRows(histAll(c).filter(function(a){return !f.sj||a.subj===f.sj}))}};
+  return (sk.length?'<div class="pxch" role="group" aria-label="Filter by subject"><button type="button" data-x="sj" data-s="" aria-pressed="'+(!f.sj)+'">All</button>'+sk.map(function(s){return '<button type="button" data-x="sj" data-s="'+E(s)+'" aria-pressed="'+(f.sj===s)+'">'+E(s)+' <small>'+subs[s]+'</small></button>'}).join('')+'</div>':'')+
+    '<div id="hsBody">'+hsBody(H.filter(function(a){return !f.sj||a.subj===f.sj}))+'</div>'},
+ h:function(e,root,c){var o=e.target.closest('[data-x="ho"]');if(o){var k=o.getAttribute('data-k');if(k&&window.__itp&&window.__itp.start)window.__itp.start(k);return}
+  var t=e.target.closest('[data-x="sj"]');if(!t)return;var f=PS.pf||(PS.pf={});f.sj=t.getAttribute('data-s')||'';[].forEach.call(root.querySelectorAll('.pxch [data-x=sj]'),function(b){b.setAttribute('aria-pressed',String((b.getAttribute('data-s')||'')===f.sj))});root.querySelector('#hsBody').innerHTML=hsBody(histAll(c).filter(function(a){return !f.sj||a.subj===f.sj}))}};
 /* ---- Daily Challenge intro ---- */
 function dailyKey(c){var r=null;(window.__lsHold||function(f){return f()})(function(){['rs_CUS-daily','rs_'+c+'@CUS-daily'].forEach(function(k){if(r)return;try{var v=JSON.parse(localStorage.getItem(k)||'null');if(v&&v.at&&new Date(v.at).toDateString()===new Date().toDateString())r=v}catch(e){}})});return r}
 PG.daily={r:function(c){var dn=dailyDone(c),un=dailyKey(c);
@@ -9205,6 +9347,39 @@ window.__dsPages.practice=home;
 .ds.px20 .pxa{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0 0 8px;border:1px solid var(--apz-border,#D4DBE4);border-radius:16px;background:#fff}.ds.px20 .pxa .pxp{flex:0 0 56px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#061426;color:#FFC107;font-size:15px}.ds.px20 .pxa .tx{flex:1;min-width:0}.ds.px20 .pxa b{display:block;font-size:14.5px;overflow-wrap:anywhere}.ds.px20 .pxa small{display:block;font-size:12.5px;color:#64748B;font-weight:600;margin-top:1px}.ds.px20 .pxa .pxd{color:#475569}
 .ds.px20 .pxdh .u1-stats b{font-weight:700}
 @media (max-width:340px){.ds .pxm b{font-size:12px}.ds .pxt button{width:112px}}
+.ds.px20 .hs-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.ds.px20 .hs-t{display:flex;flex-direction:column;gap:2px;min-width:0;padding:12px;border:1px solid var(--apz-border,#D4DBE4);border-radius:16px;background:#fff;color:#061426}
+.ds.px20 .hs-t.a{background:#FFF6D6;border-color:#F3DFA0}
+.ds.px20 .hs-ti{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-bottom:4px;color:#B38300}
+.ds.px20 .hs-ti i{font-size:19px}
+.ds.px20 .hs-t b{font-size:24px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.ds.px20 .hs-t small{font-size:12.5px;font-weight:600;color:#475569}
+.ds.px20 .hs-an{padding:14px 12px 10px;margin:0 0 12px;border:1px solid var(--apz-border,#D4DBE4);border-radius:18px;background:#fff}
+.ds.px20 .hs-top{display:flex;align-items:center;gap:14px;margin:0 0 8px;padding:0 2px}
+.ds.px20 .hs-ring{position:relative;flex:0 0 88px;width:88px;height:88px}
+.ds.px20 .hs-ring svg{width:100%;height:100%;display:block}
+.ds.px20 .hs-ring .tr{fill:none;stroke:#E7EAEE;stroke-width:10}
+.ds.px20 .hs-ring .ar{fill:none;stroke:#FFC107;stroke-width:10;stroke-linecap:round}
+.ds.px20 .hs-ring span{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ds.px20 .hs-ring b{font-size:20px;font-weight:800;color:#061426;line-height:1.05}
+.ds.px20 .hs-ring small{font-size:10.5px;font-weight:600;color:#64748B}
+.ds.px20 .hs-tt{min-width:0}.ds.px20 .hs-tt h2{margin:0;font-size:17px;font-weight:800;color:#061426}.ds.px20 .hs-tt p{margin:3px 0 0;font-size:12.5px;color:#64748B}
+.ds.px20 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ds.px20 .hs-svg{display:block;width:100%;height:auto;overflow:visible}
+.ds.px20 .hs-svg .gl{stroke:#E7EAEE;stroke-width:1}.ds.px20 .hs-svg .ax{stroke:#CBD5E1;stroke-width:1.2}
+.ds.px20 .hs-svg .ln{fill:none;stroke:#FFC107;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ds.px20 .hs-svg .pt{fill:#fff;stroke:#E0A800;stroke-width:2.4}
+.ds.px20 .hs-svg text{font-family:inherit}
+.ds.px20 .hs-svg .yl{font-size:9px;fill:#64748B}.ds.px20 .hs-svg .xl{font-size:9.5px;font-weight:700;fill:#334155}.ds.px20 .hs-svg .xd{font-size:8.5px;fill:#64748B}.ds.px20 .hs-svg .vl{font-size:10.5px;font-weight:800;fill:#061426}
+.ds.px20 .hs-note{display:flex;align-items:flex-start;gap:10px;margin:0 0 6px;padding:12px 14px;border-radius:14px;background:#F1F5F9;color:#0F172A;font-size:14px;font-weight:600;line-height:1.45}
+.ds.px20 .hs-ni{flex:0 0 auto;color:#475569}.ds.px20 .hs-ni i{font-size:16px}
+.ds.px20 .hs-fm{margin:0 0 6px;font-size:12px;color:#64748B}
+.ds.px20 .hs-open{width:100%;text-align:left;font:inherit;color:#061426;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+.ds.px20 .hs-open:active{background:#F8FAFC}
+.ds.px20 .hs-open:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
+.ds.px20 .hs-tm{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:6px;padding:3px 9px;border-radius:999px;background:#F1F5F9;color:#334155;font-size:12px;font-weight:700}
+.ds.px20 .hs-ch{flex:0 0 auto;color:#64748B;font-size:13px}
+
 </style>
 <style id="itpCss">
 /* Update 16: Initial Test Preparation dashboard + Question Bank Library (PMA Long Course, legacy test menu in PMA mode only).
@@ -9311,15 +9486,54 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
 .itp-em{text-align:center;padding:28px 12px;color:#475569;font-size:14px;line-height:1.5}
 .itp-em button{margin-top:10px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--itb);background:#fff;font-weight:800;color:#061426}
 @media (max-width:340px){.itp-g3{grid-template-columns:repeat(2,minmax(0,1fr))}.itp-ms b{font-size:19px}}
+.ql-tabs{display:flex;margin:0 0 12px;border-bottom:1px solid var(--apz-border,#D4DBE4)}
+.ql-tab{flex:1 1 0;min-width:0;min-height:48px;margin:0 0 -1px;padding:0 8px;border:0;border-bottom:3px solid transparent;background:transparent;font:inherit;font-size:15.5px;font-weight:700;color:#64748B;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+.ql-tab[aria-selected="true"]{color:#061426;font-weight:800;border-bottom-color:#FFC107}
+.ql-tab:focus-visible{outline:3px solid #FFC107;outline-offset:-3px;border-radius:8px}
+.ql-info{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;padding:11px 13px;border-radius:12px;background:#F1F5F9;color:#475569;font-size:13px;line-height:1.45}
+.ql-info i{margin-top:2px;color:#64748B}
+.ql-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+@media (max-width:299px){.ql-g{grid-template-columns:minmax(0,1fr)}}
+.ql-c{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;width:100%;min-height:48px;padding:14px;border:1px solid var(--apz-border,#D4DBE4);border-radius:16px;background:#fff;text-align:left;color:#061426;margin:0;box-sizing:border-box;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ql-c:active{background:#F8FAFC}
+.ql-c:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
+.ql-c .itp-ic{width:40px;height:40px;border:0;border-radius:var(--apz-ico-r,12px);background:var(--apz-ico-bg,#061426);color:var(--apz-ico-fg,#FFC107);font-size:17px;flex:0 0 auto}
+.ql-c.lk .itp-ic{background:#EEF2F6;color:#64748B}
+.ql-x{display:block;min-width:0;width:100%}
+.ql-x b{display:block;font-size:15px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+.ql-x small{display:block;font-size:12.5px;line-height:1.4;color:#64748B;margin-top:2px}
+.ql-x small.ql-s{color:#475569;font-weight:600}
+.ql-w{grid-column:1/-1;flex-direction:row;align-items:center}
+.ql-w .ql-x{flex:1 1 auto;width:auto}
+.ql-ch{color:#64748B;font-size:13px;flex:0 0 auto}
+.pp-inf{margin:0 0 12px}
+.pp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}
+.pp-hd .itp-s{margin:0}
+.pp-pill{flex:0 0 auto;padding:4px 11px;border-radius:999px;background:#EEF2F6;color:#475569;font-size:12.5px;font-weight:700}
+.pp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (max-width:299px){.pp-g{grid-template-columns:minmax(0,1fr)}}
+.pp-c{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px;border:1px solid var(--apz-border,#D4DBE4);border-radius:16px;background:#fff;color:#061426;box-sizing:border-box}
+.pp-t{display:flex;align-items:center;gap:8px;min-width:0}
+.pp-t b{font-size:16px;font-weight:800;line-height:1.2}
+.pp-i{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:var(--apz-ico-bg,#061426);color:var(--apz-ico-fg,#FFC107);font-size:13px}
+.pp-c.lk .pp-i{background:#EEF2F6;color:#64748B}
+.pp-m,.pp-s,.pp-r{display:block;font-size:12.5px;line-height:1.35;color:#64748B}
+.pp-s{color:#334155;font-weight:600;overflow-wrap:anywhere}
+.pp-r{font-size:11.5px;overflow-wrap:anywhere}
+.pp-b{margin-top:auto;min-height:44px;width:100%;border:0;border-radius:12px;background:#061426;color:#FFC107;font:inherit;font-size:14px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pp-b.sec{background:#fff;color:#061426;border:1.5px solid #061426}
+.pp-c.lk .pp-b{background:#EEF2F6;color:#64748B;border:0;cursor:default}
+.pp-b:active{opacity:.88}
+.pp-b:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
 </style>
 <script>
 (function(){
-  var H=document.documentElement,IT={v:'dash',q:'',f:'all',rs:0},R=null,mo=null,busy=0;
+  var H=document.documentElement,IT={v:'dash',q:'',f:'all',rs:0,lt:'ac',lq:{ac:'',ot:''},ls:{ac:0,ot:0}},R=null,mo=null,busy=0;
   /* Grouping is presentation metadata only (no content, no counts). Unknown / future collections appear automatically under "More Collections". */
   var G=[['core','Core Subjects'],['past','Previous PMA Courses'],['acad','Academy Collections'],['notes','Notes & Mixed Practice'],['more','More Collections']];
   var GI={core:'fa-book',past:'fa-clock-rotate-left',acad:'fa-building-columns',notes:'fa-layer-group',more:'fa-folder-open'};
   var GRP={'nv/v':'core','nv/n':'core','en/a':'core','cn':'core',
-    'iv':'past','lc':'past','pma':'past','xa/2':'past','xa/1':'past','xa/3':'past','xa/6':'past','xa/7':'past','xa/9':'past','xa/11':'past','xa/14':'past','xa/15':'past','xa/18':'past','xa/25':'past','xa/g:cvn':'past',
+    'iv':'notes','lc':'past','pma':'past','xa/2':'notes','xa/1':'past','xa/3':'past','xa/6':'past','xa/7':'past','xa/9':'past','xa/11':'past','xa/14':'past','xa/15':'past','xa/18':'past','xa/25':'past','xa/g:cvn':'notes',
     'pg':'acad','fa':'acad','hk':'acad','lf':'acad','hf':'acad','xa/5':'acad','xa/10':'acad','xa/16':'acad','xa/17':'acad',
     'o':'notes','xa/4':'notes','xa/8':'notes','xa/12':'notes','xa/13':'notes'};
   var CORE=['nv/v','nv/n','en/a','cn'],CN={'nv/v':'Verbal Intelligence','nv/n':'Non-Verbal Intelligence','en/a':'Academic','cn':'Constitution of Pakistan'};
@@ -9329,7 +9543,7 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
      Presentation metadata only: each row opens the EXISTING collection (no copied question bank, attribution kept). A future past-course collection whose
      title names its course ("PMA 160 ...") is placed automatically; anything else past-related appears under "Across several courses".
      The Hakeem Force Academy container (PMA 149 to 157 experiences) is retired from the lists only when every experience in HK_META has a row here. */
-  var PREV=[[159,['pma','xa/25','xa/g:cvn','xa/18']],[158,['lc','xa/3']],[157,['hk:157']],[156,['hk:156','xa/1','xa/6']],[155,['hk:155']],[154,['hk:154','xa/9']],[153,['hk:153']],[152,['hk:152']],[151,['hk:151']],[150,['hk:150']],[149,['hk:149']],[147,['xa/14']],[146,['xa/7']],[152,['xa/11'],'PMA 150 to 152',150,'150-152'],[141,['xa/15'],'PMA 138 to 141',138,'138-141']],PREVX=['xa/2','iv'];
+  var PREV=[[159,['pma','xa/25','xa/18']],[158,['lc','xa/3']],[157,['hk:157']],[156,['hk:156','xa/1','xa/6']],[155,['hk:155']],[154,['hk:154','xa/9']],[153,['hk:153']],[152,['hk:152']],[151,['hk:151']],[150,['hk:150']],[149,['hk:149']],[147,['xa/14']],[146,['xa/7']],[152,['xa/11'],'PMA 150 to 152',150,'150-152'],[141,['xa/15'],'PMA 138 to 141',138,'138-141']],PREVX=[];
   var PREV_D='Explore previous-course preparation questions and candidate-recalled collections.';
   function hkMeta(){try{return typeof HK_META!=='undefined'?HK_META:{}}catch(e){return {}}}
   function hkKeys(p){var M=hkMeta();return Object.keys(M).filter(function(k){return /^HK-/.test(k)&&M[k]&&M[k].pma===p})}
@@ -9341,7 +9555,7 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
      built from the same items as the PMA 149 to 157 experiences, same lock, same attribution) had no entry. One row opens the existing view. */
   function mrItem(all){var hk=all.filter(function(x){return x.k==='hk'})[0],A=null;try{A=typeof ALL!=='undefined'?ALL:null}catch(e){}if(!hk||!A)return null;
     var ks=Object.keys(A).filter(function(k){return /^MR-\d+$/.test(k)}),q=0,b=0;if(!ks.length)return null;ks.forEach(function(k){q+=A[k].length;try{if(localStorage.getItem('mc_best_'+k)!==null)b++}catch(e){}});
-    var lk=!!hk.lk;return {k:'hk:rep',n:'Most Repeated MCQs',d:'Candidate experiences collected by Hakeem Force Academy, grouped by how many times each MCQ was reported',t:lk?0:ks.length,q:lk?0:q,lk:lk,p:lk?0:Math.floor(b*100/ks.length),g:'past'}}
+    var lk=!!hk.lk;return {k:'hk:rep',n:'Most Repeated MCQs',d:'Candidate experiences collected by Hakeem Force Academy, grouped by how many times each MCQ was reported',t:lk?0:ks.length,q:lk?0:q,lk:lk,p:lk?0:Math.floor(b*100/ks.length),g:'acad'}}
   /* Update 20: verified numbered PMA material that sits in an academy collection (window.__MOVED, built from explicit per-question course labels; see UPDATE20_REPORT) is listed
      under its numbered course. Test keys, answers, records and access are unchanged; only WHERE it is listed changes. */
   var VSRC={pg:{p:'PG-',n:'Pro Genius Academy'},hf:{p:'HF-',n:'Haroon Forces Academy'}};
@@ -9359,15 +9573,48 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
   /* Update 20 (approved Style A): Previous PMA Courses = ONE two-column grid, newest to oldest; each card is a course badge with its real MCQ count, collection count and the
      student's completion (the unlocked collections' test progress, weighted by test count). A card opens that course's page: a navy hero and only the collections that really exist. */
   function pAgg(g){var q=0,t=0,pw=0,pt=0;g.rows.forEach(function(r){if(r.lk)return;q+=r.q;t+=r.t;var w=r.t||1;pw+=r.p*w;pt+=w});return {q:q,t:t,p:pt?Math.floor(pw/pt):0,n:g.rows.length,lk:g.rows.every(function(r){return r.lk})}}
-  function pLine(g,a){var m=[a.n===1?'1 collection':a.n+' collections'];if(a.q)m.push(fmt(a.q)+' MCQs');return m.join(' \u00b7 ')}
+  function pLine(g,a){var m=[a.t===1?'1 test':a.t+' tests'];if(a.q)m.push(fmt(a.q)+' MCQs');return m.join(' \u00b7 ')}
   function pBadge(g){var s=g.lo!==g.c?g.lo+'\u2013'+g.c:String(g.c);return '<span class="pcb'+(g.lo!==g.c?' rg':'')+'" aria-hidden="true">'+esc(s)+'</span>'}
   function prevGrid(P,q){q=(q||'').trim().toLowerCase();var a=P.g.filter(function(g){return !q||(g.lab+' '+g.c+' '+g.lo).toLowerCase().indexOf(q)>-1});
     if(!a.length)return '<div class="itp-em">No previous course matches \u201c'+esc(q)+'\u201d.<br><button type="button" data-ita="clear">Clear search</button></div>';
     return '<div class="pcg">'+a.map(function(g){var s=pAgg(g);return '<button type="button" class="pcc'+(s.lk?' lk':'')+'" data-itc="'+esc(g.id)+'">'+pBadge(g)+'<span class="pcx"><b>'+esc(g.lab)+'</b><small>'+esc(pLine(g,s))+'</small></span>'+(s.lk?'<span class="itp-lk"><i class="fa-solid fa-lock" aria-hidden="true"></i> Locked</span>':'<span class="itp-pg"><span><i style="width:'+s.p+'%"></i></span><em>'+s.p+'%<span class="sr"> complete</span></em></span>')+'</button>'}).join('')+'</div>'}
+  /* Update 21 (approved Style A, compact): a previous course opens DIRECTLY on its Parts grid. The parts are the course's existing tests in a fixed order (course rows in PREV order,
+     tests of a collection by their own number); "Part n" is only a display label, the test key (stable id), its questions, records and unfinished attempt are untouched. */
+  function numOf(k){var m=/(\d+)$/.exec(k);return m?+m[1]:0}
+  function keysOfRow(ck,c,by){var A=null,M=window.__MOVED||{};try{A=typeof ALL!=='undefined'?ALL:null}catch(e){}if(!A)return [];var out=[],pre=null,src=(by[ck]&&by[ck].n)||'';
+    if(ck==='pma')pre='PMA-';else if(ck==='lc')pre='LC-';else if(/^xa\/\d+$/.test(ck))pre='XA'+ck.slice(3)+'-';
+    if(pre)Object.keys(A).filter(function(k){return k.indexOf(pre)===0&&/^\D+\d+-\d+$|^\D+-\d+$/.test(k)}).sort(function(a,b){return numOf(a)-numOf(b)}).forEach(function(k){out.push({k:k,src:src})});
+    else if(ck.indexOf('hk:')===0){var p=+ck.slice(3),M2=hkMeta();hkKeys(p).sort(function(a,b){return ((M2[a]&&M2[a].part)||numOf(a))-((M2[b]&&M2[b].part)||numOf(b))}).forEach(function(k){out.push({k:k,src:'Hakeem Force Academy'})})}
+    return out}
+  function courseTests(g,all){var by={},out=[];all.forEach(function(it){by[it.k]=it});var rowKeys=null;
+    PREV.forEach(function(r){if((r[4]||String(r[0]))===g.id)rowKeys=r});
+    if(rowKeys)rowKeys[1].forEach(function(ck){keysOfRow(ck,g.c,by).forEach(function(x){x.lk=ck.indexOf('hk:')===0?!!(by.hk&&by.hk.lk):!!(by[ck]&&by[ck].lk);out.push(x)})});
+    if(rowKeys&&!rowKeys[4]){var M=window.__MOVED||{};Object.keys(VSRC).forEach(function(s){Object.keys(M).filter(function(k){return M[k]===g.c&&k.indexOf(VSRC[s].p)===0}).sort(function(a,b){return numOf(a)-numOf(b)}).forEach(function(k){out.push({k:k,src:VSRC[s].n,lk:!!(by[s]&&by[s].lk)})})})}
+    /* a collection that names its course without a PREV row (future material) joins the same grid */
+    g.rows.forEach(function(r){if(r.k&&r.k.indexOf('vc:')!==0&&r.k.indexOf('hk:')!==0&&!(rowKeys&&rowKeys[1].indexOf(r.k)>-1)){keysOfRow(r.k,g.c,by).forEach(function(x){x.lk=!!r.lk;out.push(x)})}});
+    var seen={};return out.filter(function(x){if(seen[x.k])return false;seen[x.k]=1;return true})}
+  function catOf(k){var p=String(k).split('-')[0];return /^XA\d+$/.test(p)?'en':({PMA:'pma',LC:'lc',HK:'hk',MR:'hk',PG:'pg',HF:'hf',FA:'fa'}[p]||'o')}
+  function partInfo(x){var A=null;try{A=typeof ALL!=='undefined'?ALL:null}catch(e){}var n=A&&A[x.k]?A[x.k].length:0,S=window.__s18&&window.__s18.st?window.__s18.st(x.k,n):{best:null,att:0,rs:null,u:0};return {n:n,s:S}}
+  function pDur(n){return window.__s18&&window.__s18.dur?window.__s18.dur(n):Math.max(1,Math.round(n/2))+' min'}
+  function partsPage(g,all){var T=courseTests(g,all),done=0,tq=0,srcs={},nsrc=0;
+    var I=T.map(function(x){var i=partInfo(x);tq+=i.n;if(i.s.best!==null||i.s.att)done++;if(!srcs[x.src]){srcs[x.src]=0;nsrc++}srcs[x.src]++;return i});
+    var pct=T.length?Math.round(done*100/T.length):0,lkAll=T.length&&T.every(function(x){return x.lk});
+    var h=head(g.lab,'Previous course')+'<section class="pch" aria-label="'+esc(g.lab)+' summary">'+pBadge(g)+'<span class="pcx"><b>'+T.length+(T.length===1?' test':' tests')+(tq?' · '+fmt(tq)+' MCQs':'')+'</b><small>Candidate-recalled and academy material</small>'+(lkAll?'<small>Locked</small>':'<span class="itp-pg"><span><i style="width:'+pct+'%"></i></span><em>'+pct+'% complete</em></span>')+'</span></section>';
+    h+='<details class="u1-info pp-inf"><summary><i class="fa-solid fa-circle-info" aria-hidden="true"></i>About this material<i class="fa-solid fa-chevron-down cv" aria-hidden="true"></i></summary><p>'+esc(PAST_NOTE)+'</p>'+(nsrc?'<p>Sources: '+Object.keys(srcs).map(function(k){return esc(k)+' ('+srcs[k]+')'}).join(', ')+'.</p>':'')+'</details>';
+    h+='<div class="pp-hd"><h2 class="itp-s">Parts ('+T.length+')</h2><span class="pp-pill">'+done+' of '+T.length+' completed</span></div>';
+    if(!T.length)return h+'<div class="itp-em">No tests are available in this course yet.</div>';
+    h+='<div class="pp-g">'+T.map(function(x,i){var f=I[i],S=f.s,r=!!S.rs,at=S.best!==null||S.att>0,act=x.lk?'Locked':r?'Resume':at?'Retake Test':'Start Test';
+      var st=x.lk?'Locked':r?'Unfinished · '+S.u+' of '+f.n+' answered':at?'Best: '+(S.best!==null?S.best+'%':'—')+(S.att?' · '+S.att+(S.att===1?' attempt':' attempts'):''):'Not attempted';
+      return '<div class="pp-c'+(x.lk?' lk':'')+'"><div class="pp-t"><span class="pp-i" aria-hidden="true"><i class="fa-solid '+(x.lk?'fa-lock':(at||r)?'fa-rotate-right':'fa-play')+'"></i></span><b>Part '+(i+1)+'</b></div>'+
+        '<span class="pp-m">'+fmt(f.n)+' MCQs · '+pDur(f.n)+'</span><span class="pp-s">'+esc(st)+'</span>'+(nsrc>1?'<span class="pp-r">'+esc(x.src)+'</span>':'')+
+        '<button type="button" class="pp-b'+(act==='Retake Test'||act==='Locked'?' sec':'')+'" data-itp="'+esc(x.k)+'" aria-label="'+esc(act+', Part '+(i+1)+', '+g.lab)+'">'+act+'</button></div>'}).join('')+'</div>';
+    return h}
+  function startPart(k){var c=catOf(k),go=function(){IT.rs=Date.now();/* Update 21: keep the Parts grid (or list) as the screen being left: __setQMode('') would otherwise reset the view to the dashboard BEFORE Back history captures it (Back from Instructions landed on the dashboard) */try{window.__setQMode('')}catch(e){}try{selectTest(k)}catch(e){}};
+    if(window.__isLocked&&window.__isLocked(c)){if(window.__lkToast&&window.__lkState&&window.__lkState(c)==='pending')window.__lkToast('Preparing your questions…');window.__lkReady(c).then(function(ok){if(ok)go();else if(window.__lkNotice)window.__lkNotice(c)});return}
+    go()}
   function prevPage(all){var P=prevGroups(all);
     if(IT.v==='course'){var g=P.g.filter(function(x){return x.id===IT.cn})[0];
-      if(g){var s=pAgg(g);return head(g.lab,'Previous course')+'<section class="pch" aria-label="'+esc(g.lab)+' summary">'+pBadge(g)+'<span class="pcx"><b>'+esc(pLine(g,s))+'</b>'+(s.lk?'<small>Locked</small>':'<span class="itp-pg"><span><i style="width:'+s.p+'%"></i></span><em>'+s.p+'% complete</em></span>')+'</span></section>'+
-        '<p class="itp-nt"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>'+esc(PAST_NOTE)+'</span></p><h2 class="itp-s">Collections</h2>'+g.rows.map(function(r){return row(r,1)}).join('')}
+      if(g)return partsPage(g,all);
       IT.v='prev'}
     var h=head('Previous PMA Courses',PREV_D)+'<p class="itp-nt"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>'+esc(PAST_NOTE)+'</span></p>'+
       '<div class="itp-sr" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><label class="sr" for="itpQ">Search previous courses</label><input id="itpQ" class="itp-in" type="search" placeholder="Search by course number" autocomplete="off" enterkeyhint="search" value="'+esc(IT.q)+'"><button type="button" class="itp-cl" data-ita="clear" aria-label="Clear search"'+(IT.q?'':' hidden')+'><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>'+
@@ -9391,7 +9638,7 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
       var lk=!!b.querySelector('[data-lk]'),mt=b.querySelector('.text-xs'),mtt=mt?mt.textContent:'',t=/(\d[\d,]*)\s*Tests?/i.exec(mtt),q=/(\d[\d,]*)\s*MCQs/i.exec(mtt);
       var sb=b.querySelector('.text-sm'),d=sb&&!sb.getAttribute('data-lk')?sb.textContent.replace(/\s+/g,' ').trim():'';
       var pc=b.querySelector('.cpg .r span:last-child'),p=pc?Math.max(0,Math.min(100,parseInt(pc.textContent,10)||0)):0;
-      return {k:k,n:CN[k]||nm,t:t?+t[1].replace(/,/g,''):0,q:q?+q[1].replace(/,/g,''):0,d:/not enabled/i.test(d)?'':d,lk:lk,p:p,g:GRP[k]||'more'}}).filter(Boolean)}
+      return {k:k,n:CN[k]||nm,t:t?+t[1].replace(/,/g,''):0,q:q?+q[1].replace(/,/g,''):0,d:d,lk:lk,p:p,g:GRP[k]||'more'}}).filter(Boolean)}
   function gname(g){for(var i=0;i<G.length;i++)if(G[i][0]===g)return G[i][1];return ''}
   function meta(it){var a=[];if(it.t)a.push(fmt(it.t)+(it.t===1?' test':' tests'));if(it.q)a.push(fmt(it.q)+' MCQs');return a.join(' · ')}
   function row(it,desc){var m=meta(it);
@@ -9404,7 +9651,7 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
     return '<button type="button" class="itp-cd'+(it.lk?' lk':'')+'" data-itk="'+esc(it.k)+'"><span class="itp-ic" aria-hidden="true"><i class="fa-solid '+(it.lk?'fa-lock':(CI[it.k]||GI[it.g]))+'"></i></span><span class="itp-x"><b>'+esc(it.n)+'</b>'+
       (desc&&it.d?'<small class="itp-d">'+esc(it.d)+'</small>':'')+(m?'<small>'+m+'</small>':'')+
       (it.lk?'<span class="itp-lk"><i class="fa-solid fa-lock" aria-hidden="true"></i> Locked</span>':'<span class="itp-pg"><span><i style="width:'+it.p+'%"></i></span><em>'+it.p+'%<span class="sr"> complete</span></em></span>')+
-      '</span><span class="itp-op">'+(it.lk?'Not enabled':'Open')+'<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span></button>'}
+      '</span><span class="itp-op">'+(it.lk?'Locked':'Open')+'<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span></button>'}
   /* a run of core subjects stays as rows (with their description); every other collection is a card in a two-column grid */
   function blocks(a,desc){var h='',cg='';a.forEach(function(it){if(it.g==='core'){if(cg){h+='<div class="itp-cg">'+cg+'</div>';cg=''}h+=row(it,1)}else cg+=card(it,desc)});if(cg)h+='<div class="itp-cg">'+cg+'</div>';return h}
   function streak(s){var n=0,d=new Date(),days=s.days||{};if(!days[today(d)])d.setDate(d.getDate()-1);while(days[today(d)]&&n<3660){n++;d.setDate(d.getDate()-1)}return n}
@@ -9425,39 +9672,56 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
     var PG=prevGroups(IT.all||its),pn=prevCount(PG);
     if(pn){var lo=999,hi=0;PG.g.forEach(function(g){lo=Math.min(lo,g.lo);hi=Math.max(hi,g.c)});h+='<h2 class="itp-s">Previous PMA Courses</h2><p class="itp-sn">'+esc(PAST_NOTE)+'</p><button type="button" class="itp-lib itp-pv" data-ita="prev"><span class="itp-ic" aria-hidden="true"><i class="fa-solid fa-clock-rotate-left"></i></span><span class="itp-x"><b>Previous PMA Courses</b><small>'+(hi?'PMA '+lo+' to '+hi+' · ':'')+PG.g.length+' courses</small></span><i class="fa-solid fa-chevron-right itp-ch" aria-hidden="true"></i></button>'}
     var cnt={};its.forEach(function(it){cnt[it.g]=(cnt[it.g]||0)+1});
-    h+='<button type="button" class="itp-lib" data-ita="lib" data-itf="all"><span class="itp-ic" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span><span class="itp-x"><b>Question Bank Library</b><small>Search and filter all '+its.length+' collections</small></span><i class="fa-solid fa-chevron-right itp-ch" aria-hidden="true"></i></button>';
+    h+='<button type="button" class="itp-lib" data-ita="lib" data-itf="all"><span class="itp-ic" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span><span class="itp-x"><b>Question Bank Library</b><small>Academies and other MCQs · '+(qList(its,'ac').length+qList(its,'ot').length)+' collections</small></span><i class="fa-solid fa-chevron-right itp-ch" aria-hidden="true"></i></button>';
     return h}
-  function lib(its){var cnt={};its.forEach(function(it){cnt[it.g]=(cnt[it.g]||0)+1});
-    var h=head('Question Bank Library','PMA Long Course · '+its.length+' collections');
-    h+='<div class="itp-sr" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><label class="sr" for="itpQ">Search collections</label><input id="itpQ" class="itp-in" type="search" placeholder="Search collections" autocomplete="off" enterkeyhint="search" value="'+esc(IT.q)+'"><button type="button" class="itp-cl" data-ita="clear" aria-label="Clear search"'+(IT.q?'':' hidden')+'><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>';
-    h+='<div class="itp-fl" role="group" aria-label="Filter collections">'+[['all','All',its.length]].concat(G.filter(function(g){return cnt[g[0]]}).map(function(g){return [g[0],g[1],cnt[g[0]]]})).map(function(f){return '<button type="button" class="itp-f" data-itf="'+f[0]+'" aria-pressed="'+(IT.f===f[0])+'">'+esc(f[1])+' ('+f[2]+')</button>'}).join('')+'</div>';
-    return h+'<p class="itp-cnt" id="itpCnt" aria-live="polite"></p><div id="itpList"></div>'}
-  function list(){var L=$('itpList');if(!L)return;var its=IT.its||[],q=IT.q.trim().toLowerCase(),f=IT.f;
-    if(f!=='all'&&!its.some(function(it){return it.g===f}))f=IT.f='all';
-    var r=its.filter(function(it){return (f==='all'||it.g===f)&&(!q||(it.n+' '+it.d+' '+gname(it.g)).toLowerCase().indexOf(q)>-1)});
-    var c=$('itpCnt');if(c)c.textContent=r.length===1?'1 collection':r.length+' collections';
-    if(!r.length){L.innerHTML='<div class="itp-em">No collections match “'+esc(IT.q.trim())+'”.<br><button type="button" data-ita="clear">Clear search</button></div>';return}
-    var h='';if(f==='all'&&!q){G.forEach(function(g){var a=r.filter(function(it){return it.g===g[0]});if(!a.length)return;h+='<h2 class="itp-gh">'+esc(g[1])+'</h2>'+(g[0]==='past'?'<p class="itp-nt"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>'+esc(PAST_NOTE)+'</span></p>':'')+blocks(a,g[0]!=='core')})}
-    else{if(r.some(function(it){return it.g==='past'}))h+='<p class="itp-nt"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>'+esc(PAST_NOTE)+'</span></p>';h+=blocks(r,true)}
+  /* Update 21 (approved Style B): the Question Bank Library has exactly two tabs. Academies = one card per real academy that still has its own collection (numbered previous-course material lives only in Previous PMA Courses);
+     Other MCQs = general collections. Placement is metadata (GRP): names, counts, locks and destinations come from the original menu, nothing is copied. */
+  var QI={'hk:rep':'fa-shield-halved','pg':'fa-chart-simple','fa':'fa-layer-group','hf':'fa-flag','lf':'fa-feather-pointed','xa/5':'fa-user-graduate','xa/10':'fa-chess-knight','xa/16':'fa-medal','xa/17':'fa-compass',
+    'o':'fa-file-lines','iv':'fa-bullseye','xa/g:cvn':'fa-brain','xa/2':'fa-trophy','xa/4':'fa-puzzle-piece','xa/8':'fa-book-open','xa/12':'fa-list-check','xa/13':'fa-lightbulb'},QP=['fa-star','fa-award','fa-pen-ruler','fa-landmark','fa-building-columns','fa-spell-check'];
+  var QT=[['ac','Academies','Academy collections from well-known PMA preparation academies.','Search academies','academy','academies'],['ot','Other MCQs','Topic-wise, repeated and general MCQs for practice and revision.','Search MCQs','collection','collections']];
+  function qTab(it){return it.g==='acad'?'ac':(it.g==='notes'||it.g==='more')?'ot':''}
+  function qList(its,t){var a=its.filter(function(it){return qTab(it)===t});a.sort(function(x,y){return (y.t||0)-(x.t||0)||(x.n<y.n?-1:1)});return a}
+  function qIcon(it,i){return QI[it.k]||QP[i%QP.length]}
+  function qName(it){return it.k==='hk:rep'?'Hakeem Force Academy':it.n}
+  function qSub(it){return it.k==='hk:rep'?'Most Repeated MCQs':''}
+  function qCard(it,i,wide){var m=meta(it),sb=qSub(it);
+    return '<button type="button" class="ql-c'+(wide?' ql-w':'')+(it.lk?' lk':'')+'" data-itk="'+esc(it.k)+'"><span class="itp-ic" aria-hidden="true"><i class="fa-solid '+(it.lk?'fa-lock':qIcon(it,i))+'"></i></span><span class="ql-x"><b>'+esc(qName(it))+'</b>'+(sb?'<small class="ql-s">'+esc(sb)+'</small>':'')+(m?'<small>'+m+'</small>':'')+(it.lk?'<small class="ql-s">Locked</small>':'')+'</span>'+(wide?'<i class="fa-solid fa-chevron-right ql-ch" aria-hidden="true"></i>':'')+'</button>'}
+  function lib(its){var n=qList(its,'ac').length+qList(its,'ot').length;
+    var h=head('Question Bank Library','PMA Long Course · '+n+(n===1?' collection':' collections'));
+    h+='<div class="ql-tabs" role="tablist" aria-label="Question Bank sections">'+QT.map(function(t){var on=IT.lt===t[0];return '<button type="button" class="ql-tab" role="tab" id="qlt_'+t[0]+'" aria-selected="'+on+'" aria-controls="qlp" tabindex="'+(on?0:-1)+'" data-itt="'+t[0]+'">'+esc(t[1])+'</button>'}).join('')+'</div>';
+    var t=QT.filter(function(x){return x[0]===IT.lt})[0]||QT[0],q=IT.lq[t[0]]||'';
+    h+='<div id="qlp" role="tabpanel" aria-labelledby="qlt_'+t[0]+'"><p class="ql-info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>'+esc(t[2])+'</span></p>';
+    h+='<div class="itp-sr" role="search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><label class="sr" for="itpQ">'+esc(t[3])+'</label><input id="itpQ" class="itp-in" type="search" placeholder="'+esc(t[3])+'" autocomplete="off" enterkeyhint="search" value="'+esc(q)+'"><button type="button" class="itp-cl" data-ita="clear" aria-label="Clear search"'+(q?'':' hidden')+'><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>';
+    return h+'<p class="itp-cnt" id="itpCnt" aria-live="polite"></p><div id="itpList"></div></div>'}
+  function list(){var L=$('itpList');if(!L)return;var its=IT.its||[],t=QT.filter(function(x){return x[0]===IT.lt})[0]||QT[0],q=(IT.lq[t[0]]||'').trim().toLowerCase();
+    var all=qList(its,t[0]),r=all.filter(function(it){return !q||(qName(it)+' '+qSub(it)).toLowerCase().indexOf(q)>-1});
+    var c=$('itpCnt');if(c)c.textContent=r.length+' '+(r.length===1?t[4]:t[5]);
+    if(!r.length){L.innerHTML=all.length?'<div class="itp-em">No '+t[5]+' match “'+esc((IT.lq[t[0]]||'').trim())+'”.<br><button type="button" data-ita="clear">Clear search</button></div>':'<div class="itp-em">No '+t[5]+' to show yet.</div>';return}
+    var h='<div class="ql-g">'+r.map(function(it,i){return qCard(it,all.indexOf(it),r.length%2===1&&i===r.length-1)}).join('')+'</div>';
     busy++;try{L.innerHTML=h}finally{busy--}}
   function paint(){if(!on()){sync();return}var m=$('sec-menu');if(!m)return;busy++;
-    try{if(!R){R=document.createElement('div');R.id='itpRoot';R.addEventListener('click',onClick);R.addEventListener('input',onInput)}
+    try{if(!R){R=document.createElement('div');R.id='itpRoot';R.addEventListener('click',onClick);R.addEventListener('input',onInput);R.addEventListener('keydown',onKey)}
       if(m.firstChild!==R)m.insertBefore(R,m.firstChild);
       var all=items(),mr=mrItem(all);if(mr)all.push(mr);var hr=hkRetired(),its=all.filter(function(it){return !(hr&&it.k==='hk')});IT.its=its;IT.all=all;
       if(IT.v==='prev'||IT.v==='course'){var keep=$('itpQ')&&R.contains($('itpQ'))&&IT.v==='prev'&&R.querySelector('#itpPcg');if(keep){R.querySelector('#itpPcg').innerHTML=prevGrid(prevGroups(all),IT.q)}else R.innerHTML=prevPage(all)}
-      else if(IT.v==='lib'){if(!$('itpQ')||!R.contains($('itpQ'))){R.innerHTML=lib(its)}else{/* keep the search field (focus, keyboard) and refresh the filters + list only */var fl=R.querySelector('.itp-fl'),tmp=document.createElement('div');tmp.innerHTML=lib(its);if(fl)fl.innerHTML=tmp.querySelector('.itp-fl').innerHTML}list()}
+      else if(IT.v==='lib'){if(!$('itpQ')||!R.contains($('itpQ'))||!R.querySelector('.ql-tabs')){R.innerHTML=lib(its)}list()}
       else{var a=document.activeElement,fk=a&&R.contains(a)?(a.getAttribute('data-itk')||a.getAttribute('data-ita')):'';R.innerHTML=dash(its);if(fk){var n=R.querySelector('[data-itk="'+fk+'"],[data-ita="'+fk+'"]');if(n)try{n.focus({preventScroll:true})}catch(e){}}}
       R.__ok=1}catch(e){if(R)R.__ok=0}finally{busy--}
     sync();if(mo)mo.takeRecords()}
   function nav(fn){if(window.__apzFT)window.__apzFT(fn);else fn()}
-  function openLib(f){nav(function(){if(window.__nav)window.__nav.rec('itplib');IT.v='lib';IT.f=f||'all';IT.q='';paint();try{history.pushState({n:1},'')}catch(e){}window.scrollTo(0,0)})}
+  function openLib(f){nav(function(){if(window.__nav)window.__nav.rec('itplib');IT.v='lib';IT.f='all';IT.q='';IT.lt='ac';IT.lq={ac:'',ot:''};IT.ls={ac:0,ot:0};paint();try{history.pushState({n:1},'')}catch(e){}window.scrollTo(0,0)})}
   function openPrev(){nav(function(){if(window.__nav)window.__nav.rec('itplib');IT.v='prev';IT.q='';paint();try{history.pushState({n:1},'')}catch(e){}window.scrollTo(0,0)})}
   function openCourse(id){nav(function(){if(window.__nav)window.__nav.rec('itplib');IT.v='course';IT.cn=id;paint();try{history.pushState({n:1},'')}catch(e){}window.scrollTo(0,0)})}
   function openItem(k){if(k.indexOf('vc:')===0){var pr=k.split(':'),it0=(IT.all||[]).filter(function(x){return x.k===pr[2]})[0];if(it0&&it0.lk)return;window.__vc={n:+pr[1],src:pr[2]};k=pr[2]}
     if(k.indexOf('hk:')===0){var p=k.slice(3);p=/^\d+$/.test(p)?+p:p;var it=(IT.all||[]).filter(function(x){return x.k==='hk'})[0];if(it&&!it.lk){window.__hkNext=p;clearTimeout(openItem.t);openItem.t=setTimeout(function(){window.__hkNext=null},2500)}k='hk'}
     var bs=origs();for(var i=0;i<bs.length;i++)if(keyOf(bs[i])===k){bs[i].click();return}}
+  /* a tab keeps its own search text and scroll position while the student switches between the two */
+  function libTab(t){if(IT.v!=='lib'||t===IT.lt)return;IT.ls[IT.lt]=window.pageYOffset||0;IT.lt=t;busy++;try{R.innerHTML=lib(IT.its||[]);list()}finally{busy--}
+    try{window.scrollTo(0,IT.ls[t]||0)}catch(e){}var b=R.querySelector('.ql-tab[aria-selected="true"]');if(b)try{b.focus({preventScroll:true})}catch(e){}}
   function call(n){try{if(typeof window[n]==='function')window[n]()}catch(e){}}
-  function onClick(e){var t=e.target.closest&&e.target.closest('[data-ita],[data-itk],[data-itf],[data-itc]');if(!t||!R.contains(t))return;
+  function onClick(e){var t=e.target.closest&&e.target.closest('[data-ita],[data-itk],[data-itf],[data-itc],[data-itt],[data-itp]');if(!t||!R.contains(t))return;
+    var tt=t.getAttribute('data-itt');if(tt){libTab(tt);return}
+    var pp=t.getAttribute('data-itp');if(pp){startPart(pp);return}
     var ck=t.getAttribute('data-itc');if(ck){openCourse(ck);return}
     var k=t.getAttribute('data-itk');if(k){openItem(k);return}
     var a=t.getAttribute('data-ita'),f=t.getAttribute('data-itf');
@@ -9465,18 +9729,19 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
     if(a==='prev'){openPrev();return}
     if(!a&&f){IT.f=f;R.querySelectorAll('.itp-f').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-itf')===f))});list();return}
     if(a==='back'){try{history.back()}catch(x){}return}
-    if(a==='clear'){IT.q='';var q=$('itpQ');if(q){q.value='';q.focus()}var c=R.querySelector('.itp-cl');if(c)c.hidden=true;if(IT.v==='prev'){var pg=R.querySelector('#itpPcg');if(pg)pg.innerHTML=prevGrid(prevGroups(IT.all||[]),'')}else list();return}
+    if(a==='clear'){IT.q='';if(IT.v==='lib')IT.lq[IT.lt]='';var q=$('itpQ');if(q){q.value='';q.focus()}var c=R.querySelector('.itp-cl');if(c)c.hidden=true;if(IT.v==='prev'){var pg=R.querySelector('#itpPcg');if(pg)pg.innerHTML=prevGrid(prevGroups(IT.all||[]),'')}else list();return}
     if(a==='road'){if(window.__nbTap)window.__nbTap('road');return}
     ({daily:function(){window.__prGo('daily',{c:'pma'})},range:function(){call('openRange')},search:function(){call('openSearch')},mist:function(){window.__prGo('mist',{c:'pma'})},saved:function(){window.__prGo('saved',{c:'pma'})}}[a]||function(){})()}
-  function onInput(e){if(e.target&&e.target.id==='itpQ'){IT.q=e.target.value;var c=R.querySelector('.itp-cl');if(c)c.hidden=!IT.q;if(IT.v==='prev'){var g=R.querySelector('#itpPcg');if(g)g.innerHTML=prevGrid(prevGroups(IT.all||[]),IT.q)}else list()}}
+  function onKey(e){var t=e.target&&e.target.closest&&e.target.closest('.ql-tab');if(!t||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&e.key!=='Home'&&e.key!=='End'))return;e.preventDefault();libTab(e.key==='ArrowLeft'||e.key==='Home'?'ac':'ot')}
+  function onInput(e){if(e.target&&e.target.id==='itpQ'){IT.q=e.target.value;if(IT.v==='lib')IT.lq[IT.lt]=e.target.value;var c=R.querySelector('.itp-cl');if(c)c.hidden=!e.target.value;if(IT.v==='prev'){var g=R.querySelector('#itpPcg');if(g)g.innerHTML=prevGrid(prevGroups(IT.all||[]),IT.q)}else list()}}
   /* history: Back from a collection opened in the Library returns to the Library with the same search and filter */
-  (window.__navProviders=window.__navProviders||{}).itp={save:function(){return {v:IT.v,q:IT.q,f:IT.f,cn:IT.cn||''}},restore:function(s,e,ph){if(!s)return;if(ph==='pre'){IT.rs=Date.now();IT.v=s.v==='lib'||s.v==='prev'||s.v==='course'?s.v:'dash';IT.q=s.q||'';IT.f=s.f||'all';IT.cn=s.cn||''}else{IT.rs=0;if(R&&R.isConnected)paint()}}};
-  function hook(){var sq=window.__setQMode;if(typeof sq==='function'&&!sq.__itp){var w=function(m){/* a fresh entry into the PMA test menu starts on the dashboard; a Back restore keeps its saved view */var enter=0;if(IT.pv){IT.pv=0;enter=1;IT.v='prev';IT.q='';IT.f='all'}else if(!(IT.rs&&Date.now()-IT.rs<1500)){IT.v='dash';IT.q='';IT.f='all'}var r=sq.apply(this,arguments);if(!on())sync();/* Update 20: entering the Previous PMA grid from Practice must paint the grid itself (the menu markup is not rebuilt, so nothing else repaints it) */if(enter){try{paint()}catch(e){}}return r};w.__itp=1;window.__setQMode=w}}
+  (window.__navProviders=window.__navProviders||{}).itp={save:function(){if(IT.v==='lib')IT.ls[IT.lt]=window.pageYOffset||0;return {v:IT.v,q:IT.q,f:IT.f,cn:IT.cn||'',lt:IT.lt,lq:IT.lq,ls:IT.ls}},restore:function(s,e,ph){if(!s)return;if(ph==='pre'){IT.rs=Date.now();IT.v=s.v==='lib'||s.v==='prev'||s.v==='course'?s.v:'dash';IT.q=s.q||'';IT.f=s.f||'all';IT.cn=s.cn||'';IT.lt=s.lt==='ot'?'ot':'ac';IT.lq=s.lq&&typeof s.lq==='object'?{ac:String(s.lq.ac||''),ot:String(s.lq.ot||'')}:{ac:'',ot:''};IT.ls=s.ls&&typeof s.ls==='object'?{ac:+s.ls.ac||0,ot:+s.ls.ot||0}:{ac:0,ot:0}}else{IT.rs=0;if(R&&R.isConnected)paint()}}};
+  function hook(){var sq=window.__setQMode;if(typeof sq==='function'&&!sq.__itp){var w=function(m){/* a fresh entry into the PMA test menu starts on the dashboard; a Back restore keeps its saved view */var enter=0,rp=0;if(IT.pv){IT.pv=0;enter=1;IT.v='prev';IT.q='';IT.f='all'}else if(!(IT.rs&&Date.now()-IT.rs<1500)){/* Update 21: the original __setQMode does nothing when the mode is unchanged, so a fresh entry that resets the view must repaint it itself (Library > Home tab > Initial Test Preparation card used to show the old Library again) */if(IT.v!=='dash'||IT.q||IT.f!=='all')rp=1;IT.v='dash';IT.q='';IT.f='all'}var r=sq.apply(this,arguments);if(!on())sync();else if(rp&&R&&R.isConnected){try{paint()}catch(e){}}/* Update 20: entering the Previous PMA grid from Practice must paint the grid itself (the menu markup is not rebuilt, so nothing else repaints it) */if(enter){try{paint()}catch(e){}}return r};w.__itp=1;window.__setQMode=w}}
   function init(){var m=$('sec-menu');if(!m)return false;hook();
     mo=new MutationObserver(function(rs){if(busy)return;for(var i=0;i<rs.length;i++){var t=rs[i].target;if(R&&(t===R||R.contains(t)))continue;if(rs[i].type==='childList'&&t===m&&[].slice.call(rs[i].addedNodes).concat([].slice.call(rs[i].removedNodes)).every(function(n){return n===R}))continue;paint();return}});
     mo.observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['data-lk']});
     paint();return true}
-  window.__itp={state:function(){return {v:IT.v,q:IT.q,f:IT.f,on:H.classList.contains('itpq')}},items:function(){var hr=hkRetired(),a=items(),mr=mrItem(a);if(mr)a.push(mr);return a.filter(function(it){return !(hr&&it.k==='hk')})},paint:paint,
+  window.__itp={start:function(k){startPart(k)},parts:function(){var all=items(),P=prevGroups(all),A=null;try{A=typeof ALL!=='undefined'?ALL:null}catch(e){}return P.g.map(function(g){return {id:g.id,lab:g.lab,c:g.c,tests:courseTests(g,all).map(function(x){return {k:x.k,src:x.src,lk:!!x.lk,n:A&&A[x.k]?A[x.k].length:0}})}})},state:function(){return {v:IT.v,q:IT.q,f:IT.f,lt:IT.lt,lq:IT.lq,cn:IT.cn||'',on:H.classList.contains('itpq')}},items:function(){var hr=hkRetired(),a=items(),mr=mrItem(a);if(mr)a.push(mr);return a.filter(function(it){return !(hr&&it.k==='hk')})},paint:paint,
     /* the SAME Previous PMA Courses page from Practice: opens Initial Test Preparation directly on it (one history entry, Back returns to Practice) */
     prev:function(){IT.pv=1;try{window.__ds.go('pma',true)}catch(e){IT.pv=0}},prevGroups:function(){return prevGroups(items())},hkRetired:hkRetired};
   /* Update 17 (Part D): a roadmap change refreshes the dashboard's roadmap card in place */
@@ -9808,7 +10073,7 @@ var N=window.__nav={
 };
 /* legacy test sections: record the list being left (same condition as the existing history push), mark tests as exam entries */
 function wrap(name,pushes,exam){var f=window[name];if(typeof f!=='function'||f.__nw)return;var w=function(){if(!silent&&pushes.apply(null,arguments)){N.rec('__legacy_'+name+Math.random());if(exam)N.markExam()}return f.apply(this,arguments)};w.__nw=1;window[name]=w}
-function wrapAll(){wrap('openSec',function(id){return id!==null&&id!==undefined});wrap('openHkSub',function(p){return p!==null&&p!==undefined});wrap('openPgSub',function(p){return p!==null&&p!==undefined});wrap('selectTest',function(){return true},true)}
+function wrapAll(){wrap('openSec',function(id){/* Update 21: a collection whose questions are not loaded does not open (the lock layer shows a notice or waits and re-dispatches), so it must not add a Back step now */return id!==null&&id!==undefined&&!(window.__isLocked&&window.__isLocked(id))});wrap('openHkSub',function(p){return p!==null&&p!==undefined});wrap('openPgSub',function(p){return p!==null&&p!==undefined});wrap('selectTest',function(){return true},true)}
 wrapAll();
 /* Update 18: lists inside the legacy sections (Verbal/Non-Verbal topics, Academic subjects, Light Forces groups, one Ilyas group item) are pages too:
    record the list being left, add ONE history entry and fade like openHkSub/openPgSub (backnav), so phone Back and the screen Back arrow return to
