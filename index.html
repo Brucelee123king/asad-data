@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612061340,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612071355,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -1578,6 +1578,7 @@ html.x19:not(.x18on) main{padding-top:calc(16px + var(--sat,env(safe-area-inset-
 .u1-fld:focus-within{border-color:#061426;box-shadow:0 0 0 3px #FFC107}
 .u1-fld.bad{border-color:#B91C1C}
 .u1-hint{margin:8px 2px 0;font-size:12.5px;line-height:1.45;color:#64748B}
+.u1-state{display:flex;flex-direction:column;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-width:0;padding:36px 16px 28px;text-align:center;color:#061426}.u1-state b{display:block;max-width:100%;font-size:17px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}.u1-state p{display:block;margin:0;width:100%;max-width:34ch;font-size:14px;line-height:1.5;color:#64748B;overflow-wrap:anywhere}.u1-state .u1-btn{width:100%;max-width:320px;margin-top:10px}.u1-state.in{padding:20px 16px}
 .u1-err{margin:10px 2px 0;font-size:13.5px;font-weight:700;color:#B91C1C}.u1-err:empty{display:none}
 .u1-hero{background:#061426;color:#fff;border-radius:20px;padding:18px 18px 16px;margin:0}
 .u1-hero .n{display:block;font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:#FFC107}
@@ -1660,7 +1661,9 @@ html.u19sel #nbBar{visibility:hidden}
     L.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();finish(null)}});
     setTimeout(function(){try{var f=D.querySelector('#u19L [aria-selected="true"]');if(f)f.scrollIntoView({block:'center'});(q||D.getElementById('u19T')).focus&&(q||L).focus({preventScroll:true})}catch(e){}},30)})}
   window.__u19Back=function(){if(!L)return false;finish(null);return true};
-  window.__u19={esc:esc,icon:icon,ico:ico,pick:pick,open:function(){return !!L},sync:sync};
+  /* Update 22: the ONE empty / error / loading state (centred navy icon with gold glyph, heading, message, optional action, full width) */
+  function state(ic,t,m,btn,role){return '<div class="u1-state" role="'+(role||'status')+'"><span class="u1-ico lg" aria-hidden="true"><i class="fa-solid '+ic+'"></i></span><b>'+esc(t)+'</b>'+(m?'<p>'+esc(m)+'</p>':'')+(btn||'')+'</div>'}
+  window.__u19={state:state,esc:esc,icon:icon,ico:ico,pick:pick,open:function(){return !!L},sync:sync};
 })();
 </script>
 <script>
@@ -1882,7 +1885,7 @@ function onClick(e){var b=e.target.closest('[data-p]');if(!b)return;var a=b.getA
   if(a==='top'){ov.scrollTo({top:0,behavior:'smooth'});return}
   if(a==='sup'){window.__apzSupport&&window.__apzSupport.open();return}
   act(a)}
-window.__apzPageBack=function(){return back()};window.__apzPageOpen=function(){return !!ov};window.__apzPageClose=close;
+window.__apzPagePush=push;window.__apzPageBack=function(){return back()};window.__apzPageOpen=function(){return !!ov};window.__apzPageClose=close;
 /* ---------- actions used by Help answers ---------- */
 function hideWhile(openFn,isOpenFn){if(!ov)return;var o=ov;o.style.display='none';try{openFn()}catch(x){}var n=0,iv=setInterval(function(){n++;if((n>2&&!isOpenFn())||n>600){clearInterval(iv);if(o&&o.parentNode)o.style.display=''}},400)}
 function signedIn(){return window.__acGuest===false}
@@ -2425,8 +2428,8 @@ html.dark #backBtn{background:rgba(6,20,38,.85);color:#f8fafc;border-color:rgba(
   window.__lzDec=function(o){if(!o||o.e!==1)return o;return lzKey(o).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(o.iv)},k,u8(o.ct))}).then(function(b){if(o.z===1){return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(JSON.parse)}return JSON.parse(new TextDecoder().decode(b))}).catch(function(e){try{localStorage.removeItem('lzk')}catch(x){}DK=null;throw e})};
   window.__lzGet=function(name,v){var k=name+'.'+v;if(MEM[k])return MEM[k];var url=base()+'lz/'+k+(typeof DecompressionStream==='undefined'?'.n':'')+'.json';
     MEM[k]=(function(){var C=window.caches;
-      function net(){return fetch(url).then(function(r){if(!r.ok)throw new Error('http '+r.status);if(C){var c2=r.clone();C.open('pma-lz').then(function(c){c.put(url,c2);c.keys().then(function(ks){ks.forEach(function(q){var u=q.url;if(u.indexOf('/lz/'+name+'.')>-1&&u.indexOf(k)<0)c.delete(q)})})}).catch(function(){})}return r.json()})}
-      var P0=!C?net():C.open('pma-lz').then(function(c){return c.match(url)}).then(function(r){return r?r.json():net()}).catch(function(){return net()});return P0.then(window.__lzDec)})();
+      function net(){var ac=window.AbortController?new AbortController():null;if(ac)setTimeout(function(){try{ac.abort()}catch(e){}},45000);return fetch(url,ac?{signal:ac.signal}:undefined).then(function(r){if(!r.ok)throw new Error('http '+r.status);if(C){var c2=r.clone();C.open('pma-lz').then(function(c){c.put(url,c2);c.keys().then(function(ks){ks.forEach(function(q){var u=q.url;if(u.indexOf('/lz/'+name+'.')>-1&&u.indexOf(k)<0)c.delete(q)})})}).catch(function(){})}return r.json()})}
+      var P0=!C?net():C.open('pma-lz').then(function(c){return c.match(url)}).then(function(r){return r?r.json():net()}).catch(function(){return net()});return P0.then(window.__lzDec).catch(function(e){if(!C)throw e;/* a corrupt / old-key cache entry must not poison every later try: evict it once and read the server copy */return C.open('pma-lz').then(function(c){return c.delete(url)}).then(function(){return net()}).then(window.__lzDec)})})();
     MEM[k].catch(function(){delete MEM[k]});return MEM[k]};
   /* warm the cache quietly a few seconds after start, so the pages open instantly and offline */
   window.__lzWarm=function(list){setTimeout(function(){list.forEach(function(a){try{window.__lzGet(a[0],a[1]).catch(function(){})}catch(e){}})},4000)};
@@ -3107,7 +3110,7 @@ html.dark #payS .pp{background:#061426;color:#f8fafc}html.dark #payS .pi{backgro
     if(asfAdOpen())h+='<section><div class="hd"><h3>Recruitment Updates</h3></div><button type="button" class="card row" data-d="asfad" style="width:100%;text-align:left;cursor:pointer"><span class="ic">'+dsI('fa-bullhorn')+'</span><span class="tx"><b>Airports Security Force</b><small><span class="pill p-ok">Open</span> Apply by 6 Dec 2026 · Official source: joinasf.gov.pk</small></span><i class="fa-solid fa-chevron-right" style="color:#94a3b8;font-size:12px" aria-hidden="true"></i></button></section>';
     h+='<div style="height:8px"></div></div>';
     L.innerHTML=h;var dh=L.querySelector('.ds');dh.onclick=function(e){var hb=e.target.closest('[data-hc]');if(hb){hcSwitch(hb.getAttribute('data-hc'));return}var r=e.target.closest('[data-rm]');if(r){openRoad(r.getAttribute('data-rm'));e.stopPropagation();return}var b=e.target.closest('[data-d]');if(!b)return;var a=b.getAttribute('data-d');
-      if(a==='resume'){var rcx=b.getAttribute('data-rc'),ax=rcx?actAll().filter(function(x){return x.cid===rcx})[0]:act;if(ax)ax.go()}else if(a==='courses')go('home',true);else if(a==='mycourses'){CRT='my';go('home',true)}else if(a==='bell'){if(ST!=='notif')go('notif',true)}else if(a==='age'||a==='bmi'||a==='marks'){if(window.__openCalc)window.__openCalc(a)}else if(a==='elig'){window.apzDlg({title:'Eligibility Checker',msg:'Coming soon. It will be published only after the official criteria of each course are verified from their official sources.',ok:'OK',single:1,icon:'info'})}
+      if(a==='resume'){var rcx=b.getAttribute('data-rc'),ax=rcx?actAll().filter(function(x){return x.cid===rcx})[0]:act;if(ax)ax.go()}else if(a==='courses')go('home',true);else if(a==='mycourses'){CRT='my';go('home',true)}else if(a==='bell'){if(ST!=='notif')go('notif',true)}else if(a==='age'||a==='bmi'||a==='marks'){if(window.__openCalc)window.__openCalc(a)}else if(a==='elig'){if(window.__apzElig)window.__apzElig.open()}
       else if(a==='asfad')go('asf',true);else if(a==='login'){try{window.__acShowLogin&&window.__acShowLogin()}catch(x){}}else if(a==='daily'){var dcc=b.getAttribute('data-dc');if(window.__acGuest!==false||!dcc||!prOK(dcc))return;try{window.__prGo&&window.__prGo('daily',{c:dcc})}catch(x){}}}}
   /* ---- Courses tab ---- */
   function srchIndex(){var I=[];CATS.forEach(function(k){var c=INV[k];I.push({t:c.n,s:'Course category',k:'cat',r:k,w:(c.n+' '+k).toLowerCase()});c.open.forEach(function(o){var w=(o[1]+' '+o[2]+' '+c.n+' '+(o[4]==='pma'?'pma pakistan military academy long course army':o[4]==='tcc'?'tcc technical cadet course army fsc':'asf airports security force corporal asi inspector ad assistant director fpsc other')).toLowerCase();I.push({t:o[1],s:o[2],k:'open',r:o[0],ic:o[3],cid:o[4],w:w})});c.soon.forEach(function(o){I.push({t:o[0],s:c.n+' · Coming soon',k:'soon',r:'soon',ic:o[1],w:(o[0]+' '+c.n).toLowerCase()})})});I.push({t:'ISSB Preparation',s:'Course category',k:'cat',r:'issbc',w:'issb inter services selection board psychologist psychological gto interview wat srt sct essay officer'});return I}
@@ -3236,7 +3239,7 @@ window.__setQMode=function(m){if((window.__qMode||'')!==m){window.__qMode=m;try{
   window.__landAtHome=function(){return ST==='home'||ST==='dash'};window.__landHome=function(){go('dash')};window.__landAuth=function(){try{window.__nbRefresh&&window.__nbRefresh()}catch(e){}var gNow=window.__acGuest!==false;if(window.__landLastG===gNow&&ST==='dash')return;   /* same state: the Home already shows it (a second render cost ~200 ms on a slow phone)
     */if(ST==='practice'){go('practice');return}if(/^ov(pma|tcc|asf|issb)$/.test(ST)&&window.__acGuest===false){go({ovpma:'pmahome',ovtcc:'tcc',ovasf:'asf',ovissb:'issbc'}[ST]);return}if(ST==='dash'){var y=window.scrollY;dashPage();try{window.scrollTo(0,y)}catch(e){}}};window.__landRoute=function(k){go(k,!!(window.__nav&&window.__nav.fwdOk()))};window.__landST=function(){return ST};window.__landMicroBack=function(){if(closePay())return true;if((ST==='books'||ST==='pdfs'||ST==='pgs'||ST==='asfl')&&window.__bkDet&&window.__bkDet())return true;if(/^asf[a-z]$/.test(ST)&&ST!=='asfl'&&window.__asfqBack&&window.__asfqBack())return true;if(closeReader())return true;if((ST==='int'||ST==='tccint')&&window.__intBack&&window.__intBack())return true;if(ST==='issb'&&window.__issbBack&&window.__issbBack()){if(window.__issbDirect&&window.__issbDepth&&window.__issbDepth()===0){window.__issbDirect=0;setTimeout(function(){try{history.back()}catch(e){}},0)}return true}return false};window.__landIsDash=function(){return ST==='dash'};
   (function(){var la=window.__landAuth;window.__landAuth=function(){var t=this,a=arguments;if(window.__apzFT)window.__apzFT.now(function(){la.apply(t,a)});else la.apply(t,a)}})();window.__dsPages=window.__dsPages||{};window.__dsPages.notif=notifPage;window.__landShow=show;window.__ds={go:go,st:function(){return ST},xaM:xaM,L:function(){return L},actAll:actAll,cst:cst,dsE:dsE,dsI:dsI,dsAvatar:dsAvatar,pmaMenu:pmaMenu,dhName:dhName,sumStats:sumStats,INV:INV};
-  setInterval(show,400);
+  setInterval(function(){if(!document.hidden)show()},400);   /* Update 22: no background wake-ups while the app is hidden */
   go('dash');
 }
 var tries=0;(function wait(){if(document.getElementById('view-select')&&document.getElementById('sec-menu'))init();else if(tries++<200)setTimeout(wait,50)})();  /* the page can be written in later by the update loader */
@@ -4611,7 +4614,7 @@ html.dark #qStar.on{background:rgba(120,53,15,.5)}
 #q18 .it .c{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:#061426}
 #q18 mark{background:#FFE69C;color:inherit;border-radius:3px;padding:0 1px}
 #q18 .mo,#q18 .ob{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:1.5px solid #061426;border-radius:12px;background:#fff;color:#061426;font:800 14.5px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
-#q18 .st{text-align:center;padding:28px 12px}
+#q18 .st{box-sizing:border-box;width:100%;min-width:0;text-align:center;padding:28px 12px}
 #q18 .st .ic{width:48px;height:48px;border-radius:14px;background:var(--apz-ico-bg,#061426);color:var(--apz-ico-fg,#FFC107);display:grid;place-items:center;margin:0 auto 12px;font-size:18px}
 #q18 .st b{display:block;font-size:16px;font-weight:800;color:#061426}
 #q18 .st p{margin:6px auto 14px;max-width:340px;font-size:14px;line-height:1.5;color:#64748B}
@@ -4644,6 +4647,13 @@ html body #q18 .spin{animation:q18s .8s linear infinite!important}
   function fmt(n){try{return Number(n).toLocaleString('en-US')}catch(e){return String(n)}}
   function A(){try{return typeof ALL!=='undefined'?ALL:null}catch(e){return null}}
   function mode(){return window.__qMode||''}
+  /* Update 22: "content not loaded yet" is never "this course has no questions". The collections of the course scope are asked for their real state (open / pending / failed / denied) before any empty message is shown. */
+  var OT=0;
+  function scopeIds(m){return m==='asf'?[]:m==='tcc'?['en','nv']:Object.keys((window.__LOCK&&window.__LOCK.cats)||{})}
+  function lstate(){var p=0,f=0;scopeIds(mode()).forEach(function(id){var s=window.__lkState?window.__lkState(id):'open';if(s==='pending')p++;else if(s==='failed')f++});return {p:p,f:f}}
+  /* 'prep' = still preparing (spinner text), 'fail' = honest failure, '' = nothing is loading, so an empty result is real */
+  function lwhy(){var s=lstate();if(s.p>0)return 'prep';if(s.f>0)return Date.now()-OT<2500?'prep':'fail';return ''}
+  function prepHtml(){return '<div class="st" role="status"><span class="spin" aria-hidden="true" style="display:block"></span><b>Preparing your questions…</b><p>This takes a moment the first time.</p></div>'}
   /* the course and module come from the engine mode of the screen that opened the page (never from a label or a tab position) */
   function course(){var m=mode();return m==='tcc'?'TCC · Initial Preparation':m==='asf'?'ASF Preparation':'PMA Long Course · Initial Test Preparation'}
   function modId(){var m=mode();return m==='tcc'?'tcc':m==='asf'?'asf':'pma.itp'}
@@ -4711,9 +4721,11 @@ html body #q18 .spin{animation:q18s .8s linear infinite!important}
   window.__rngReset=function(){FI=null;SI=null};
   /* ---------- page shell ---------- */
   function note(t){try{if(typeof toast==='function')toast(t);else if(window.apzDlg)window.apzDlg({title:t,ok:'OK'})}catch(e){}}
-  function mount(){if(L)return;L=D.createElement('div');L.id='q18';L.setAttribute('role','dialog');L.setAttribute('aria-modal','true');L.setAttribute('aria-labelledby','q18T');L.tabIndex=-1;
+  function mount(){if(L)return;OT=Date.now();L=D.createElement('div');L.id='q18';L.setAttribute('role','dialog');L.setAttribute('aria-modal','true');L.setAttribute('aria-labelledby','q18T');L.tabIndex=-1;
     L.innerHTML='<div class="sa"></div><div class="hd"><button type="button" class="bk" data-q="back" aria-label="Back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><div class="tt"><h1 id="q18T"></h1></div></div><div class="bd" id="q18B"></div><div class="bd" id="q18P" hidden></div>';
     D.body.appendChild(L);H.classList.add('q18on');L.addEventListener('click',onClick);L.addEventListener('input',onInput);L.addEventListener('change',onChange);L.addEventListener('keydown',onKey)}
+  /* data arrived (lock_block dispatches apz-content once per batch): redraw only the dynamic part, keeping query, collection, range and part */
+  var RT22=0;document.addEventListener('apz-content',function(){if(!L||RT22)return;RT22=setTimeout(function(){RT22=0;if(!L)return;try{if(V==='s'){colBtn();run()}else if(V==='r')repForm()}catch(e){}},150)});
   function close(){clearTimeout(TM);SEQ++;if(L){L.remove();L=null}V='';H.classList.remove('q18on')}
   function head(t){$('q18T').textContent=t}
   function open(v){if(active()){note('Finish or leave the test first.');return}
@@ -4734,7 +4746,7 @@ html body #q18 .spin{animation:q18s .8s linear infinite!important}
       '<p class="ct" id="q18Ct" aria-live="polite"></p><div id="q18R"></div>';
     var ct=$('q18Ct');ct.innerHTML='<span class="spin" aria-hidden="true" style="display:block"></span>Loading questions…';ct.className='ct st';
     setTimeout(function(){if(!L||V!=='s')return;try{var I=sIdx();colBtn();ct.className='ct';run()}catch(e){fail()}},30)}
-  function colBtn(){var b=$('q18Col');if(!b)return;var I=sIdx(),n='All collections',x=fmt(I.list.length)+' questions',ic='fa-shuffle';if(ST.c){var f=null;I.cols.forEach(function(k){if(k.id===ST.c)f=k});if(f){n=f.n;x=fmt(f.cnt)+' questions';ic=window.__u19?window.__u19.icon(f.n):'fa-layer-group'}else ST.c=''}
+  function colBtn(){var b=$('q18Col');if(!b)return;var I=sIdx(),n='All collections',x=(!I.list.length&&lwhy()==='prep')?'Preparing…':fmt(I.list.length)+' questions',ic='fa-shuffle';if(ST.c){var f=null;I.cols.forEach(function(k){if(k.id===ST.c)f=k});if(f){n=f.n;x=fmt(f.cnt)+' questions';ic=window.__u19?window.__u19.icon(f.n):'fa-layer-group'}else ST.c=''}
     b.innerHTML='<span class="u1-ico" aria-hidden="true"><i class="fa-solid '+ic+'"></i></span><span class="tx"><b>'+esc(n)+'</b><small>'+esc(x)+'</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>'}
   function openSrchPick(btn){var I=sIdx();
     var groups=colGroups(I.cols,function(c){return (c.by?c.by+' · ':'')+fmt(c.cnt)+' questions'},'ALL',fmt(I.list.length)+' questions');
@@ -4748,7 +4760,7 @@ html body #q18 .spin{animation:q18s .8s linear infinite!important}
       if(ok)out.push({e:e,sc:sc,i:i})}
     if(ws.length)out.sort(function(a,b){return b.sc-a.sc||a.i-b.i});return {ws:ws,all:out}}
   function run(){var my=++SEQ;if(!L||V!=='s')return;var I=sIdx(),R=$('q18R'),ct=$('q18Ct'),F=$('q18F'),qv=ST.q.trim(),cl=L.querySelector('[data-q=clear]');if(cl)cl.hidden=!ST.q;
-    if(!I.list.length){F.innerHTML='';ct.textContent='';R.innerHTML='<div class="st"><span class="ic" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span><b>No questions available yet</b><p>There are no questions to search in this course right now.</p></div>';return}
+    if(!I.list.length){F.innerHTML='';ct.textContent='';var w22=lwhy();if(w22==='prep'){R.innerHTML=prepHtml();setTimeout(function(){if(L&&V==='s'&&my===SEQ)run()},1200);return}if(w22==='fail'){fail();return}R.innerHTML='<div class="st"><span class="ic" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span><b>No questions available yet</b><p>There are no questions to search in this course right now.</p></div>';return}
     if(nz(qv).replace(/[^a-z0-9\u0600-\u06ff]/g,'').length<2&&!ST.s&&!ST.c){F.innerHTML='';ct.innerHTML='Search <b>'+fmt(I.list.length)+'</b> questions'+(qv?'. Type at least 2 letters.':'');R.innerHTML='';return}
     var M=matches();if(my!==SEQ)return;
     var cnt={},tot=M.all.length;M.all.forEach(function(x){cnt[x.e.s]=(cnt[x.e.s]||0)+1});
@@ -4789,7 +4801,7 @@ html body #q18 .spin{animation:q18s .8s linear infinite!important}
   function repCounts(){var I=fIdx(),n={ALL:0};I.list.forEach(function(e){if(e.total>=1)n.ALL++;Object.keys(e.cats).forEach(function(c){n[c]=(n[c]||0)+1})});return n}
   function cnts(c){var n=repCounts();return n[c]||0}
   function repForm(){var I=fIdx(),F=$('q18RF');
-    if(!I.cols.length){F.innerHTML='<div class="st"><span class="ic" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><b>Not available for this course</b><p>None of the collections in this course record how many times their questions were repeated.</p></div>';return}
+    if(!I.cols.length){var w22=lwhy();if(w22==='prep'){F.innerHTML=prepHtml();setTimeout(function(){if(L&&V==='r')try{repForm()}catch(e){}},1200);return}if(w22==='fail'){F.innerHTML='<div class="st" role="alert"><span class="ic" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span><b>Questions could not be loaded</b><p>Check your connection and try again.</p><button type="button" class="ob" data-q="rretry">Try Again</button></div>';return}F.innerHTML='<div class="st"><span class="ic" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><b>Not available for this course</b><p>None of the collections in this course record how many times their questions were repeated.</p></div>';return}
     if(RS.c!=='ALL'&&!cname(RS.c))RS.c='ALL';
     F.innerHTML='<h2 class="u1-sec">Collection</h2><button type="button" class="u1-sel" id="q18RC" data-q="pickc" aria-haspopup="dialog"><span class="u1-ico" aria-hidden="true"><i class="fa-solid fa-layer-group" id="q18RCi"></i></span><span class="tx"><b id="q18RCn"></b><small id="q18RCs"></small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>'+
       '<h2 class="u1-sec">Repetition frequency</h2><div class="u1-pre" id="q18Pre" role="group" aria-label="Quick ranges"></div><p class="u1-or">Or enter your own range</p>'+
@@ -4862,8 +4874,8 @@ html body #q18 .spin{animation:q18s .8s linear infinite!important}
     if(q==='clear'){ST.q='';ST.n=30;var i=$('q18In');i.value='';run();try{i.focus()}catch(x){}return}
     if(q==='more'){var r=$('q18R'),a=Math.min(ST.n,ST.res.length);ST.n+=30;b.remove();r.insertAdjacentHTML('beforeend',items(a,Math.min(ST.n,ST.res.length))+more());return}
     if(q==='unf'){ST.s='';ST.c='';ST.n=30;colBtn();run();return}
-    if(q==='retry'){SI=null;srchView();return}
-    if(q==='rretry'){FI=null;repView();return}
+    if(q==='retry'){SI=null;try{window.__lkSync&&window.__lkSync()}catch(e){}srchView();return}
+    if(q==='rretry'){FI=null;try{window.__lkSync&&window.__lkSync()}catch(e){}repView();return}
     if(q==='save'){var x=ST.res[ST.pi];if(!x||!window.__qBm)return;var on=window.__qBm.toggle(x.e.q);b.setAttribute('aria-pressed',String(on));b.innerHTML='<i class="fa-'+(on?'solid':'regular')+' fa-bookmark" aria-hidden="true"></i><span>'+(on?'Saved':'Save')+'</span>';return}
     if(q==='rep'){var y=ST.res[ST.pi];if(!y||!window.__apzReport)return;var qq=y.e.q;window.__apzReport.open({preset:'wrong',test:String(y.e.k),qn:qq.id!=null?qq.id:'',qid:qq.id!=null?String(qq.id):'',course:course(),page:'Search Questions'});return}
     if(q==='pickc'){openColPick(b);return}
@@ -5088,7 +5100,7 @@ html.s18on:not(.landon) main{padding-top:calc(24px + var(--sat,env(safe-area-ins
   var busy=false;
   function obs(){var oc=document.getElementById('options-container');if(!oc||oc.__nvo)return;oc.__nvo=1;
     new MutationObserver(function(){if(busy)return;var q=cur();if(!q||!q.nv)return;busy=true;try{patch()}catch(e){}busy=false}).observe(oc,{childList:true})}
-  obs();setInterval(obs,1500);
+  obs();setInterval(function(){if(!document.hidden)obs()},1500);
   window.__nvPatch=patch;
 })();
 </script>
@@ -5166,7 +5178,6 @@ main button.bg-indigo-600:before,main button.bg-emerald-600:before,button[onclic
 /* ======== 3D MIX: floating glass objects, tilt cards, clay buttons ======== */
 #obj3d{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;perspective:900px;transform-style:preserve-3d}
 .o3{position:absolute;transform-style:preserve-3d;transform:translate3d(calc(var(--gx,0)*var(--k,20)*.7px),calc(var(--gy,0)*var(--k,20)*.7px + var(--sy,0)*var(--s,-.12)*.4px),0) rotateY(calc(var(--gx,0)*6deg)) rotateX(calc(var(--gy,0)*-5deg))}
-.st{width:84px;height:84px;filter:drop-shadow(0 14px 14px rgba(60,40,170,.35));animation:bob 26s ease-in-out infinite}
 .si{width:100%;height:100%;display:block;animation:sway 34s ease-in-out infinite alternate}
 .sBook{--k:34;--s:-.18;right:2vw;top:56vh;width:96px;height:96px}
 .sPen{--k:-22;--s:-.2;left:1.5vw;bottom:7vh;width:76px;height:76px;animation-delay:-6s}
@@ -5178,7 +5189,6 @@ main button.bg-indigo-600:before,main button.bg-emerald-600:before,button[onclic
 .sCalc{--k:-18;--s:-.1;left:44vw;top:48vh;width:60px;height:60px;animation-delay:-5s;opacity:.85}
 .sAtom{--k:24;--s:-.22;right:30vw;bottom:6vh;width:70px;height:70px;animation-delay:-13s}
 .sNote{--k:-30;--s:-.18;left:24vw;bottom:3vh;width:62px;height:62px;animation-delay:-21s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 html.dark .st{filter:drop-shadow(0 0 16px rgba(130,110,255,.5))}
 @media (max-width:700px){.sBook{width:62px;height:62px;top:60vh}.sPen,.sClock,.sCalc,.sNote{display:none}.sGlobe{width:48px;height:48px;top:56vh;left:0}.sTrophy{width:52px;height:52px;top:38vh}.sAtom{width:52px;height:52px;right:24vw}.sBulb{width:60px;height:60px}.sCap{display:none!important}.sCap .si{animation:none}#obj3d .sCap{filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}}
@@ -5251,7 +5261,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   var L=window.__LOCK;if(!L)return;
   var $=function(i){return document.getElementById(i)};
   var NAMES={o:'1000 MCQs',pma:'PMA 159 MCQs',fa:'Forces Academy Lahore MCQs',hk:'Hakeem Force Academy MCQs',lc:'PMA 158 Long Course MCQs',pg:'Pro Genius Academy MCQs',nv:'Non Verbal PMA Test',cn:'Constitution of Pakistan',iv:'100 Most Repeated Questions',en:'Academic PMA MCQs',lf:'Light Forces Academy MCQs',hf:'Haroon Force Academy'};
-  var DAY=86400000,EXP=(L.expiryDays||7)*DAY,ids=Object.keys(L.cats),ST={},busy=false,ALLOWED=null,GETKEY=null,SYNCP=null,LOADING=0,WAITERS=[];
+  var DAY=86400000,EXP=(L.expiryDays||7)*DAY,ids=Object.keys(L.cats),ST={},busy=false,ALLOWED=null,GETKEY=null,SYNCP=null,LOADING=0,WAITERS=[],GEN=0,RETRY=0,RT=null;
   var subtle=window.crypto&&window.crypto.subtle,okEnv=!!subtle&&typeof DecompressionStream!=='undefined';
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
   function toast(m){var t=$('lkToast');t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.textContent=m;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(function(){t.style.display='none'},8000)}
@@ -5260,9 +5270,11 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   function hex(u){var s='';for(var i=0;i<u.length;i++)s+=('0'+u[i].toString(16)).slice(-2);return s}
   function unhex(h){var u=new Uint8Array(h.length/2);for(var i=0;i<u.length;i++)u[i]=parseInt(h.substr(i*2,2),16);return u}
   var _db=null;
-  function db(){return _db||(_db=new Promise(function(res,rej){try{var r=indexedDB.open('lkdb',1);r.onupgradeneeded=function(){r.result.createObjectStore('ct')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}}))}
-  function idbGet(k){return db().then(function(d){return new Promise(function(res){var q=d.transaction('ct').objectStore('ct').get(k);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}})}).catch(function(){return null})}
-  function idbSet(k,v){return db().then(function(d){return new Promise(function(res){var t=d.transaction('ct','readwrite');t.objectStore('ct').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
+  /* Update 22: a failed or stalled IndexedDB open is never cached; every IndexedDB request gives up after 3 s so a stalled store cannot freeze the loader (the network copy is used instead) */
+  function db(){if(_db)return _db;var p=new Promise(function(res,rej){var tm=setTimeout(function(){rej(new Error('idb timeout'))},3000);try{var r=indexedDB.open('lkdb',1);r.onupgradeneeded=function(){r.result.createObjectStore('ct')};r.onsuccess=function(){clearTimeout(tm);res(r.result)};r.onerror=function(){clearTimeout(tm);rej(r.error)};r.onblocked=function(){clearTimeout(tm);rej(new Error('idb blocked'))}}catch(e){clearTimeout(tm);rej(e)}});_db=p;p.catch(function(){if(_db===p)_db=null});return p}
+  function lim(p,ms){return new Promise(function(res,rej){var t=setTimeout(function(){rej(new Error('timeout'))},ms);p.then(function(v){clearTimeout(t);res(v)},function(e){clearTimeout(t);rej(e)})})}
+  function idbGet(k){return lim(db().then(function(d){return new Promise(function(res){var q=d.transaction('ct').objectStore('ct').get(k);q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}})}),3000).catch(function(){return null})}
+  function idbSet(k,v){return lim(db().then(function(d){return new Promise(function(res){var t=d.transaction('ct','readwrite');t.objectStore('ct').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){res()};t.onabort=function(){res()}})}),3000).catch(function(){})}
   function idbDel(k){return db().then(function(d){return new Promise(function(res){var t=d.transaction('ct','readwrite');t.objectStore('ct').delete(k);t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
   function decryptWith(file,rawKey){
     return subtle.importKey('raw',rawKey,'AES-GCM',false,['decrypt']).then(function(k){return subtle.decrypt({name:'AES-GCM',iv:b64(file.iv)},k,b64(file.ct))}).then(function(buf){
@@ -5272,8 +5284,9 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     return subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){
       return subtle.deriveBits({name:'PBKDF2',salt:b64(file.salt),iterations:file.iter,hash:'SHA-256'},k,256)}).then(function(b){return new Uint8Array(b)});
   }
-  function getJSON(path){return fetch(L.base+path,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
-  var fetchLock=function(){return getJSON('lock.json?t='+Date.now())};
+  function getJSON(path){var ac=window.AbortController?new AbortController():null,tm=ac?setTimeout(function(){try{ac.abort()}catch(e){}},45000):0;var o={cache:'no-store'};if(ac)o.signal=ac.signal;return fetch(L.base+path,o).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(j){clearTimeout(tm);return j},function(e){clearTimeout(tm);throw e})}
+  var LKP=null,LKT=0;   /* Update 22: one lock.json request per 20 s (the provisional and the confirmed sign-in both sync) */
+  var fetchLock=function(){if(LKP&&Date.now()-LKT<20000)return LKP;LKT=Date.now();var p=getJSON('lock.json?t='+Date.now());LKP=p;p.catch(function(){if(LKP===p)LKP=null});return p};
   var fetchCat=function(id,v){return getJSON('data/'+id+'.json?v='+encodeURIComponent(v||Date.now()))};
   /* Update 21: the collection keys are only a delivery mechanism, never a user-facing access gate.
      open     = the questions are loaded
@@ -5285,30 +5298,33 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   window.__lkState=function(id){
     if(!L.cats[id]||ST[id])return 'open';
     /* a fast start from the saved session has an allowance but no key getter until the online account check ends: that is still "pending", not "failed" */
-    var vb=false;try{vb=!GETKEY&&navigator.onLine!==false&&typeof window.__acBusy==='function'&&!!window.__acBusy()}catch(e){}
+    var vb=false;try{vb=!getter()&&navigator.onLine!==false&&typeof window.__acBusy==='function'&&!!window.__acBusy()}catch(e){}
     if(!ALLOWED||LOADING>0||busy||vb)return ALLOWED&&!ALLOWED[id]?'denied':'pending';
     return ALLOWED[id]?'failed':'denied'};
-  var NOTICE={pending:'Preparing your questions…',failed:'Could not load this collection right now. Check your connection and try again.',denied:'This collection is not available on your account.',guest:'Sign in to open this collection.'};
+  var NOTICE={pending:'Preparing your questions…',failed:'Could not load this collection right now. Check your connection and try again.',offline:'This collection is not saved on this phone yet. Connect to the internet once to download it.',denied:'This collection is not available on your account.',guest:'Sign in to open this collection.'};
   /* resolves true once the questions of the collection are loaded, false when they cannot be (never rejects, never waits forever) */
   window.__lkReady=function(id,max){
     if(!window.__isLocked(id))return Promise.resolve(true);
-    var t0=Date.now(),lim=max||20000;
+    var t0=Date.now(),lim2=max||45000;
     return new Promise(function(res){
       (function poll(){
         if(!window.__isLocked(id))return res(true);
         var s=window.__lkState(id);
         if(s==='denied')return res(false);
         if(s==='failed'){
-          if(navigator.onLine&&!poll.re&&GETKEY){poll.re=1;fromServerKey(id).then(function(){refreshAll();poll()});return}
+          if(navigator.onLine&&!poll.re&&getter()){poll.re=1;fromServerKey(id).then(function(){refreshAll();poll()});return}
           return res(false)}
-        if(Date.now()-t0>lim)return res(false);
+        if(Date.now()-t0>lim2)return res(false);
         setTimeout(poll,60)})()})};
   function unavailable(id){
     var s=window.__lkState(id);
     if(s==='denied')toast(window.__acGuest?NOTICE.guest:NOTICE.denied);
-    else{toast(NOTICE.failed);try{sync()}catch(e){}}}
+    else if(s==='pending')toast(NOTICE.pending);
+    else{toast(navigator.onLine===false?NOTICE.offline:NOTICE.failed);RETRY=0;try{sync()}catch(e){}}}
   window.__lkNotice=unavailable;
   function refreshAll(){
+    try{clearTimeout(refreshAll._c);refreshAll._c=setTimeout(function(){document.dispatchEvent(new Event('apz-content'))},0)}catch(e){}
+    try{var tt=$('lkToast');if(tt&&tt.style.display==='block'&&(tt.textContent===NOTICE.failed||tt.textContent===NOTICE.pending||tt.textContent===NOTICE.offline)&&!pendingIds().length)tt.style.display='none'}catch(e){}
     try{if(window.__flatReset)window.__flatReset();if(window.__rngReset)window.__rngReset()}catch(e){}
     try{renderSelect();renderPMA();renderFA();renderHK();renderLC();if(typeof renderPG==='function')renderPG();if(typeof renderNV==='function')renderNV();applySec()}catch(e){}
   }
@@ -5317,10 +5333,11 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   function forget(id){ls('lk_k_'+id,null);ls('lk_v_'+id,null);ls('lk_t_'+id,null);return idbDel(id)}
   /* open a category with its password (the app gets the password from the server for approved people; nobody types it) */
   function unlockWith(id,pw){
-    pw=String(pw).toUpperCase().replace(/[^A-Z0-9]/g,'');
-    return fetchCat(id).then(function(file){
+    pw=String(pw).toUpperCase().replace(/[^A-Z0-9]/g,'');var g0=GEN;
+    return fetchCat(id,(L.v&&L.v[id])||undefined).then(function(file){
       return deriveKey(file,pw).then(function(raw){return decryptWith(file,raw).then(function(data){return {file:file,raw:raw,data:data}})}).catch(function(){var e=new Error('pw');e.pw=1;throw e});
     }).then(function(r){
+      if(g0!==GEN)return;   /* signed out / account changed while this was downloading: the result is discarded, nothing is stored */
       applyData(id,r.data);ls('lk_k_'+id,hex(r.raw));ls('lk_v_'+id,r.file.v);ls('lk_t_'+id,String(Date.now()));
       return idbSet(id,r.file)});
   }
@@ -5328,11 +5345,11 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   var _os=window.openSec;
   window.openSec=function(id){
     if(id&&window.__isLocked(id)){
-      var self=this,a=arguments,s=window.__lkState(id);
+      var self=this,a=arguments,s=window.__lkState(id),n0=(history.state&&history.state.n)||0;
       if(s==='pending')toast(NOTICE.pending);
       window.__lkReady(id).then(function(ok){
         var t=$('lkToast');
-        if(ok){if(t&&t.textContent===NOTICE.pending)t.style.display='none';/* re-dispatch through the outermost openSec so the Back history records the screen the student is still on */window.openSec.apply(self,a)}
+        if(ok){if(t&&t.textContent===NOTICE.pending)t.style.display='none';if(((history.state&&history.state.n)||0)!==n0)return;   /* the student went elsewhere while it loaded: the data stays loaded, no screen is forced open *//* re-dispatch through the outermost openSec so the Back history records the screen the student is still on */window.openSec.apply(self,a)}
         else unavailable(id)});
       return}
     return _os.apply(this,arguments)};
@@ -5348,44 +5365,59 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   function loadSaved(id){
     var h=ls('lk_k_'+id);if(!h||!okEnv)return Promise.resolve(false);
     var t=parseInt(ls('lk_t_'+id)||'0',10);if(Date.now()-t>EXP||t>Date.now()+DAY)return Promise.resolve(false);
-    return idbGet(id).then(function(file){if(!file)return false;return decryptWith(file,unhex(h)).then(function(d){applyData(id,d);return true}).catch(function(){return false})});
+    if(ST[id])return Promise.resolve(true);var g0=GEN;   /* already loaded: never decrypt the same collection twice */
+    return idbGet(id).then(function(file){if(!file||g0!==GEN)return false;return decryptWith(file,unhex(h)).then(function(d){if(g0!==GEN)return false;applyData(id,d);return true}).catch(function(){return false})});
   }
+  /* Update 22: the key getter is resolved at call time. An offline-first (cached) start has no getter of its own, but once the SDK has confirmed a real session (window.__lkLive) keys can be fetched: one failed account check can no longer disable key loading for the whole session */
+  function getter(){return GETKEY||(typeof window.__lkLive==='function'?window.__lkLive():null)}
   function fromServerKey(id){
-    if(!GETKEY||!navigator.onLine)return Promise.resolve();
-    return GETKEY(id).then(function(pw){return unlockWith(id,pw)}).catch(function(e){if(e&&e.pw)toast('"'+(NAMES[id]||id)+'" is being updated. Please try again in a moment.')})
+    var gk=getter();if(!gk||!navigator.onLine)return Promise.resolve();var g0=GEN;
+    return lim(gk(id),12000).then(function(pw){if(g0!==GEN)return;return unlockWith(id,pw)}).catch(function(pw){return unlockWith(id,pw)}).catch(function(e){if(e&&e.pw)toast('"'+(NAMES[id]||id)+'" is being updated. Please try again in a moment.')})
   }
   function syncOne(id,lock){
     var h=ls('lk_k_'+id);
     var sv=lock.v&&lock.v[id],have=ls('lk_v_'+id);
     if(!h){return ST[id]?Promise.resolve():fromServerKey(id)}
     if(!sv){return forget(id).then(function(){relock(id)})}
-    var need=sv!==have||!ST[id];
+    var need=sv!==have||!ST[id],g1=GEN;
     if(!need){ls('lk_t_'+id,String(Date.now()));return Promise.resolve()}
     return fetchCat(id,sv).then(function(file){
-      return decryptWith(file,unhex(h)).then(function(d){applyData(id,d);ls('lk_v_'+id,file.v);ls('lk_t_'+id,String(Date.now()));return idbSet(id,file)},function(){
+      return decryptWith(file,unhex(h)).then(function(d){if(g1!==GEN)return;applyData(id,d);ls('lk_v_'+id,file.v);ls('lk_t_'+id,String(Date.now()));return idbSet(id,file)},function(){
         return forget(id).then(function(){relock(id);return fromServerKey(id)})});
     }).catch(function(){});
   }
+  /* Update 22: at most 2 collections are downloaded / decoded at a time (before: all 12 at once, about 5 MB and 12 key derivations in one burst) */
+  function pool(list,fn,n){var i=0,res=[];function next(){if(i>=list.length)return Promise.resolve();var x=list[i++];return Promise.resolve().then(function(){return fn(x)}).catch(function(){}).then(next)}
+    var w=[];for(var k=0;k<Math.min(n,list.length);k++)w.push(next());return Promise.all(w)}
+  var HEAVY={en:1,hk:1,nv:1,pg:1};   /* the four largest collections (about 3.4 MB to 6.2 MB of text each): decoded one at a time after the intro, never while the first screen is being drawn */
+  function heavyChain(h){var rf=function(){try{refreshAll()}catch(e){}};
+    return new Promise(function(res){if(window.__apzAfterIntro)window.__apzAfterIntro(res);else setTimeout(res,0)}).then(function(){var p=Promise.resolve();h.forEach(function(id){p=p.then(function(){return loadSaved(id)}).then(function(){rf();return new Promise(function(r){setTimeout(r,24)})})});return p})}
   function sync(){
     if(!okEnv||!navigator.onLine||!ALLOWED)return Promise.resolve();
     if(busy&&SYNCP)return SYNCP;
     if(busy)return Promise.resolve();
     if(typeof quizActive!=='undefined'&&quizActive)return Promise.resolve();
-    busy=true;
-    return SYNCP=fetchLock().then(function(lock){return Promise.all(ids.filter(function(i){return ALLOWED[i]}).map(function(id){return syncOne(id,lock)}))}).catch(function(){}).then(function(){busy=false;SYNCP=null;ls('lk_sync',String(Date.now()));refreshAll()});
+    busy=true;var gs=GEN,cap=setTimeout(function(){if(SYNCP&&gs===GEN){busy=false;SYNCP=null}},90000);
+    return SYNCP=fetchLock().then(function(lock){return pool(ids.filter(function(i){return ALLOWED[i]}),function(id){return syncOne(id,lock)},2)}).catch(function(){}).then(function(){clearTimeout(cap);busy=false;SYNCP=null;ls('lk_sync',String(Date.now()));refreshAll();retrySoon()});
   }
+  /* Update 22: controlled background retry. Collections that are allowed but still not loaded are retried with backoff (2, 6, 15, 40 s) and on the browser online event; unauthorised ones never. One timer, no duplicate requests. */
+  function pendingIds(){return ids.filter(function(i){return ALLOWED&&ALLOWED[i]&&!ST[i]})}
+  function retrySoon(){if(RT||!ALLOWED||!pendingIds().length||RETRY>=4||!navigator.onLine)return;var d=[2000,6000,15000,40000][RETRY++];RT=setTimeout(function(){RT=null;if(pendingIds().length){try{sync()}catch(e){}}},d)}
+  window.addEventListener('online',function(){RETRY=0;if(ALLOWED&&pendingIds().length)sync()});
   window.__lkSync=sync;
   /* called by the login part: which categories this person may open + how to get a category password from the server */
   window.__lkSetAllowed=function(cats,getKey){
-    ALLOWED={};(cats||[]).forEach(function(c){if(L.cats[c])ALLOWED[c]=1});GETKEY=getKey||null;
+    ALLOWED={};(cats||[]).forEach(function(c){if(L.cats[c])ALLOWED[c]=1});if(getKey)RETRY=0;GETKEY=getKey||null;
+    var heavy=[];
     var jobs=ids.map(function(id){
       if(!ALLOWED[id]){return forget(id).then(function(){if(ST[id])relock(id)})}
+      if(HEAVY[id]&&!ST[id]){heavy.push(id);return Promise.resolve()}
       return loadSaved(id)});
     var rf=function(){if(window.__apzAfterIntro)window.__apzAfterIntro(refreshAll);else refreshAll()};
     LOADING++;var done=function(){LOADING=Math.max(0,LOADING-1)};
-    return Promise.all(jobs).then(function(){rf();return sync()}).then(function(){done();rf()},function(){done();rf()});
+    return Promise.all(jobs).then(function(){rf();return heavyChain(heavy)}).then(function(){rf();return sync()}).then(function(){done();rf()},function(){done();rf()});
   };
-  window.__lkForgetAll=function(){ALLOWED={};return Promise.all(ids.map(function(id){return forget(id).then(function(){if(ST[id])relock(id)})})).then(refreshAll)};
+  window.__lkForgetAll=function(){GEN++;ALLOWED={};return Promise.all(ids.map(function(id){return forget(id).then(function(){if(ST[id])relock(id)})})).then(refreshAll)};
   window.__lkAllowed=function(){return ALLOWED};
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-parseInt(ls('lk_sync')||'0',10)>1800000){if(window.__acRecheck)window.__acRecheck();else sync()}});
   try{decorate()}catch(e){}
@@ -5443,7 +5475,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
      stored key (account ownership, account deletion, Home activity) runs with raw access (__lsHold). */
   (function(){try{var SP=Storage.prototype,G=SP.getItem,S=SP.setItem,Rm=SP.removeItem,hold=0,RX=/^(mc_best_|mc_hist_|r10h_|rs_)([^@]+)$/;
     function excl(k,m){var x=/^XA(\d+)-/.exec(k);if(!x)return false;var L=window.XA_META||[];for(var i=0;i<L.length;i++)if(L[i].n===+x[1])return !!L[i][m];return false}
-    function map(st,k){if(hold||typeof k!=='string'||st!==window.localStorage)return k;var m=window.__qMode;if(m!=='tcc'&&m!=='asf')return k;var r=RX.exec(k);if(!r||excl(r[2],m))return k;return r[1]+m+'@'+r[2]}
+    function map(st,k){if(hold)return k;var m=window.__qMode;if((m!=='tcc'&&m!=='asf')||typeof k!=='string'||st!==window.localStorage)return k;var r=RX.exec(k);if(!r||excl(r[2],m))return k;return r[1]+m+'@'+r[2]}
     SP.getItem=function(k){return G.call(this,map(this,k))};SP.setItem=function(k,v){return S.call(this,map(this,k),v)};SP.removeItem=function(k){return Rm.call(this,map(this,k))};
     window.__lsHold=function(fn){hold++;try{return fn()}finally{hold--}};window.__lsKey=function(k){return map(window.localStorage,k)}}catch(e){window.__lsHold=function(fn){return fn()}}})();
   window.__apzOwner=function(uid){uid=uid||'';try{var cur=LS.getItem('apz_owner'),fresh=false;
@@ -5470,9 +5502,9 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   window.__acPayProof=function(d){if(!fs||!cur)return Promise.reject(new Error('login'));d.email=cur.email||'';d.uid=cur.uid;d.t=FB.serverTimestamp();return FB.setDoc(FB.doc(fs,'payproofs',cur.uid),d)};
   /* LIMITED FREE OFFER (Nov 2026): Initial Test (all its categories) and Initial Interview are open for every signed-in user. Remove ids from FREE_OFFER to end it (and the catKeys rule in firestore.rules). */
   var FREE_OFFER=['o','pma','fa','hk','lc','pg','nv','cn','iv','en','lf','hf','int'];window.__freeOffer=FREE_OFFER;
-  function enter(user,cats,offline){try{window.__apzOwner&&user&&window.__apzOwner(user.uid)}catch(e){}window.__acGuest=false;cats=(cats||[]).slice();FREE_OFFER.forEach(function(c){if(cats.indexOf(c)<0)cats.push(c)});window.__acCats=cats.slice();try{window.__acEmail=(user&&user.email)||''}catch(e){}window.__acAdmin=!!(user&&(user.email||'').toLowerCase()===ADMIN);
+  function enter(user,cats,offline){if(!offline)PROV=false;try{window.__apzOwner&&user&&window.__apzOwner(user.uid)}catch(e){}window.__acGuest=false;cats=(cats||[]).slice();FREE_OFFER.forEach(function(c){if(cats.indexOf(c)<0)cats.push(c)});window.__acCats=cats.slice();try{window.__acEmail=(user&&user.email)||''}catch(e){}window.__acAdmin=!!(user&&(user.email||'').toLowerCase()===ADMIN);
     if(!offline)ls('ac_state',JSON.stringify({uid:user&&user.uid,name:nm(user),cats:cats,status:'approved',t:Date.now()}));
-    document.documentElement.classList.add('acok');document.documentElement.classList.toggle('acadmin',!!window.__acAdmin);A.classList.add('hide');showUser(nm(user)||'');try{onSetup(user)}catch(e){}
+    document.documentElement.classList.add('acok');document.documentElement.classList.toggle('acadmin',!!window.__acAdmin);A.classList.add('hide');showUser(nm(user)||'');try{if(!PROV)onSetup(user)}catch(e){}
     /* UPDATE 13: the destination is decided BEFORE the sign-in layer is removed and before anything is revealed: Home is selected synchronously (no fade, no stale guest page in any frame), Home is re-rendered for the student, and only then the layer closes. Resume / token refresh / cached start never set __apzIx. */
     var ix13=0;if(window.__apzIx&&Date.now()-window.__apzIx<9e5){window.__apzIx=0;window.__pendingRoute=null;try{window.__apzHome&&window.__apzHome()}catch(e){}ix13=1}
     try{window.__apzAv&&window.__apzAv.refresh()}catch(e){}try{window.__landAuth&&window.__landAuth()}catch(e){}if(ix13){try{window.__nav&&window.__nav.reset()}catch(e){}}try{window.__apzAuthClose&&window.__apzAuthClose()}catch(e){}try{dvClose()}catch(e){}
@@ -5484,6 +5516,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   function leave(){try{window.__apzRs&&window.__apzRs.done('leave')}catch(e){}try{dvClose()}catch(e){}try{window.__apzOwner&&window.__apzOwner('')}catch(e){}try{window.__nav&&window.__nav.reset()}catch(e){}try{window.__acGuest=true;window.__apzAv&&window.__apzAv.refresh()}catch(e){}document.documentElement.classList.remove('acok','acadmin');try{onOff()}catch(e){}ls('ac_state',null);ls('ac_name',null);try{localStorage.removeItem('lzk')}catch(e){}if(window.__lkForgetAll)window.__lkForgetAll()}
   /* STARTUP FLOW (approved 2026-12-02): fresh launch > premium intro > Home directly. Login / Sign Up stay available through window.__acShowLogin(). Original flow: pma159/backups/startup_flow_original/ */
   /* guest: Home opens, nothing protected unlocks (no cats, no free-offer keys, server rules still deny every key read without a signed-in approved account) */
+  var PROV=false,GCH=false;   /* Update 22: PROV = provisional student view from a fresh verified ac_state while the SDK is still deciding; GCH = the student chose Continue as guest */
   function enterGuest(){cur=null;try{window.__apzRs&&window.__apzRs.done('guest')}catch(e){}try{window.__apzOwner&&window.__apzOwner('')}catch(e){}window.__acGuest=true;window.__acCats=[];window.__acEmail='';window.__acAdmin=false;document.documentElement.classList.add('acok');document.documentElement.classList.remove('acadmin');A.classList.add('hide');try{$('authUser').style.display='none'}catch(e){}try{window.__apzAv&&window.__apzAv.refresh()}catch(e){}try{window.__landAuth&&window.__landAuth()}catch(e){}return window.__lkSetAllowed([],null)}
   window.__apzHome=function(){if(window.__nbTapNow)window.__nbTapNow('home');else if(window.__nbTap)window.__nbTap('home');else if(window.__landHome)window.__landHome()};
   window.__acShowLogin=function(){if(window.__apzAuth)window.__apzAuth.open('login');else showLogin()};
@@ -5598,6 +5631,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     if(XF&&user&&cur&&cur.uid===user.uid)return Promise.resolve();
     if(window.__apzReauth&&Date.now()-window.__apzReauth<60000&&user&&cur&&cur.uid===user.uid)return Promise.resolve();   /* Change Password re-authenticates the same account: nothing to re-check, no navigation */
     if(busy)return Promise.resolve();busy=true;cur=user;
+    if(user&&PROV&&S0&&S0.uid!==user.uid){PROV=false;try{leave()}catch(e){}}
     var done=function(){busy=false};
     if(!user){done();leave();if(!(wzOn&&WZ&&WZ.pre))enterGuest();return Promise.resolve()}
     var email=(user.email||'').toLowerCase();
@@ -5607,7 +5641,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     /* NEW accounts (created after the new sign-up release) must verify their e-mail first; existing students are not affected */
     if(window.__apzNeedVerify&&window.__apzNeedVerify(user)){done();try{window.__apzRs&&window.__apzRs.done('verify')}catch(e){}window.__apzShowVerify(user);return Promise.resolve()}
     /* FAST START (2026-12-02): a student with a recent verified session (same uid, cached categories, < 2 days) sees Home at once from the cache; the server checks below then run in the background and still lock / block / refresh as before. Keys stay cached-only until the online check finishes. */
-    try{var cs=JSON.parse(ls('ac_state')||'null');if(cs&&cs.status==='approved'&&cs.uid===user.uid&&Date.now()-cs.t<EXP&&cs.t<=Date.now()+864e5&&!document.documentElement.classList.contains('acok'))enter(user,cs.cats||[],true)}catch(e){}
+    try{var cs=JSON.parse(ls('ac_state')||'null');if(cs&&cs.status==='approved'&&cs.uid===user.uid&&Date.now()-cs.t<EXP&&cs.t<=Date.now()+864e5&&(!document.documentElement.classList.contains('acok')||GCH))enter(user,cs.cats||[],true);GCH=false}catch(e){}
     /* the phone check and the account check go to the server at the same time (faster start on a slow network) */
     var ud=FB.getDoc(FB.doc(fs,'users',user.uid));ud.catch(function(){});
     return devCheck(user).then(function(ds){if(ds==='locked'||ds==='transferred'||/^retry/.test(ds)){done();leave();showDevScreen(ds);return}
@@ -5817,7 +5851,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   window.authLogout=function(){try{window.__apzFT&&window.__apzFT.flush()}catch(e){}return logout.apply(this,arguments)};
   window.authSocial=function(){};
   window.__acRecheck=function(){if(cur&&!busy)handle(cur)};
-  window.__acUser=function(){return cur};window.__acDb=function(){return fs?{FB:FB,fs:fs,auth:auth}:null};window.__acBusy=function(){return busy};
+  window.__acUser=function(){return cur};window.__acDb=function(){return fs?{FB:FB,fs:fs,auth:auth}:null};window.__acBusy=function(){return busy||PROV};window.__lkLive=function(){return(auth&&auth.currentUser&&fs)?getKey:null};
   /* ---- start ---- */
   A.classList.add('hide');   /* startup: no status / login screen; the premium intro covers the short wait, Home opens directly (guest when signed out) */
   /* Home must never wait for Firebase / the network: with no recent verified session the app opens as a guest at once (a signed-in student is upgraded as soon as the account check finishes). */
@@ -5826,9 +5860,11 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
   /* Update 21: a phone that holds a signed-in student record (even an old one) starts in the neutral restore state (restore_block) and NEVER shows a guest Home: the destination is decided only by enter / enterGuest / leave / a stop screen. */
   var RS=window.__apzRs,RSP=!!(RS&&RS.active);
   if(!HAS0&&!RSP&&!(wzOn&&WZ&&WZ.pre))enterGuest();
+  if(HAS0&&auth&&!(wzOn&&WZ&&WZ.pre)){PROV=true;try{enter({uid:S0.uid,displayName:S0.name,email:''},S0.cats||[],true)}catch(e){PROV=false}}
   if(RS){
-    RS.onRetry=function(){if(!RS.active)return;var u=auth&&auth.currentUser;if(u)handle(u);else if(auth)handle(null);else cached(null)};
-    RS.onGuest=function(){enterGuest()};
+    /* Update 22: a retry, an online event or a timer is never an authoritative "signed out": only the SDK's own answer (onAuthStateChanged null after initialisation) ends a student session */
+    RS.onRetry=function(){if(!RS.active)return;var u=auth&&auth.currentUser;if(u)handle(u);else if(!auth)cached(null)};
+    RS.onGuest=function(){GCH=true;enterGuest()};
   }
   if(!auth){cached(null)}
   else{
@@ -5836,7 +5872,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     /* the first answer "nobody is signed in" while a student record exists is only believed when the SDK says its state is ready, or after a short grace period for a late non-null answer (auth hydration is not a logout) */
     FB.onAuthStateChanged(auth,function(u){
       if(u&&nullT){clearTimeout(nullT);nullT=0}
-      if(!u&&first&&RS&&RS.active&&typeof auth.authStateReady!=='function'){first=false;nullT=setTimeout(function(){nullT=0;handle(null)},1200);return}
+      if(!u&&first&&((RS&&RS.active)||PROV)&&typeof auth.authStateReady!=='function'){first=false;nullT=setTimeout(function(){nullT=0;handle(null)},1200);return}
       first=false;handle(u)},function(){cached(null)});
     setTimeout(function(){if(first&&!document.documentElement.classList.contains('acok')){if(auth.currentUser)cached(auth.currentUser);else if(RS&&RS.active)RS.stuck(navigator.onLine===false?'offline':'slow');else enterGuest()}},4000);
   }
@@ -5965,8 +6001,11 @@ html.rsLock,html.rsLock body{overflow:hidden!important;overscroll-behavior:none!
 <script>
 /* Category progress: MCQs in tests finished (mc_best_<key> saved) / all MCQs of the category */
 (function(){
-  function done(k){try{return localStorage.getItem('mc_best_'+k)!==null}catch(e){return false}}
-  function deco(){try{
+  /* Update 22: measured 94 % of all startup localStorage reads came from this decorator (re-run about 45 times, once per button per run). It now runs only while the old menu is really visible (an IntersectionObserver repaints it when it appears), is coalesced into one run, and reads each stored record once per run. Callers that need the numbers (Practice, Initial Test Preparation) still force it. */
+  var MEMO=null,DIRTY=false,TM=0;
+  function done(k){if(MEMO&&k in MEMO)return MEMO[k];var v=false;try{v=localStorage.getItem('mc_best_'+k)!==null}catch(e){}if(MEMO)MEMO[k]=v;return v}
+  function shown(){var m=document.getElementById('sec-menu');return !!(m&&m.offsetParent!==null)}
+  function deco(force){if(!force&&!shown()){DIRTY=true;return}DIRTY=false;MEMO={};try{
     var keys=Object.keys(ALL);
     document.querySelectorAll('#sec-menu button[onclick*="openSec"]').forEach(function(b){
       var m=/openSec\('([^']+)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;var sc=SECS.find(function(x){return x.id===m[1]});if(!sc)return;
@@ -5974,10 +6013,12 @@ html.rsLock,html.rsLock body{overflow:hidden!important;overscroll-behavior:none!
       var p=tot?Math.floor(100*d/tot):0;if(d&&!p)p=1;
       var el=b.querySelector('.cpg');if(!el){el=document.createElement('div');el.className='cpg';var t=b.querySelector('.text-xs');if(t)t.after(el);else b.insertBefore(el,b.lastElementChild)}
       el.innerHTML='<div class="r"><span>Progress</span><span>'+p+'%'+(p>=100?' <i class="fa-regular fa-circle-check"></i>':'')+'</span></div><div class="tr"><div class="fl" style="width:'+p+'%"></div>'+[4,33,66,96].map(function(x){return '<span class="dt" style="left:'+x+'%"></span>'}).join('')+'</div>'+(p>=100?'<div style="text-align:center"><span class="ok"><i class="fa-solid fa-bolt"></i>COMPLETED</span></div>':'');
-    })}catch(e){}}
-  var f=window.renderMenu;if(typeof f==='function')window.renderMenu=function(){var r=f.apply(this,arguments);deco();return r};
-  window.__cpgDeco=deco;deco();setTimeout(deco,1500);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)deco()});
+    })}catch(e){}MEMO=null}
+  function soon(){if(TM)return;TM=setTimeout(function(){TM=0;deco()},60)}
+  var f=window.renderMenu;if(typeof f==='function')window.renderMenu=function(){var r=f.apply(this,arguments);soon();return r};
+  window.__cpgDeco=function(){deco(true)};soon();setTimeout(soon,1500);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)soon()});
+  try{var mm=document.getElementById('sec-menu');if(mm&&window.IntersectionObserver)new IntersectionObserver(function(es){if(es[0]&&es[0].isIntersecting&&DIRTY)soon()}).observe(mm)}catch(e){}
 })();
 </script>
 <style id="thCss">
@@ -8874,7 +8915,8 @@ function xam(f){var n=+f.slice(2),L=window.XA_META||[];for(var i=0;i<L.length;i+
 function fam(k){var m=/^XA(\d+)-/.exec(k);if(m)return 'XA'+m[1];if(/^\d+-\d+$/.test(k))return 'ORIG';m=/^([A-Za-z]+)/.exec(k);return m?m[1].toUpperCase():k}
 function famCat(f){if(/^XA/.test(f)){var x=xam(f);if(x){if(x.tcc)return CATS[5];var nm=String(x.name||'');if(/^(Verbal|Non-Verbal)\b/.test(nm))return CATS[4];if(/Past Papers|Confirmed|Past Initials/i.test(nm))return CATS[1];return CATS[2]}return CATS[2]}
   if(/^(NV|VB|AC)$/.test(f))return CATS[4];if(/^(PG|PF|PV|PB)$/.test(f))return CATS[3];return CATS[0]}
-function setKeys(){if(typeof ALL==='undefined')return [];return Object.keys(ALL).filter(function(k){if(k.indexOf('CUS-')===0)return false;var f=fam(k),x=/^XA/.test(f)?xam(f):null;return !(x&&x.asf)})}
+var _sk=null,_sn=-1;   /* Update 22: ALL only grows when a collection loads, so its key count is a safe version stamp (72 buttons x 697 keys were re-filtered on every mutation burst) */
+function setKeys(){if(typeof ALL==='undefined')return [];var n0=Object.keys(ALL).length;if(_sk&&_sn===n0)return _sk;_sn=n0;return _sk=Object.keys(ALL).filter(function(k){if(k.indexOf('CUS-')===0)return false;var f=fam(k),x=/^XA/.test(f)?xam(f):null;return !(x&&x.asf)})}
 function setMap(c){var ks=setKeys(),sig=ks.length+'|'+JSON.stringify(CFG.ratio);if(SM[c]&&SM[c].sig===sig)return SM[c];
   var G={},C={};ks.forEach(function(k){var f=fam(k);(G[f]=G[f]||[]).push(k);C[f]=famCat(f)});
   var order=Object.keys(G).sort(function(a,b){var d=CATS.indexOf(C[a])-CATS.indexOf(C[b]);return d||nat(a,b)});Object.keys(G).forEach(function(f){G[f].sort(nat)});
@@ -8914,7 +8956,8 @@ ACC.gateKey=function(k){return ACC.canSet(k)};
     document.querySelectorAll('#landBooks .nb-bk[data-bd],#landBooks .nb-mi[data-bd]').forEach(function(b){var L=window.__bkl||[],bk=L[+b.getAttribute('data-bd')];mark(b,!!bk&&!ACC.canBook(bk),'b')});
   }catch(e){}if(obs)obs.takeRecords();busy=false}
   function later(){if(busy)return;clearTimeout(tm);tm=setTimeout(deco,70)}
-  try{obs=new MutationObserver(later);obs.observe(document.body,{childList:true,subtree:true})}catch(e){}
+  try{obs=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++)if(a[j].nodeType===1){later();return}}});   /* text-only updates (the exam timer, every second) never re-run the decorator */
+  obs.observe(document.body,{childList:true,subtree:true})}catch(e){}
   document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target:null;if(!t)return;
     var b=t.closest('button[onclick*="selectTest("]');if(b){var k=keyOf(b);if(k&&k.indexOf('CUS-')!==0&&!ACC.canSet(k)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();ACC.sheet(setCourse(k),(b.innerText||'This test set').split('\n')[0].trim());return}}
     var d=t.closest('#landBooks [data-bd],#landBooks [data-read]');if(d){var i=+(d.getAttribute('data-bd')!=null?d.getAttribute('data-bd'):d.getAttribute('data-read')),bk=(window.__bkl||[])[i];if(bk&&!ACC.canBook(bk)){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();ACC.sheet('pma',bk[1])}}},true);
@@ -8962,7 +9005,7 @@ var T=window.__trial={
   testSet:function(f){if(cfgUrl())return false;if(f)svj('apz_trial_test',f);else try{LS.removeItem('apz_trial_test')}catch(e){}load();return true}};
 function tick(force){var e=document.getElementById('trH');if(e){var t=hms(rem());e.textContent=t[0];document.getElementById('trM').textContent=t[1];document.getElementById('trS').textContent=t[2]}var a=document.getElementById('trAcc');if(a)a.textContent=human(rem());
   var was=tick.was;tick.was=T.state();if(was==='active'&&tick.was==='expired'){/* expiry while the app is open: new starts are blocked, a running attempt may finish, progress is kept */try{window.__landRoute&&document.getElementById('trBan')&&window.__landRoute('dash')}catch(x){}}}
-setInterval(tick,1000);setInterval(function(){if(!document.hidden)load()},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+setInterval(function(){if(!document.hidden)tick()},1000);setInterval(function(){if(!document.hidden)load()},300000);document.addEventListener('visibilitychange',function(){if(!document.hidden){tick();load()}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-tr]');if(!b)return;var a=b.getAttribute('data-tr');if(a==='courses'||a==='learn'){try{window.__nbTap('courses')}catch(x){}}else if(a.indexOf('plans')===0){var c=(window.__acc&&window.__acc.focusCourse)||'pma';try{window.__commerce.plans(c,a.split(':')[1])}catch(x){}}});
 load();
 })();
@@ -10413,8 +10456,9 @@ function startEdit(){var base=getP(),x=getX();ED={src:null,phNote:'',base:base,p
         if(sn.exists()){var o=sn.data(),c={};for(var k in o)if(k!=='t')c[k]=o[k];svj(pkey(u),c);}else{svj(pkey(u),{})}if(sn.exists()){var c=ldj(pkey(u),{});var d=dirtyNow();E0.base=c;if(!d){E0.p=Object.assign({},c);E0.intl=!!c.phx&&!c.ph;E0.s0=snap()}}
         rerenderEdit()},function(){if(ED!==E0)return;E0.loading=0;E0.loadErr=1;rerenderEdit()})}
     else if(db&&navigator.onLine===false){E0.loadErr=1}}}
-function wireEdit(el){var mark=function(){};el.addEventListener('input',mark);el.addEventListener('change',mark);var sv=el.querySelector('#pvSave');if(!sv)return;sv.onclick=save;
-  el.addEventListener('focusin',function(e){if(/INPUT|SELECT/.test(e.target.tagName))setTimeout(function(){try{e.target.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},320)});
+function wireEdit(el){var sv=el.querySelector('#pvSave');if(!sv)return;sv.onclick=save;
+  /* Update 22: bound on the freshly rendered page root, not on the persistent #mainLand (it leaked one handler per render) */
+  var rt=el.querySelector('.pv')||sv.parentNode||el;rt.addEventListener('focusin',function(e){if(/INPUT|SELECT/.test(e.target.tagName))setTimeout(function(){try{e.target.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},320)});
   el.querySelectorAll('[data-chip]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-chip'),a=ED.x.intr=ED.x.intr||[],i=a.indexOf(k);if(i>-1)a.splice(i,1);else a.push(k);b.classList.toggle('on');b.setAttribute('aria-pressed',String(a.indexOf(k)>-1))}})}
 function act(a,from){
   if(a==='back'){back();return}
@@ -10465,6 +10509,99 @@ window.__dsPages=window.__dsPages||{};['prof','edit','pw','sec','priv','notif','
 .pv .row>.cv{flex:0 0 auto!important;margin-left:auto!important;display:flex;align-items:center}
 </style>
 <style>.pv-av.gv{background:#fff!important;border:1.5px solid #061426!important;color:#061426!important}</style>
+<script>
+/* Update 22: the ONE start guard for every way of opening or starting a test (list rows, parts, Resume, Retake, Daily, Custom, Search, Practice).
+   - a test whose questions are not loaded yet never opens blank and never starts a timer: the student sees "Preparing your questions..." and the test opens when the data is real (once, and only if the student is still on the same screen)
+   - Start never silently does nothing: a stale "active test" flag (no visible quiz) is cleared, a blank attempt is refused with a message */
+(function(){
+  var S={k:null,t:0},NP='Preparing your questions…';
+  function toast(m){try{window.__lkToast&&window.__lkToast(m)}catch(e){}}
+  function A(){try{return ALL}catch(e){return null}}
+  function real(k){var a=A()&&A()[k];if(!a||!a.length)return false;var q=a[0];return !!(q&&(q.question||(q.options&&q.options.length)||q.img||q.image))}
+  function nav(){return (history.state&&history.state.n)||0}
+  function anyPending(){try{var c=window.__LOCK&&window.__LOCK.cats;for(var id in c)if(window.__lkState&&window.__lkState(id)==='pending')return true}catch(e){}return false}
+  function waitReal(k,max){var t0=Date.now();return new Promise(function(res){(function poll(){if(real(k))return res(true);if(!anyPending()&&Date.now()-t0>1500)return res(false);if(Date.now()-t0>(max||45000))return res(false);setTimeout(poll,120)})()})}
+  var _sel=window.selectTest;
+  window.selectTest=function(k){
+    var self=this,a=arguments;
+    if(typeof k!=='string'||!A()||!A()[k]||real(k)||A()[k].length===0)return _sel.apply(self,a);
+    if(S.k===k)return;                      /* the same test is already being prepared: no second request, no second toast */
+    S.k=k;var tok=++S.t,n0=nav();toast(NP);try{window.__lkSync&&window.__lkSync()}catch(e){}
+    waitReal(k).then(function(ok){
+      if(S.t!==tok)return;S.k=null;
+      var tt=document.getElementById('lkToast');
+      if(ok){if(tt&&tt.textContent===NP)tt.style.display='none';if(nav()!==n0)return;_sel.apply(self,a)}
+      else toast(navigator.onLine===false?'This test is not saved on this phone yet. Connect to the internet once to download it.':'Could not load this test. Check your connection and tap it again.')});
+  };
+  var _start=window.startQuiz;
+  window.startQuiz=function(){
+    try{var vq=document.getElementById('view-quiz');if(quizActive&&vq&&vq.classList.contains('hidden')){quizActive=false;if(timerInterval)clearInterval(timerInterval)}}catch(e){}
+    try{var q=quizData&&quizData[0];if(!q||!(q.question||(q.options&&q.options.length)||q.img||q.image)){
+      var k=currentTestKey;if(k&&real(k)){quizData=A()[k]}
+      else{toast(NP);try{window.__lkSync&&window.__lkSync()}catch(e){}return}}}catch(e){}
+    return _start.apply(this,arguments)};
+  window.__apzAll=A;window.__apzStart={real:real,state:function(){return {k:S.k,t:S.t}}};
+})();
+</script>
+<style>
+#apzPg .eg-note{border:1px solid #FDE68A;background:#FFF8E1;color:#92400E;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;margin:0 0 14px}
+#apzPg .eg-bd{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800;margin:0 0 10px}
+#apzPg .eg-bd.v{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}#apzPg .eg-bd.u{background:#F1F5F9;color:#475569;border:1px solid var(--apz-border,#D4DBE4)}
+#apzPg .eg-v{padding:0 14px 14px;font-size:14.5px;line-height:1.55;color:#334155}#apzPg .eg-v .un{color:#64748B;font-style:italic}
+#apzPg .eg-h{font-size:16px;font-weight:800;margin:18px 0 6px;color:#061426}
+#apzPg .eg-src a{color:#061426;font-weight:800;word-break:break-all}#apzPg .eg-src p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:#334155}
+#apzPg .eg-age{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}#apzPg .eg-age label{display:block;font-size:12px;font-weight:700;color:#475569}
+#apzPg .eg-age input{width:100%;box-sizing:border-box;min-height:48px;border:1.5px solid var(--apz-border,#D4DBE4);border-radius:12px;padding:0 10px;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;color:#061426;background:#fff}
+#apzPg .eg-age input:focus{outline:0;border-color:#061426}#apzPg .eg-res{font-size:14px;line-height:1.5;color:#061426;margin:8px 0 0;min-height:20px}#apzPg .eg-err{color:#B91C1C;font-weight:700}
+</style>
+<script>
+/* Update 22: Eligibility Checker (Home > Quick Tools). Public, informational. Every figure comes from eligibility_data.json with its official source and verification date;
+   a field without a verified source shows "Not verified yet" and NEVER a number. The official advertisement is always final. */
+(function(){
+  var D={"asOf":"2026-12-07","forces":[{"id":"army","name":"Pakistan Army","portal":"https://joinpakarmy.gov.pk/"},{"id":"navy","name":"Pakistan Navy","portal":"https://joinpaknavy.gov.pk/"},{"id":"paf","name":"Pakistan Air Force","portal":"https://joinpaf.gov.pk/"},{"id":"other","name":"ASF","portal":"https://joinasf.gov.pk/"}],"entries":[{"f":"other","id":"asf","name":"ASF recruitment","posts":[{"n":"ASI (BPS-11)","intake":"ASF advertisement ASF/2026/1036/55 (1,036 vacancies); last date 6 Dec 2026","ver":"2026-12-07","src":"https://joinasf.gov.pk/","srcNote":"Advertisement ASF/2026/1036/55","age":"18-30 years (includes the 5-year general relaxation)","edu":"Intermediate or equivalent","marks":null,"hgt":"Male: height min 5 ft 6 in (167.64 cm), chest 32 3/4 to 34 3/4 in (83.19-88.27 cm). Female: height min 5 ft 2 in (157.48 cm). Weight per chart at ASF recruitment centre (chart not reproduced). Fitness test male: 1-mile run 7 min, 3 chin-ups, 15 push-ups, 20 sit-ups; female: 1-mile run 10 min.","gen":"Men and women","mar":null,"nat":null,"date":"Closing date for online applications; portal notice gives 6 December 2026. Applicants under 18 on that date are not eligible.","rel":"Listed limits already include the general five-year relaxation. Extra, one category only: retired armed forces 15 yrs or actual service (lesser); govt employees with 2+ yrs continuous service 10 yrs; Sindh(Rural)/Balochistan/GB/ex-FATA/AJK/non-Muslim minorities 3 yrs; widow/son/daughter of govt employee died in service 5 yrs.","oth":"Dismissed from armed/civil forces not eligible; serving govt/armed forces need NOC; apply against own domicile quota; physical test failure in any one item fails the whole test.","notes":{"minimumMarks":"No percentage stated. Cashier says 'second class / Grade C' (PDF image, Urdu). Others: none stated.","maritalStatus":"Not stated on the page or the PDF.","nationality":"Not stated as a rule on the page or PDF. Domicile quotas are listed (Punjab, Sindh Rural/Urban, KP, Balochistan, ex-FATA, GB, AJK)."},"vac":152},{"n":"Corporal (BPS-7)","intake":"ASF advertisement ASF/2026/1036/55 (1,036 vacancies); last date 6 Dec 2026","ver":"2026-12-07","src":"https://joinasf.gov.pk/","srcNote":"Advertisement ASF/2026/1036/55","age":"18-30 years (includes the 5-year general relaxation)","edu":"Matric or equivalent","marks":null,"hgt":"Male: height min 5 ft 6 in (167.64 cm), chest 32 3/4 to 34 3/4 in (83.19-88.27 cm). Female: height min 5 ft 2 in (157.48 cm). Weight per chart at ASF recruitment centre (chart not reproduced). Fitness test male: 1-mile run 7 min, 3 chin-ups, 15 push-ups, 20 sit-ups; female: 1-mile run 10 min.","gen":"Men and women","mar":null,"nat":null,"date":"Closing date for online applications; portal notice gives 6 December 2026. Applicants under 18 on that date are not eligible.","rel":"Listed limits already include the general five-year relaxation. Extra, one category only: retired armed forces 15 yrs or actual service (lesser); govt employees with 2+ yrs continuous service 10 yrs; Sindh(Rural)/Balochistan/GB/ex-FATA/AJK/non-Muslim minorities 3 yrs; widow/son/daughter of govt employee died in service 5 yrs.","oth":"Dismissed from armed/civil forces not eligible; serving govt/armed forces need NOC; apply against own domicile quota; physical test failure in any one item fails the whole test.","notes":{"minimumMarks":"No percentage stated. Cashier says 'second class / Grade C' (PDF image, Urdu). Others: none stated.","maritalStatus":"Not stated on the page or the PDF.","nationality":"Not stated as a rule on the page or PDF. Domicile quotas are listed (Punjab, Sindh Rural/Urban, KP, Balochistan, ex-FATA, GB, AJK)."},"vac":858},{"n":"Corporal Driver (BPS-5)","intake":"ASF advertisement ASF/2026/1036/55 (1,036 vacancies); last date 6 Dec 2026","ver":"2026-12-07","src":"https://joinasf.gov.pk/","srcNote":"Advertisement ASF/2026/1036/55","age":"18-30 years (includes the 5-year general relaxation)","edu":"Matric pass and valid LTV/HTV licence","marks":null,"hgt":"Male: height min 5 ft 6 in (167.64 cm), chest 32 3/4 to 34 3/4 in (83.19-88.27 cm). Female: height min 5 ft 2 in (157.48 cm). Weight per chart at ASF recruitment centre (chart not reproduced). Fitness test male: 1-mile run 7 min, 3 chin-ups, 15 push-ups, 20 sit-ups; female: 1-mile run 10 min.","gen":"Men only","mar":null,"nat":null,"date":"Closing date for online applications; portal notice gives 6 December 2026. Applicants under 18 on that date are not eligible.","rel":"Listed limits already include the general five-year relaxation. Extra, one category only: retired armed forces 15 yrs or actual service (lesser); govt employees with 2+ yrs continuous service 10 yrs; Sindh(Rural)/Balochistan/GB/ex-FATA/AJK/non-Muslim minorities 3 yrs; widow/son/daughter of govt employee died in service 5 yrs.","oth":"Dismissed from armed/civil forces not eligible; serving govt/armed forces need NOC; apply against own domicile quota; physical test failure in any one item fails the whole test.","notes":{"minimumMarks":"No percentage stated. Cashier says 'second class / Grade C' (PDF image, Urdu). Others: none stated.","maritalStatus":"Not stated on the page or the PDF.","nationality":"Not stated as a rule on the page or PDF. Domicile quotas are listed (Punjab, Sindh Rural/Urban, KP, Balochistan, ex-FATA, GB, AJK)."},"vac":19},{"n":"Draftsman (BPS-11)","intake":"ASF advertisement ASF/2026/1036/55 (1,036 vacancies); last date 6 Dec 2026","ver":"2026-12-07","src":"https://joinasf.gov.pk/","srcNote":"Advertisement ASF/2026/1036/55","age":"18-30 years (includes the 5-year general relaxation)","edu":"DAE Civil (recognised institute) OR F.A./F.Sc plus one-year Civil Engineering certificate","marks":null,"hgt":null,"gen":"Men and women","mar":null,"nat":null,"date":"Closing date for online applications; portal notice gives 6 December 2026. Applicants under 18 on that date are not eligible.","rel":"Listed limits already include the general five-year relaxation. Extra, one category only: retired armed forces 15 yrs or actual service (lesser); govt employees with 2+ yrs continuous service 10 yrs; Sindh(Rural)/Balochistan/GB/ex-FATA/AJK/non-Muslim minorities 3 yrs; widow/son/daughter of govt employee died in service 5 yrs.","oth":"Dismissed from armed/civil forces not eligible; serving govt/armed forces need NOC; apply against own domicile quota; physical test failure in any one item fails the whole test.","notes":{"minimumMarks":"No percentage stated. Cashier says 'second class / Grade C' (PDF image, Urdu). Others: none stated.","maritalStatus":"Not stated on the page or the PDF.","nationality":"Not stated as a rule on the page or PDF. Domicile quotas are listed (Punjab, Sindh Rural/Urban, KP, Balochistan, ex-FATA, GB, AJK)."},"vac":1},{"n":"Religious Teacher (BPS-8)","intake":"ASF advertisement ASF/2026/1036/55 (1,036 vacancies); last date 6 Dec 2026","ver":"2026-12-07","src":"https://joinasf.gov.pk/","srcNote":"Advertisement ASF/2026/1036/55","age":"18-30 years (includes the 5-year general relaxation)","edu":"Matric or equivalent, Fazil Dars-e-Nizami (Shahadat-ul-Aalia), Hifz-e-Quran with Qiraat/Tajweed","marks":null,"hgt":null,"gen":"Men only","mar":null,"nat":null,"date":"Closing date for online applications; portal notice gives 6 December 2026. Applicants under 18 on that date are not eligible.","rel":"Listed limits already include the general five-year relaxation. Extra, one category only: retired armed forces 15 yrs or actual service (lesser); govt employees with 2+ yrs continuous service 10 yrs; Sindh(Rural)/Balochistan/GB/ex-FATA/AJK/non-Muslim minorities 3 yrs; widow/son/daughter of govt employee died in service 5 yrs.","oth":"Dismissed from armed/civil forces not eligible; serving govt/armed forces need NOC; apply against own domicile quota; physical test failure in any one item fails the whole test.","notes":{"minimumMarks":"No percentage stated. Cashier says 'second class / Grade C' (PDF image, Urdu). Others: none stated.","maritalStatus":"Not stated on the page or the PDF.","nationality":"Not stated as a rule on the page or PDF. Domicile quotas are listed (Punjab, Sindh Rural/Urban, KP, Balochistan, ex-FATA, GB, AJK)."},"vac":1},{"n":"Cashier (BPS-7)","intake":"ASF advertisement ASF/2026/1036/55 (1,036 vacancies); last date 6 Dec 2026","ver":"2026-12-07","src":"https://joinasf.gov.pk/","srcNote":"Advertisement ASF/2026/1036/55","age":"18-30 years (includes the 5-year general relaxation)","edu":"Intermediate in Commerce or D.Com, second class / Grade C","marks":null,"hgt":null,"gen":"Men and women","mar":null,"nat":null,"date":"Closing date for online applications; portal notice gives 6 December 2026. Applicants under 18 on that date are not eligible.","rel":"Listed limits already include the general five-year relaxation. Extra, one category only: retired armed forces 15 yrs or actual service (lesser); govt employees with 2+ yrs continuous service 10 yrs; Sindh(Rural)/Balochistan/GB/ex-FATA/AJK/non-Muslim minorities 3 yrs; widow/son/daughter of govt employee died in service 5 yrs.","oth":"Dismissed from armed/civil forces not eligible; serving govt/armed forces need NOC; apply against own domicile quota; physical test failure in any one item fails the whole test.","notes":{"minimumMarks":"No percentage stated. Cashier says 'second class / Grade C' (PDF image, Urdu). Others: none stated.","maritalStatus":"Not stated on the page or the PDF.","nationality":"Not stated as a rule on the page or PDF. Domicile quotas are listed (Punjab, Sindh Rural/Urban, KP, Balochistan, ex-FATA, GB, AJK)."},"vac":1},{"n":"MT Driver (BPS-5)","intake":"ASF advertisement ASF/2026/1036/55 (1,036 vacancies); last date 6 Dec 2026","ver":"2026-12-07","src":"https://joinasf.gov.pk/","srcNote":"Advertisement ASF/2026/1036/55","age":"18-35 years (includes the 5-year general relaxation)","edu":"Primary pass and valid driving licence, knowledge of traffic rules","marks":null,"hgt":null,"gen":"Men only","mar":null,"nat":null,"date":"Closing date for online applications; portal notice gives 6 December 2026. Applicants under 18 on that date are not eligible.","rel":"Listed limits already include the general five-year relaxation. Extra, one category only: retired armed forces 15 yrs or actual service (lesser); govt employees with 2+ yrs continuous service 10 yrs; Sindh(Rural)/Balochistan/GB/ex-FATA/AJK/non-Muslim minorities 3 yrs; widow/son/daughter of govt employee died in service 5 yrs.","oth":"Dismissed from armed/civil forces not eligible; serving govt/armed forces need NOC; apply against own domicile quota; physical test failure in any one item fails the whole test.","notes":{"minimumMarks":"No percentage stated. Cashier says 'second class / Grade C' (PDF image, Urdu). Others: none stated.","maritalStatus":"Not stated on the page or the PDF.","nationality":"Not stated as a rule on the page or PDF. Domicile quotas are listed (Punjab, Sindh Rural/Urban, KP, Balochistan, ex-FATA, GB, AJK)."},"vac":4}]},{"f":"army","id":"pma","name":"PMA Long Course","posts":[{"n":"PMA Long Course","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"army","id":"tcc","name":"Technical Cadet Course (TCC)","posts":[{"n":"Technical Cadet Course","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"army","id":"lcc","name":"LCC","posts":[{"n":"LCC","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"army","id":"amc","name":"AMC","posts":[{"n":"AMC","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"army","id":"dssc","name":"DSSC","posts":[{"n":"DSSC","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"army","id":"afns","name":"AFNS","posts":[{"n":"AFNS","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"navy","id":"pn-cadet","name":"PN Cadet","posts":[{"n":"PN Cadet","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"navy","id":"ssc","name":"SSC","posts":[{"n":"SSC","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"navy","id":"pak-marines","name":"Pak Marines","posts":[{"n":"Pak Marines","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"navy","id":"naval-eng.","name":"Naval Engineering","posts":[{"n":"Naval Eng.","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"navy","id":"medical","name":"Medical","posts":[{"n":"Medical","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"navy","id":"sailor","name":"Sailor","posts":[{"n":"Sailor","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"paf","id":"gd(p)-pilot","name":"GD(P) Pilot","posts":[{"n":"GD(P) Pilot","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"paf","id":"cae","name":"CAE","posts":[{"n":"CAE","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"paf","id":"air-defence","name":"Air Defence","posts":[{"n":"Air Defence","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"paf","id":"admin-&-sd","name":"Admin & SD","posts":[{"n":"Admin & SD","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"paf","id":"it-branch","name":"IT Branch","posts":[{"n":"IT Branch","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]},{"f":"paf","id":"airman","name":"Airman","posts":[{"n":"Airman","intake":null,"ver":null,"src":null,"srcNote":null,"age":null,"edu":null,"marks":null,"hgt":null,"gen":null,"mar":null,"nat":null,"date":null,"rel":null,"oth":null,"notes":{}}]}]};if(!D)return;
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var ST={f:'other',e:'asf',p:0};
+  function force(id){for(var i=0;i<D.forces.length;i++)if(D.forces[i].id===id)return D.forces[i];return D.forces[0]}
+  function entries(f){return D.entries.filter(function(e){return e.f===f})}
+  function entry(f,id){var l=entries(f);for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return l[0]}
+  function isVer(e){return e.posts.some(function(p){return !!p.ver})}
+  var SEC=[['age','Age',1],['date','Age is counted on',0],['rel','Age relaxation',0],['edu','Education',0],['marks','Minimum marks',0],['hgt','Height and physical',0],['gen','Gender',0],['mar','Marital status',0],['nat','Nationality and domicile',0],['oth','Other conditions',0]];
+  function val(p,k){var v=p[k];if(v!=null&&v!=='')return '<span>'+esc(v)+'</span>';var n=p.notes&&p.notes[k];return '<span class="un">'+(n?esc(n):'Not verified yet.')+'</span>'}
+  function body(){
+    var F=force(ST.f),E=entry(ST.f,ST.e),P=E.posts[Math.min(ST.p,E.posts.length-1)],ver=!!P.ver,h='';
+    h+='<div class="eg-note">Information only. Rules change with every advertisement; the official advertisement is final. This page is not a medical or selection clearance.</div>';
+    h+='<h2 class="u1-sec">Force</h2><div class="u1-seg" role="group" aria-label="Force">'+D.forces.map(function(f){return '<button type="button" data-e="f" data-v="'+f.id+'" aria-pressed="'+(f.id===ST.f)+'"'+(f.id===ST.f?' class="on"':'')+'>'+esc(f.name)+'</button>'}).join('')+'</div>';
+    h+='<h2 class="u1-sec">Course or entry</h2><button type="button" class="u1-sel" data-e="entry" aria-haspopup="dialog"><span class="u1-ico" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span><span class="tx"><b>'+esc(E.name)+'</b><small>'+(isVer(E)?'Verified from the official advertisement':'Not verified yet')+'</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+    if(E.posts.length>1)h+='<h2 class="u1-sec">Post</h2><button type="button" class="u1-sel" data-e="post" aria-haspopup="dialog"><span class="u1-ico" aria-hidden="true"><i class="fa-solid fa-id-badge"></i></span><span class="tx"><b>'+esc(P.n)+'</b><small>'+(P.vac?esc(P.vac+' vacancies in this advertisement'):'Choose a post')+'</small></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+    h+='<div style="margin-top:14px"><span class="eg-bd '+(ver?'v':'u')+'"><i class="fa-solid '+(ver?'fa-circle-check':'fa-circle-question')+'" aria-hidden="true"></i>'+(ver?'Verified '+esc(P.ver):'Not verified yet')+'</span></div>';
+    if(!ver)h+='<p style="font-size:14px;line-height:1.5;color:#334155;margin:0 0 6px">The official conditions for this entry have not been checked yet, so no figures are shown. Please read them on the official recruitment site.</p>';
+    SEC.forEach(function(s){h+='<details class="u1-info"'+(s[2]&&ver?' open':'')+'><summary>'+esc(s[1])+'<i class="fa-solid fa-chevron-down cv" aria-hidden="true" style="margin-left:auto"></i></summary><div class="eg-v">'+val(P,s[0])+'</div></details>'});
+    h+='<h2 class="eg-h">Official source</h2><div class="eg-src">';
+    if(ver)h+='<p><a href="'+esc(P.src)+'" target="_blank" rel="noopener noreferrer">'+esc(P.src.replace(/^https?:\/\//,''))+'</a></p><p>'+esc(P.srcNote||'')+(P.intake?' · '+esc(P.intake):'')+'</p><p>Last verified: '+esc(P.ver)+'</p>';
+    else h+='<p><a href="'+esc(F.portal)+'" target="_blank" rel="noopener noreferrer">'+esc(F.portal.replace(/^https?:\/\//,''))+'</a></p><p>Official recruitment site of this force. Last verified: not yet.</p>';
+    h+='</div>';
+    h+='<h2 class="eg-h">Check my age</h2><p style="font-size:13.5px;line-height:1.5;color:#334155;margin:0">Type your date of birth and the date the advertisement counts age on. Nothing is saved.</p>'+
+      '<div class="eg-age" role="group" aria-label="Date of birth"><label>Birth day<input id="egBd" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="DD"></label><label>Month<input id="egBm" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="MM"></label><label>Year<input id="egBy" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="YYYY"></label></div>'+
+      '<div class="eg-age" role="group" aria-label="Age counted on"><label>Count on day<input id="egCd" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="DD"></label><label>Month<input id="egCm" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="MM"></label><label>Year<input id="egCy" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="YYYY"></label></div>'+
+      '<button type="button" class="u1-btn pri" data-e="age">Calculate age</button><p class="eg-res" id="egRes" aria-live="polite"></p>';
+    h+='<h2 class="eg-h">Other tools</h2><button type="button" class="u1-btn" data-e="bmi" style="margin-bottom:8px">BMI calculator</button><p style="font-size:13px;line-height:1.5;color:#64748B;margin:0">BMI is not a medical clearance. Recruitment bodies use their own medical standards.</p>';
+    return h}
+  function ageCheck(ov){var C=window.ApzCalc,r=ov.querySelector('#egRes'),g=function(i){return ov.querySelector('#'+i).value};if(!C||!r)return;
+    var a=C.parseParts(g('egBd'),g('egBm'),g('egBy')),b=C.parseParts(g('egCd'),g('egCm'),g('egCy'));
+    if(a.error||b.error){r.className='eg-res eg-err';r.textContent='Enter both dates as day, month and a 4-digit year.';return}
+    var o=C.ageOn(a.date,b.date,C.today());if(o.errors){r.className='eg-res eg-err';r.textContent=o.errors.dob||o.errors.ref;return}
+    r.className='eg-res';r.textContent='Your age on '+C.fmt(b.date)+' is '+o.age.y+' years, '+o.age.m+' months, '+o.age.d+' days. Compare it with the advertised range above; the official advertisement decides.'}
+  function wire(ov){
+    function draw(){var top=ov.scrollTop;ov.querySelector('.bd').innerHTML=body();ov.scrollTop=top}
+    ov.addEventListener('click',function(e){var b=e.target.closest('[data-e]');if(!b||!ov.contains(b))return;var a=b.getAttribute('data-e');
+      if(a==='f'){ST.f=b.getAttribute('data-v');ST.e=entries(ST.f)[0].id;ST.p=0;draw()}
+      else if(a==='entry'&&window.__u19&&window.__u19.pick){window.__u19.pick({title:'Course or entry',ctx:force(ST.f).name,search:'Search courses',groups:[{label:'',items:entries(ST.f).map(function(x){return {id:x.id,name:x.name,sub:isVer(x)?'Verified':'Not verified yet'}})}],value:ST.e}).then(function(v){if(v&&v!==ST.e){ST.e=v;ST.p=0;draw()}})}
+      else if(a==='post'&&window.__u19&&window.__u19.pick){var E=entry(ST.f,ST.e);window.__u19.pick({title:'Post',ctx:E.name,search:'Search posts',groups:[{label:'',items:E.posts.map(function(x,i){return {id:String(i),name:x.n,sub:x.vac?x.vac+' vacancies':''}})}],value:String(ST.p)}).then(function(v){if(v!==null&&+v!==ST.p){ST.p=+v;draw()}})}
+      else if(a==='age')ageCheck(ov);
+      else if(a==='bmi'&&window.__openCalc){window.__openCalc('bmi')}})}
+  window.__apzElig={open:function(){if(typeof window.__apzPagePush!=='function')return;window.__apzPagePush({title:'Eligibility Checker',html:body(),wire:wire})},data:D,state:function(){return {f:ST.f,e:ST.e,p:ST.p}}};
+})();
+</script>
 
 <script>function closeSplash(){}</script>
 <style id="android-perf">html.lite body *,html.lite body *::before,html.lite body *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.lite body .st,html.lite body .fi,html.lite body .o3,html.lite body #auth .bl{filter:none!important}html.lite body *{-webkit-tap-highlight-color:transparent}</style><style id="android-perf3">#options-container [role=button]{outline:none!important;-webkit-tap-highlight-color:transparent}</style><style id="android-perf4">html.lite,html.lite body,html.lite body *{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;-webkit-touch-callout:none}html.lite body{-webkit-user-select:none;user-select:none}html.lite body input,html.lite body textarea{-webkit-user-select:text;user-select:text}</style><script id="android-nohover">
