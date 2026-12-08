@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612080323,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612081637,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -2218,6 +2218,7 @@ html.dark #backBtn{background:rgba(6,20,38,.85);color:#f8fafc;border-color:rgba(
     if(window.__apzPageBack&&window.__apzPageBack()){try{history.pushState({n:1},'')}catch(e){}sync();return}
     if(window.__apzAuthBack&&window.__apzAuthBack()){try{history.pushState({n:1},'')}catch(e){}sync();return}
     if(window.__aiBackHook&&window.__aiBackHook())return;
+    if(window.__m5Back&&window.__m5Back()){sync();return}   /* Update 25: Mock Interview leave confirmation */
     if(window.__q18Back&&window.__q18Back()){try{history.pushState({n:1},'')}catch(e){}sync();return}   /* Update 18: Search Questions / Repeated MCQ Practice page (question preview first) */
     if(window.__drawerBack&&window.__drawerBack()){sync();return}
     if(window.__nbBack&&window.__nbBack()){sync();return}
@@ -3173,18 +3174,19 @@ html.dark #payS .pp{background:#061426;color:#f8fafc}html.dark #payS .pi{backgro
    '#mainLand .cdn{display:flex;gap:10px;align-items:flex-start;background:#FFFBEB;border:1px solid #F3D27A;border-radius:14px;padding:10px 12px;margin:6px 0 10px;font-size:13px;line-height:1.5;color:#5B4300}#mainLand .cdn i{margin-top:3px}';
    document.head.appendChild(st)}
   /* the Roadmap card reads the SAME progress model as the roadmap page (window.__rmProg) */
-  function cdPh(n,ic,eager){var b=(window.__LOCK&&window.__LOCK.base)||'./';if(b.charAt(b.length-1)!=='/')b+='/';return '<span class="cdka"><span class="cdkp"><img src="'+b+'kitimg/pma24/'+n+'.webp" width="1280" height="720" alt="" decoding="async" loading="'+(eager?'eager':'lazy')+'"></span><span class="cdkx" aria-hidden="true"><i class="fa-solid '+ic+'"></i></span></span>'}
-  var CDIMG={'pma.itp':'initial-test-preparation','pma.int':'initial-interview-preparation','issb':'issb-preparation'};
+  function cdPh(n,ic,eager,pad,pos){var b=(window.__LOCK&&window.__LOCK.base)||'./';if(b.charAt(b.length-1)!=='/')b+='/';return '<span class="cdka"><span class="cdkp" style="padding-top:'+pad+'%"><img src="'+b+'kitimg/pma24/'+n+'.webp" width="1280" height="720" alt="" decoding="async" loading="'+(eager?'eager':'lazy')+'" style="object-position:50% '+pos+'%"></span><span class="cdkx" aria-hidden="true"><i class="fa-solid '+ic+'"></i></span></span>'}
+  /* Update 25: compact covers. Roadmap = 50 % of the Update 24 height (28.125 % of the width), modules = 60 % (33.75 %); the photograph is never stretched (object-fit cover, full width), the vertical focus is chosen per photograph so faces / key objects stay visible */
+  var CDIMG={'pma.itp':['initial-test-preparation',33.75,38],'pma.int':['initial-interview-preparation',33.75,25],'issb':['issb-preparation',33.75,30]};
   function rmCard(cid){var r=rmP(cid);if(!r||!r.total)return '';var nm={asf:'ASF Roadmap',tcc:'TCC Roadmap',pma:'PMA Roadmap'}[cid],act=r.done===0?'Start':r.complete?'Review':'Continue',
     tx={pma:'Understand the journey from registration to final selection and academy training.',tcc:'Understand the journey from registration to final selection and training.',asf:'Understand the journey from registration to final selection.'}[cid];
-    var im=cid==='pma';return '<button type="button" class="cdr'+(im?' cdkc':'')+'" data-rmc="'+cid+'">'+(im?cdPh('pma-roadmap','fa-route',true)+'<span class="cdkr">':'<span class="cdic" aria-hidden="true"><i class="fa-solid fa-route"></i></span>')+'<span class="cdt"><b>'+nm+'</b><small>'+tx+'</small><span class="cdpr"><span class="cdbar" aria-hidden="true"><i style="width:'+r.pct+'%"></i></span><em>'+r.done+' of '+r.total+' stages · '+r.pct+'%</em></span></span><span class="cdgo">'+act+' <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span>'+(im?'</span>':'')+'</button>'}
+    var im=cid==='pma';return '<button type="button" class="cdr'+(im?' cdkc':'')+'" data-rmc="'+cid+'">'+(im?cdPh('pma-roadmap','fa-route',true,28.125,25)+'<span class="cdkr">':'<span class="cdic" aria-hidden="true"><i class="fa-solid fa-route"></i></span>')+'<span class="cdt"><b>'+nm+'</b><small>'+tx+'</small><span class="cdpr"><span class="cdbar" aria-hidden="true"><i style="width:'+r.pct+'%"></i></span><em>'+r.done+' of '+r.total+' stages · '+r.pct+'%</em></span></span><span class="cdgo">'+act+' <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span>'+(im?'</span>':'')+'</button>'}
   function modSt(k){if(k==='issb'&&issbWait())return 'Opens in '+issbLeft();return isOpen(k)?'Available':'Locked'}
   function modLab(k,st){if(st==='Locked'||window.__acGuest!==false)return st;var m=(MODS.pma||[]).filter(function(x){return x.k===k})[0];return m&&enState(m.id)==='open'?'Enrolled':st}   /* the module status refresher (lock/ISSB timer) keeps the enrollment label */
   function modCard(k,no,ic,title,sub,mid){var st=modSt(k),lk=st==='Locked',es=mid&&window.__acGuest===false?enState(mid):'',ft='';
     /* Update 17: every module shows its OWN enrollment state (Buy (Free) / Adding… / Enrolled / not available); the card itself still opens the module page */
     if(es==='open'){st=lk?st:'Enrolled';if(!lk){/* Update 20: an enrolled module has its own action row: Open Module, or Resume Test + Explore Module when this module holds a genuine unfinished session (explore never touches the saved session) */var un=mid==='pma.itp'?actAll().filter(function(a){return a.cid==='pma'})[0]:null;
       ft=un?'<div class="cdmf cdmf2"><span class="cdun">Unfinished: '+dsE(un.topic)+(un.total?' \u00b7 '+un.done+' of '+un.total+' answered':'')+'</span><button type="button" class="cdbuy" data-resm="'+mid+'" aria-label="Resume test: '+dsE(un.topic)+'">Resume Test</button><button type="button" class="cdbuy cdout" data-go="'+k+'" aria-label="Explore module: '+title+'">Explore Module</button></div>':'<div class="cdmf"><span>Enrolled</span><button type="button" class="cdbuy" data-go="'+k+'" aria-label="Open module: '+title+'">Open Module</button></div>'}}else if(es==='free'||es==='add')ft='<div class="cdmf"><span>Not enrolled</span><button type="button" class="cdbuy" data-enr="'+mid+'" data-enf="pmahome" aria-label="'+(es==='free'?'Buy (Free)':'Add Module')+': '+title+'">'+(es==='free'?'Buy (Free)':'Add Module')+'</button></div>';else if(es==='busy')ft='<div class="cdmf"><span>Not enrolled</span><button type="button" class="cdbuy" disabled aria-busy="true">Adding…</button></div>';else if(es==='na')ft='<div class="cdmf"><span>Enrollment is not available right now</span></div>';
-    var im=CDIMG[mid];return '<div class="cdmw'+(ft?' hasf':'')+'"><button type="button" class="cdmc'+(im?' cdkc':'')+(lk?' locked':'')+'" data-go="'+k+'">'+(im?cdPh(im,lk?'fa-lock':ic,false)+'<span class="cdkr">':'<span class="cdno" aria-hidden="true">'+no+'</span><span class="cdic" aria-hidden="true"><i class="fa-solid '+(lk?'fa-lock':ic)+'"></i></span>')+'<span class="cdt"><b>'+title+'</b><small>'+sub+'</small><span class="cdst">'+st+'</span></span><i class="fa-solid fa-chevron-right cdch" aria-hidden="true"></i>'+(im?'</span>':'')+'</button>'+ft+'</div>'}
+    var im=CDIMG[mid];return '<div class="cdmw'+(ft?' hasf':'')+'"><button type="button" class="cdmc'+(im?' cdkc':'')+(lk?' locked':'')+'" data-go="'+k+'">'+(im?cdPh(im[0],lk?'fa-lock':ic,false,im[1],im[2])+'<span class="cdkr">':'<span class="cdno" aria-hidden="true">'+no+'</span><span class="cdic" aria-hidden="true"><i class="fa-solid '+(lk?'fa-lock':ic)+'"></i></span>')+'<span class="cdt"><b>'+title+'</b><small>'+sub+'</small><span class="cdst">'+st+'</span></span><i class="fa-solid fa-chevron-right cdch" aria-hidden="true"></i>'+(im?'</span>':'')+'</button>'+ft+'</div>'}
   function modList(){var ms=window.__acGuest===false?mySum('pma'):null;return (ms&&ms.n>0?'<p class="cdcnt">'+(ms.all?'All '+ms.t+' modules enrolled':ms.n+' of '+ms.t+' modules enrolled')+'</p>':'')+(MODS.pma||[]).map(function(m,i){return modCard(m.k,'0'+(i+1),m.ic,m.n,m.d,m.id)}).join('')}
   function pmaHome(){cdCss();document.querySelectorAll('body>.tc-fab').forEach(function(x){x.remove()});
     var pr=window.__apzPromoOn&&window.__apzPromoOn();
@@ -7007,6 +7009,89 @@ html.dark #intP{--KC:#111c33;--KB:#334155;--KS:#020617}html.dark #intP .ics b{co
 #intP .fmn{background:#fff8e1;border:1.5px solid #ffc107;border-radius:14px;padding:10px 12px;font-size:12.5px;color:#7c2d12;font-weight:600}
 #intP .xp-empty{background:#ffffff;border:1.5px solid var(--apz-border,#D4DBE4);box-shadow:0 4px 0 #e2e8f0;border-radius:18px;padding:18px;text-align:center}#intP .xp-empty b{display:block;font-size:15px}#intP .xp-empty p{font-size:12.5px;color:#64748b;margin:6px 0 0}
 </style>
+<style id="m5Css">
+html.m5on body>header,html.m5on #landBack,html.m5on #backBtn,html.m5on .lback{display:none!important}
+html.m5on #intP,html.m5on #mainLand{padding-bottom:0!important}
+html.m5on main{padding-top:calc(12px + var(--sat,env(safe-area-inset-top,0px)))!important;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+#intP .m5{--m5n:#061426;--m5g:#FFC107;max-width:560px;margin:0 auto;padding:0 2px 8px;color:#061426;font-family:inherit}
+#intP .m5 *{box-sizing:border-box}
+#intP .m5h{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+#intP .m5b{flex:0 0 auto;width:48px;height:48px;border-radius:14px;border:1px solid var(--apz-border,#D4DBE4);background:#fff;color:#061426;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font:inherit}
+#intP .m5t{flex:1;min-width:0}
+#intP .m5t h1{margin:0;font-size:26px;line-height:1.15;font-weight:800;color:#061426}
+#intP .m5t small{display:block;margin-top:2px;font-size:13px;color:#64748B;font-weight:600}
+#intP .m5p{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 10px}
+#intP .m5k{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:#7A5A00}
+#intP .m5p b#m5n{display:block;font-size:20px;font-weight:800;margin-top:2px}
+#intP .m5c{display:flex;align-items:center;gap:6px;color:#061426;border:1px solid var(--apz-border,#D4DBE4);border-radius:12px;padding:8px 12px;background:#fff}
+#intP .m5c b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#intP .m5c b.w{color:#B42318}
+#intP .m5sg{display:flex;gap:5px;margin:0 0 16px}
+#intP .m5sg i{flex:1;height:6px;border-radius:6px;background:#E2E8F0}
+#intP .m5sg i.d,#intP .m5sg i.c{background:#FFC107}
+#intP .m5sg i.c{box-shadow:inset 0 0 0 1.5px #061426}
+#intP .m5q{background:#061426;color:#fff;border-radius:16px;padding:18px 18px 20px;margin:0 0 18px}
+#intP .m5qh{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+#intP .m5ci{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,193,7,.35);color:#FFC107;display:flex;align-items:center;justify-content:center;font-size:16px}
+#intP .m5ct{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:#FFC107}
+#intP .m5q h2{margin:0;font-size:clamp(22px,6.4vw,26px);line-height:1.28;font-weight:800;color:#fff;overflow-wrap:anywhere}
+#intP .m5q p{margin:10px 0 0;font-size:14px;color:#CBD5E1}
+#intP .m5mc{display:flex;flex-direction:column;align-items:center;text-align:center;margin:4px 0 12px}
+#intP .m5mb{border:0;background:none;padding:0;cursor:pointer;margin-bottom:10px;border-radius:50%}
+#intP .m5rg{display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;border:2px solid var(--apz-border,#D4DBE4)}
+#intP .m5mi{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#061426;color:#FFC107}
+#intP .m5mc b{font-size:17px;font-weight:800}
+#intP .m5mc small{margin-top:4px;font-size:13.5px;color:#64748B}
+#intP .m5w{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border-radius:14px;border:1.5px solid #061426;background:#fff;color:#061426;font:800 15px/1 inherit;cursor:pointer;margin:0 0 12px}
+#intP .m5ta{display:block;width:100%;min-height:104px;border:1px solid var(--apz-border,#D4DBE4);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;color:#061426;background:#fff;resize:vertical;margin:0 0 12px}
+#intP .m5ta[hidden],#intP .m5tt[hidden]{display:none}
+#intP .m5ta:focus{outline:0;border-color:#061426;box-shadow:0 0 0 3px #FFC107}
+#intP .m5tp{border:1px solid #F3D27A;background:#FFFBEB;border-radius:14px;margin:0 0 16px;overflow:hidden}
+#intP .m5tb{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:0;background:none;color:#061426;font:inherit;text-align:left;cursor:pointer}
+#intP .m5tb b{flex:1;font-size:15px;font-weight:800}
+#intP .m5ti{display:flex;color:#7A5A00}
+#intP .m5cv{display:flex;color:#475569;transition:transform .18s}
+#intP .m5tp.open .m5cv{transform:rotate(180deg)}
+#intP .m5tt{padding:0 14px 14px}
+#intP .m5tt p{margin:0;font-size:14.5px;line-height:1.55;color:#334155}
+#intP .m5rt{border-top:1px solid var(--apz-border,#D4DBE4);padding-top:16px;margin:0 0 16px}
+#intP .m5rt h3{margin:0;font-size:18px;font-weight:800}
+#intP .m5rt p{margin:4px 0 12px;font-size:13.5px;color:#64748B}
+#intP .m5rt p.m5hn{margin:10px 0 0;color:#B42318;font-weight:700;min-height:0}
+#intP .m5rr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#intP .m5rr button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;border-radius:14px;border:1px solid var(--apz-border,#D4DBE4);background:#fff;color:#061426;font:inherit;cursor:pointer;padding:10px 6px}
+#intP .m5rr button b{font-size:15px;font-weight:800}
+#intP .m5rr button[aria-checked="true"]{background:#061426;color:#FFC107;border-color:#061426}
+#intP .m5rr.need button{border-color:#B42318}
+#intP .m5ac{display:flex;gap:10px;margin:0 0 6px}
+#intP .m5o,#intP .m5n{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font:800 15px/1 inherit;cursor:pointer;padding:0 14px}
+#intP .m5o{flex:1;border:1.5px solid #061426;background:#fff;color:#061426}
+#intP .m5n{flex:2;border:1.5px solid #061426;background:#061426;color:#FFC107}
+#intP .m5n.dim{background:#E2E8F0;border-color:#E2E8F0;color:#475569}
+#intP .m5 button:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
+#intP .m5rs{background:#061426;color:#fff;border-radius:16px;text-align:center;padding:22px 16px;margin:0 0 14px}
+#intP .m5rs b{display:block;font-size:24px;font-weight:800;margin-top:8px}
+#intP .m5rs p{margin:6px 0 0;font-size:14.5px;color:#E2E8F0}
+#intP .m5rs small{display:block;margin-top:10px;font-size:12.5px;color:#CBD5E1}
+#intP .m5cn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+#intP .m5cn div{border:1px solid var(--apz-border,#D4DBE4);border-radius:14px;text-align:center;padding:12px 4px;background:#fff}
+#intP .m5cn b{display:block;font-size:22px;font-weight:800}
+#intP .m5cn span{font-size:12.5px;color:#475569;font-weight:700}
+#intP .m5s{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px;font-size:17px;font-weight:800}
+#intP .m5s em{font-style:normal;font-size:13px;color:#475569}
+#intP .m5ls{display:flex;flex-direction:column;gap:8px}
+#intP .m5li{border:1px solid var(--apz-border,#D4DBE4);border-radius:14px;padding:12px 14px;background:#fff;font-size:14.5px;line-height:1.45}
+#intP .m5li b{display:block;font-size:14.5px}
+#intP .m5li p{margin:6px 0 0;color:#475569;font-size:13.5px}
+#intP .m5tg{float:right;margin-left:10px;font-size:12px;font-weight:800;color:#061426;background:#F1F5F9;border-radius:999px;padding:2px 10px}
+.m5lv{position:fixed;inset:0;z-index:2147483300;background:rgba(6,20,38,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+.m5lv>div{width:100%;max-width:360px;background:#fff;border-radius:18px;padding:22px 20px;color:#061426;font-family:inherit}
+.m5lv h3{margin:0 0 8px;font-size:20px;font-weight:800}.m5lv p{margin:0 0 18px;font-size:14.5px;line-height:1.5;color:#475569}
+.m5lv .bt{display:flex;flex-direction:column;gap:10px}
+.m5lv .m5n,.m5lv .m5o{flex:none;width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:14px;font:800 15px/1 inherit;cursor:pointer}
+.m5lv .m5n{background:#061426;color:#FFC107;border:1.5px solid #061426}.m5lv .m5o{background:#fff;color:#061426;border:1.5px solid #061426}
+@media(prefers-reduced-motion:reduce){#intP .m5cv{transition:none}}
+</style>
 <script>
 (function(){var BOOTED=0;
 window.__intRender=function(el){if(el)el.innerHTML='<div style="padding:40px 16px;text-align:center;color:#64748b;font-weight:700">Loading…</div>';window.__lzGet('int','515a893163c9').then(function(D){if(!BOOTED){BOOTED=1;BOOT(D)}if(window.__intRender!==STUB___intRender)return window.__intRender.apply(null,ARGS)}).catch(function(){if(el)el.innerHTML='<div style="padding:40px 16px;text-align:center;color:#b91c1c;font-weight:700">Could not load. Check your internet and try again.</div>'});var ARGS=arguments};var STUB___intRender=window.__intRender;setTimeout(function(){var n=0,t=setInterval(function(){n++;var ok=window.__acAdmin||document.documentElement.classList.contains('acok');if(ok&&window.__lzGet){clearInterval(t);window.__lzGet('int','515a893163c9').catch(function(){})}if(n>20)clearInterval(t)},1500)},3000);
@@ -7170,37 +7255,57 @@ function BOOT(D0){var D=D0,IM='';
       else if(c==='ا'&&i>0&&w[i-1]==='ا')r='';
       o+=r}return o})}
   var REC=null;function mkRec(){try{var S=window.SpeechRecognition||window.webkitSpeechRecognition;if(REC){REC.stop();REC=null;return}REC=new S();REC.lang='en-US';REC.interimResults=true;REC.continuous=true;var base=((host.querySelector('#mkTx')||{}).value||'');
-    REC.onresult=function(ev){var t='';for(var k=0;k<ev.results.length;k++)t+=ev.results[k][0].transcript;var ta=host.querySelector('#mkTx');if(ta){ta.value=(base?base+' ':'')+romUr(t);mk.tx=mk.tx||{};mk.tx[mk.i]=ta.value}};REC.onend=function(){REC=null};REC.onerror=function(){REC=null};REC.start()}catch(e){REC=null}}
+    REC.onresult=function(ev){var t='';for(var k=0;k<ev.results.length;k++)t+=ev.results[k][0].transcript;var ta=host.querySelector('#mkTx');if(ta){ta.value=(base?base+' ':'')+romUr(t);mk.tx=mk.tx||{};mk.tx[mk.i]=ta.value}};REC.onstart=function(){mkSt('Listening…')};REC.onend=function(){REC=null;mkSt()};REC.onerror=function(){REC=null;mkSt()};REC.start()}catch(e){REC=null}}
+  function mkSt(t){var e=host&&host.querySelector('#m5st');if(e)e.textContent=t||'Speak as you would in a real interview.'}
   function newMock(){var pool=ALLQ.slice(),pick=[];var intro=pool.filter(function(x){return /introduce yourself|tell me about yourself/i.test(x.q)})[0];if(intro){pick.push(intro);pool.splice(pool.indexOf(intro),1)}
-    while(pick.length<10&&pool.length){var i=Math.floor(Math.random()*pool.length);pick.push(pool.splice(i,1)[0])}mk={qs:pick,i:0,res:[],left:45,hint:false}}
-  var RT=[['😟','Weak',20],['🙂','OK',60],['😎','Strong',100]];
+    while(pick.length<10&&pool.length){var i=Math.floor(Math.random()*pool.length);pick.push(pool.splice(i,1)[0])}mk={qs:pick,i:0,res:[],left:45,end:0,hint:false}}
+  var RT=[['','Weak',20],['','Fair',60],['','Strong',100]];   /* stored values 0/1/2 are unchanged (index 1 was "OK" before Update 25) */
   function mconf(){var r=mk.res.filter(function(x){return x!=='s'});if(!r.length)return 0;return Math.round(r.reduce(function(a,x){return a+RT[x][2]},0)/r.length)}
-  function mock(){if(!mk)newMock();var c=card('mock');
-    var so=mk.res.map(function(x,j){var w=mk.tx&&mk.tx[j];return '<div class="mso">'+(x==='s'?'↷':RT[x][0])+' <span>'+esc(mk.qs[j].q)+(w?'<small style="display:block;color:#64748b;font-size:12px;margin-top:3px">✍️ '+esc(w)+'</small>':'')+'</span></div>'}).join('');
-    if(mk.i>=mk.qs.length){var cf=mconf(),N=mk.qs.length,cnt=[0,0,0,0];mk.res.forEach(function(x){cnt[x==='s'?3:x]++});var L=263.9,col=cf>=75?'#4ade80':cf>=50?'#ffc107':'#f87171',
-      wk=mk.res.map(function(x,j){return x==='s'||x===0?mk.qs[j].q:null}).filter(Boolean),gr=cf>=75?['🏆','Excellent!','You are ready. Keep practising daily.']:cf>=50?['🎖️','Good job!','Practise your weak questions in Model Answers.']:['💪','Keep going!','Read the answer tips in the Question Bank, then try again.'];
-      var h='<button type="button" class="bk" data-ib="1">← Back</button><div class="mkx mkz"><div class="mkh"><small>MOCK INTERVIEW · RESULT</small><span>'+N+' questions</span></div>'+
-        '<div class="mzr"><svg width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(L*cf/100).toFixed(1)+' '+L+'" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">'+cf+'%</text><text x="50" y="66" text-anchor="middle" font-size="7.5" font-weight="800" fill="#a8a29e" letter-spacing="1">CONFIDENCE</text></svg><div class="mzb">'+gr[0]+'</div></div>'+
-        '<div class="mzt">'+gr[1]+'</div><div class="mzs">'+gr[2]+'</div>'+
-        '<div class="mzg"><div><b style="color:#4ade80">'+cnt[2]+'</b><span>😎 Strong</span></div><div><b style="color:#ffc107">'+cnt[1]+'</b><span>🙂 OK</span></div><div><b style="color:#f87171">'+cnt[0]+'</b><span>😟 Weak</span></div><div><b style="color:#a8a29e">'+cnt[3]+'</b><span>↷ Skipped</span></div></div>'+
-        '<div class="mkn"><button type="button" class="sk" data-iv="qb">❓ Question Bank</button><button type="button" class="nx" data-mn="1">🔁 New mock interview</button></div></div>';
-      if(wk.length)h+='<div class="mzx"><div class="mzh">📌 PRACTISE THESE AGAIN <span>'+wk.length+'</span></div>'+wk.map(function(q){return '<div class="mzq">'+esc(q)+'</div>'}).join('')+'</div>';
-      h+='<div class="mzx"><div class="mzh">YOUR ANSWERS</div>'+mk.res.map(function(x,j){var w=mk.tx&&mk.tx[j],c2=x==='s'?['↷','#a8a29e','Skipped']:x===2?['😎','#16a34a','Strong']:x===1?['🙂','#7a5a00','OK']:['😟','#dc2626','Weak'];return '<div class="mza"><span class="e">'+c2[0]+'</span><div><b>'+(j+1)+'. '+esc(mk.qs[j].q)+'</b>'+(w?'<p>✍️ '+esc(w)+'</p>':'')+'</div><em style="color:'+c2[1]+'">'+c2[2]+'</em></div>'}).join('')+'</div>';
+  function svg(p,s){return '<svg viewBox="0 0 24 24" width="'+(s||22)+'" height="'+(s||22)+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+p+'</svg>'}
+  var MP={mic:'<path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M8.5 21h7"/>',kb:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10.5 10h.01M14.5 10h.01M17.5 10h.01M7.5 14h9"/>',bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',chev:'<path d="m6 9 6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',down:'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',eq:'<path d="M5 9h14M5 15h14"/>',up:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',skip:'<path d="M5 5l9 7-9 7z"/><path d="M19 5v14"/>',arr:'<path d="M5 12h14M13 6l6 6-6 6"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',redo:'<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>'};
+  var RI=['down','eq','up'],CF={'About you':'fa-user','Family':'fa-people-roof','Education':'fa-graduation-cap','Army':'fa-shield-halved','Army & PMA':'fa-shield-halved','Pakistan & GK':'fa-flag','Current affairs':'fa-newspaper','Islamiat':'fa-mosque','Hobbies & sports':'fa-futbol','Situation & reasoning':'fa-brain','TCC & Engineering':'fa-gear','Physics & Maths basics':'fa-calculator','Other':'fa-comments'};
+  function f2(s){s=Math.max(0,s|0);return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+  function mctx(){return IM==='tcc'?'TCC · Interview':'PMA Long Course · Initial Interview'}
+  function mhead(t,sub){return '<div class="m5h"><button type="button" class="m5b" data-ib="1" aria-label="Back">'+svg(MP.back)+'</button><div class="m5t"><h1>'+t+'</h1><small>'+esc(sub)+'</small></div><button type="button" class="m5b" data-ib="1" aria-label="Close Mock Interview">'+svg(MP.x)+'</button></div>'}
+  /* deadline based countdown: the clock keeps the true time after the app was in the background (set once per question) */
+  function mkLeft(){return mk.end?Math.max(0,Math.ceil((mk.end-Date.now())/1000)):mk.left}
+  function mkStart(){mk.end=Date.now()+45000;mk.left=45;mk.exp=0}
+  function mock(){if(!mk)newMock();if(!mk.end&&mk.i<mk.qs.length)mkStart();
+    if(mk.i>=mk.qs.length){var cf=mconf(),N=mk.qs.length,cnt=[0,0,0,0];mk.res.forEach(function(x){cnt[x==='s'?3:x]++});var L=263.9,
+      wk=mk.res.map(function(x,j){return x==='s'||x===0?mk.qs[j].q:null}).filter(Boolean),gr=cf>=75?['Excellent','You are ready. Keep practising daily.']:cf>=50?['Good job','Practise your weak questions in Model Answers.']:['Keep going','Read the answer tips in the Question Bank, then try again.'];
+      var h='<div class="m5" id="m5r">'+mhead('Mock Interview',mctx()+' · Result').replace('data-ib="1" aria-label="Close Mock Interview"','data-ib="1" aria-label="Close Mock Interview"')+
+        '<div class="m5rs"><svg width="132" height="132" viewBox="0 0 100 100" role="img" aria-label="Confidence '+cf+' percent"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="#FFC107" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(L*cf/100).toFixed(1)+' '+L+'" transform="rotate(-90 50 50)"/><text x="50" y="53" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">'+cf+'%</text><text x="50" y="67" text-anchor="middle" font-size="7" font-weight="700" fill="#CBD5E1" letter-spacing=".8">CONFIDENCE</text></svg>'+
+        '<b>'+gr[0]+'</b><p>'+gr[1]+'</p><small>Your own self-assessment of '+N+' questions, not an official interview result.</small></div>'+
+        '<div class="m5cn"><div><b>'+cnt[2]+'</b><span>Strong</span></div><div><b>'+cnt[1]+'</b><span>Fair</span></div><div><b>'+cnt[0]+'</b><span>Weak</span></div><div><b>'+cnt[3]+'</b><span>Skipped</span></div></div>'+
+        '<div class="m5ac"><button type="button" class="m5o" data-iv="qb">Question Bank</button><button type="button" class="m5n" data-mn="1">New mock interview '+svg(MP.arr,18)+'</button></div>';
+      if(wk.length)h+='<h2 class="m5s">Practise these again <em>'+wk.length+'</em></h2><div class="m5ls">'+wk.map(function(q){return '<div class="m5li">'+esc(q)+'</div>'}).join('')+'</div>';
+      h+='<h2 class="m5s">Your answers</h2><div class="m5ls">'+mk.res.map(function(x,j){var w=mk.tx&&mk.tx[j],c2=x==='s'?'Skipped':RT[x][1];return '<div class="m5li"><span class="m5tg">'+c2+'</span><b>'+(j+1)+'. '+esc(mk.qs[j].q)+'</b>'+(w?'<p>'+esc(w)+'</p>':'')+'</div>'}).join('')+'</div></div>';
       return h}
-    var x=mk.qs[mk.i],h=D.answers[x.q],r=mk.r,L=226.2,T=45,pc=Math.max(0,Math.min(1,mk.left/T));
-    return '<button type="button" class="bk" data-ib="1">← Back</button><div class="mkx"><div class="mkh"><small>MOCK INTERVIEW · ROOM 1</small><span>Q '+(mk.i+1)+' / '+mk.qs.length+'</span></div>'+
-      '<div class="mkd">'+mk.qs.map(function(_,k){return '<i class="'+(k<mk.i?'d':k===mk.i?'c':'')+'"></i>'}).join('')+'</div>'+
-      '<div class="mko"><div class="av">🎖️</div><div class="ot"><b>Interviewing Officer</b><small>● Listening…'+(mk.res.length?' · '+mconf()+'% confidence':'')+'</small></div>'+
-      '<svg class="rg" width="70" height="70" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="8"/><circle id="ivRg" cx="43" cy="43" r="36" fill="none" stroke="'+(mk.left<=10?'#f87171':'#ffc107')+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(L*pc).toFixed(1)+' '+L+'" transform="rotate(-90 43 43)"/><text id="ivTm" x="43" y="50" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">'+fmt(mk.left)+'</text></svg></div>'+
-      '<div class="mkb"><small>'+(CI[x.c]||'💬')+' '+esc(x.c).toUpperCase()+'</small><b>'+esc(x.q)+'</b></div>'+
-      '<button type="button" class="mkv'+(mk.vo?' on':'')+'" data-mkv="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffc107" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M8.5 21h7"/></svg><span>'+(mk.vo?'Speak now: tap 🎤 on your keyboard':'Answer out loud now… tap to write')+'</span><i></i><i></i><i></i><i></i><i></i></button>'+(mk.vo?'<textarea id="mkTx" class="mka" rows="4" placeholder="Tap 🎤 on your keyboard and speak. Your words appear here (Urdu becomes Roman Urdu).">'+esc((mk.tx&&mk.tx[mk.i])||'')+'</textarea>':'')+
-      (h?(mk.hint?'<div class="mkt">💡 <b>Answer tip</b> · '+esc(h)+'</div>':'<button type="button" class="mkt mkth" data-mh="1">💡 <b>Show answer tip</b></button>'):'')+
-      '<div class="mkl">HOW WELL DID YOU ANSWER?</div><div class="mkr">'+RT.map(function(t,k){return '<button type="button" data-mr="'+k+'" class="'+(r===k?'on':'')+'">'+t[0]+'<b>'+t[1]+'</b></button>'}).join('')+'</div>'+
-      '<div class="mkn"><button type="button" class="sk" data-ma="s">↷ Skip</button><button type="button" class="nx'+(r==null?' dim':'')+'" data-ma="d">Next question →</button></div></div>'+
-      (so?'<div class="mbx"><div class="mh">YOUR ANSWERS SO FAR</div>'+so+'</div>':'')}
-  function tick(){clearInterval(tmr);tmr=null;if(view==='mock'&&mk&&mk.i<mk.qs.length){tmr=setInterval(function(){if(!host||view!=='mock'){clearInterval(tmr);return}mk.left--;var e=host.querySelector('#ivTm');if(e){e.textContent=fmt(mk.left);e.classList.toggle('w',mk.left<=10)}var rg=host.querySelector('#ivRg');if(rg){rg.setAttribute('stroke-dasharray',(226.2*Math.max(0,mk.left)/45).toFixed(1)+' 226.2');if(mk.left<=10)rg.setAttribute('stroke','#f87171')}if(mk.left<=0){clearInterval(tmr)}},1000)}
+    var x=mk.qs[mk.i],h=D.answers[x.q],r=mk.r,N=mk.qs.length,left=mkLeft(),cat=String(x.c||'Other'),segs=mk.qs.map(function(_,k){return '<i class="'+(k<mk.i?'d':k===mk.i?'c':'')+'"></i>'}).join('');
+    return '<div class="m5" id="m5">'+mhead('Mock Interview',mctx())+
+      '<div class="m5p"><div><span class="m5k">YOUR PROGRESS</span><b id="m5n">Question '+(mk.i+1)+' of '+N+'</b></div><div class="m5c">'+svg(MP.clock,18)+'<b id="ivTm" role="timer" aria-label="Time left" class="'+(left<=10?'w':'')+'">'+f2(left)+'</b></div></div>'+
+      '<div class="m5sg" role="progressbar" aria-valuemin="1" aria-valuemax="'+N+'" aria-valuenow="'+(mk.i+1)+'" aria-label="Question '+(mk.i+1)+' of '+N+'">'+segs+'</div>'+
+      '<div class="m5q" id="m5q"><div class="m5qh"><span class="m5ci"><i class="fa-solid '+(CF[cat]||'fa-comments')+'" aria-hidden="true"></i></span><span class="m5ct">'+esc(cat).toUpperCase()+'</span></div><h2>'+esc(x.q)+'</h2><p>Answer naturally and confidently.</p></div>'+
+      '<div class="m5mc"><button type="button" class="m5mb" data-mkv="1" aria-label="Answer aloud: opens the answer box"><span class="m5rg"><span class="m5mi">'+svg(MP.mic,26)+'</span></span></button><b>Practise your answer aloud</b><small id="m5st" role="status">Speak as you would in a real interview.</small></div>'+
+      '<button type="button" class="m5w" data-mkw="1" aria-expanded="'+(mk.vo?'true':'false')+'" aria-controls="mkTx">'+svg(MP.kb,20)+'<span>'+(mk.vo?'Hide written answer':'Write answer instead')+'</span></button>'+
+      '<textarea id="mkTx" class="m5ta" rows="4" aria-label="Your written answer (optional)" placeholder="Type your answer here. You can also use the microphone on your keyboard."'+(mk.vo?'':' hidden')+'>'+esc((mk.tx&&mk.tx[mk.i])||'')+'</textarea>'+
+      (h?'<div class="m5tp'+(mk.hint?' open':'')+'"><button type="button" class="m5tb" data-mh="1" aria-expanded="'+(mk.hint?'true':'false')+'" aria-controls="m5tt"><span class="m5ti">'+svg(MP.bulb,18)+'</span><b>'+(mk.hint?'Hide answer tip':'Show answer tip')+'</b><span class="m5cv">'+svg(MP.chev,20)+'</span></button><div id="m5tt" class="m5tt"'+(mk.hint?'':' hidden')+'><p>'+esc(h)+'</p></div></div>':'')+
+      '<div class="m5rt"><h3 id="m5rh">How well did you answer?</h3><p>Select your confidence level.</p><div class="m5rr" role="radiogroup" aria-labelledby="m5rh">'+RT.map(function(t,k){return '<button type="button" role="radio" data-mr="'+k+'" aria-checked="'+(r===k?'true':'false')+'">'+svg(MP[RI[k]],24)+'<b>'+t[1]+'</b></button>'}).join('')+'</div><p class="m5hn" id="m5hn" role="status"></p></div>'+
+      '<div class="m5ac"><button type="button" class="m5o" data-ma="s">'+svg(MP.skip,18)+'Skip</button><button type="button" class="m5n'+(r==null?' dim':'')+'" data-ma="d" aria-disabled="'+(r==null?'true':'false')+'">'+((mk.i+1>=N)?'Finish interview':'Next Question')+svg(MP.arr,18)+'</button></div></div>'}
+  function mset(sel,fn){var e=host&&host.querySelector(sel);if(e)fn(e);return e}
+  var mkTm2=0,m5nb=0;function mkSync(){var H=document.documentElement,on=!!(host&&view==='mock'&&mk&&mk.i<mk.qs.length&&document.getElementById('m5')&&host.offsetParent!==null);if(on){H.classList.add('m5on');if(!H.classList.contains('nbhide')){H.classList.add('nbhide');m5nb=1}}else{H.classList.remove('m5on');if(m5nb){m5nb=0;H.classList.remove('nbhide')}}}
+  document.addEventListener('visibilitychange',function(){if(document.hidden||!host||view!=='mock'||!mk||mk.i>=mk.qs.length)return;var l=mkLeft();mk.left=l;var e=host.querySelector('#ivTm');if(e){e.textContent=f2(l);e.classList.toggle('w',l<=10)}if(l<=0&&!mk.exp){mk.exp=1;clearInterval(tmr)}else tick()});
+  window.addEventListener('popstate',function(){clearTimeout(mkTm2);mkSync();mkTm2=setTimeout(mkSync,160);setTimeout(mkSync,500)});
+  /* leaving an unfinished mock interview that holds answers: the established confirmation dialog (nothing is stored for later, so say so) */
+  function mkLeave(fn,keep){var o=document.createElement('div');o.id='m5lv';o.className='m5lv';o.innerHTML='<div role="alertdialog" aria-modal="true" aria-labelledby="m5lt" aria-describedby="m5ld"><h3 id="m5lt">Leave Mock Interview?</h3><p id="m5ld">This practice session is not saved. Your answers so far will be lost if you leave.</p><div class="bt"><button type="button" class="m5n" data-l="stay">Keep Practising</button><button type="button" class="m5o" data-l="leave">Leave</button></div></div>';
+    o.addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b&&e.target!==o)return;var a=b?b.getAttribute('data-l'):'stay';o.remove();if(a==='leave'){mk.leaving=1;fn()}else keep()});document.body.appendChild(o);var f=o.querySelector('[data-l="stay"]');if(f)f.focus()}
+  /* hardware Back, the on-screen Back arrow and Close all arrive here (performBack -> __m5Back): with answers on the screen the first Back asks, a second Back keeps practising */
+  window.__m5Back=function(){var d=document.getElementById('m5lv');if(d){d.remove();try{history.pushState({n:1,iv:1},'')}catch(e){}return true}
+    if(!mk||mk.leaving||view!=='mock'||mk.i>=mk.qs.length||!host||!document.getElementById('m5')||host.offsetParent===null)return false;var tx=mk.tx&&mk.tx[mk.i],ta=host.querySelector('#mkTx');if(!mk.res.length&&!tx&&!(ta&&ta.value))return false;
+    try{history.pushState({n:1,iv:1},'')}catch(e){}mkLeave(function(){mk.leaving=1;history.back()},function(){});return true};
+  function tick(){clearInterval(tmr);tmr=null;if(view==='mock'&&mk&&mk.i<mk.qs.length){tmr=setInterval(function(){if(!host||view!=='mock'||!mk||mk.i>=mk.qs.length){clearInterval(tmr);return}if(document.hidden)return;var l=mkLeft();if(l!==mk.left){mk.left=l;var e=host.querySelector('#ivTm');if(e){e.textContent=f2(l);e.classList.toggle('w',l<=10)}}if(l<=0&&!mk.exp){mk.exp=1;clearInterval(tmr)}},1000)}
     if(view==='es'&&sub&&sub.i!=null&&sub.run){tmr=setInterval(function(){if(!host||view!=='es'||!sub||!sub.run){clearInterval(tmr);return}var p0=300-sub.left<30?0:300-sub.left<270?1:2;sub.left--;var p1=300-sub.left<30?0:300-sub.left<270?1:2;if(sub.left<=0){sub.run=0;clearInterval(tmr);draw(true);return}if(p0!==p1){draw(true);return}var e=host.querySelector('#ivTm');if(e){e.textContent=fmt(sub.left);e.classList.toggle('w',sub.left<60)}var br=host.querySelector('#esBar');if(br)br.style.width=((300-sub.left)/3).toFixed(1)+'%'},1000)}}
-  function draw(keep){if(!host)return;var y=window.scrollY;var lb=host.previousElementSibling;if(lb&&lb.classList&&lb.classList.contains('lback'))lb.style.display=view==='hub'?'':'none';host.innerHTML='<div id="intP">'+(view==='hub'?hub():view==='qb'?qb():view==='ans'?ans():view==='xp'?xp():view==='es'?es():view==='tips'?tips():view==='form'?ivForm():view==='guide'?guide():mock())+'</div>';if(!keep)window.scrollTo(0,0);else window.scrollTo(0,y);tick()}
+  function draw(keep){if(!host)return;var y=window.scrollY;var lb=host.previousElementSibling;if(lb&&lb.classList&&lb.classList.contains('lback'))lb.style.display=view==='hub'?'':'none';host.innerHTML='<div id="intP">'+(view==='hub'?hub():view==='qb'?qb():view==='ans'?ans():view==='xp'?xp():view==='es'?es():view==='tips'?tips():view==='form'?ivForm():view==='guide'?guide():mock())+'</div>';if(!keep)window.scrollTo(0,0);else window.scrollTo(0,y);tick();mkSync()}
   var atm=null;function atick(){clearInterval(atm);if(view!=='ans'||AV)return;AT=30;atm=setInterval(function(){if(view!=='ans'||AV||!host){clearInterval(atm);return}AT=Math.max(0,AT-1);var el=host.querySelector('#ivAt');if(el){el.textContent=fmt(AT);el.classList.toggle('w',AT<=5)}if(AT<=0)clearInterval(atm)},1000)}
   function go(v){DIRECT=0;view=v;sub=null;QC=null;XF=0;AV=0;AT=null;if(v==='ans')setTimeout(atick,0);if(v==='mock')mk=null;draw();try{history.pushState({n:1,iv:1},'')}catch(e){}}
   window.__intRender=function(el){setMode(window.__intMode||'');ld();host=el;view='hub';sub=null;draw();/* Update 20: Practice opens an interview section directly (mock, qb, xp, es, tips, form). The hub is NOT a hidden page underneath: Back (arrow or hardware) leaves to the page it came from (Practice) */DIRECT=0;var nx0=window.__intNext;window.__intNext='';if(nx0&&['mock','qb','xp','es','tips','form'].indexOf(nx0)>-1){view=nx0;sub=null;QC=null;XF=0;AV=0;AT=null;if(nx0==='mock')mk=null;draw();DIRECT=1}
@@ -7208,7 +7313,11 @@ function BOOT(D0){var D=D0,IM='';
   window.__intBack=function(){if(!host||!document.getElementById('intP')||view==='hub')return false;if(view==='qb'&&QC){QC=null;draw();return true}if(view==='es'&&sub){sub=null;draw();return true}if(DIRECT)return false;view='hub';sub=null;draw();return true};
   window.addEventListener('apz-roadmap',function(){try{if(view!=='hub'||!host||!host.isConnected)return;var b=host.querySelector('.ivrm'),w=document.createElement('div');w.innerHTML=roadCard();if(b&&w.firstChild)b.parentNode.replaceChild(w.firstChild,b)}catch(e){}});
   window.__intActive=function(){return !!(host&&document.getElementById('intP'))};
-  function onClick(e){var t=e.target;if(!document.getElementById('intP'))return;var b;if((b=t.closest('[data-mkv]'))&&mk){mk.vo=1;draw(true);var ta=host.querySelector('#mkTx');if(ta){ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(x){}}if(window.webkitSpeechRecognition||window.SpeechRecognition)mkRec();return}
+  function mkBox(on,focus){mk.vo=on?1:0;var ta=host.querySelector('#mkTx'),wb=host.querySelector('.m5w');if(ta)ta.hidden=!on;if(wb){wb.setAttribute('aria-expanded',on?'true':'false');var sp=wb.querySelector('span');if(sp)sp.textContent=on?'Hide written answer':'Write answer instead'}if(on&&focus&&ta){ta.focus({preventScroll:true});try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(x){}setTimeout(function(){try{ta.scrollIntoView({block:'center'})}catch(x){}},320)}}
+  /* one tap = one state change: a 350 ms lock + the question index guard stop a double tap from skipping two questions; Next needs a self-rating (no silent default), Skip is stored as skipped, never as Weak */
+  function mkAdv(a){var now=Date.now();if(mk.lk&&now-mk.lk<350)return;var x=mk.qs[mk.i];if(!x)return;if(a==='d'&&mk.r==null){var hn=document.getElementById('m5hn');if(hn)hn.textContent='Select how well you answered, or tap Skip.';var rr=host.querySelector('.m5rr');if(rr)rr.classList.add('need');return}mk.lk=now;var tx0=host.querySelector('#mkTx');if(tx0){mk.tx=mk.tx||{};mk.tx[mk.i]=romUr(tx0.value)}mk.vo=0;if(a==='d'){a=mk.r;if(a>0){ok[hid(x.q)]=1;sv()}}mk.res.push(a);mk.i++;mk.hint=false;mk.r=null;mk.end=0;mk.exp=0;if(REC){try{REC.stop()}catch(e){}REC=null}draw();mkSync()}
+  function onClick(e){var t=e.target;if(!document.getElementById('intP'))return;var b;if((b=t.closest('[data-mkv]'))&&mk){mkBox(1,true);if(window.webkitSpeechRecognition||window.SpeechRecognition)mkRec();return}
+    if((b=t.closest('[data-mkw]'))&&mk){mkBox(mk.vo?0:1,!mk.vo);return}
     if(t.closest('[data-ivback]')){try{history.back()}catch(x){}return}
     if(t.closest('[data-ivrm]')){if(window.__nbTap)window.__nbTap('road');return}
     if((b=t.closest('[data-iv]'))){go(b.getAttribute('data-iv'));return}
@@ -7236,9 +7345,9 @@ function BOOT(D0){var D=D0,IM='';
     if(t.closest('[data-erun]')){sub.run=!sub.run;if(sub.left<=0){sub.left=300;sub.run=1}draw(true);return}
     if(t.closest('[data-edn]')){esL();var key=(EL==='ur'?'ur':'en')+sub.i;if(ESD[key])delete ESD[key];else ESD[key]=dk();esS();draw(true);return}
     if((b=t.closest('[data-enx]'))){var LN=eList(EL==='ur').length;sub={i:(sub.i+(+b.getAttribute('data-enx'))+LN)%LN,left:300,run:0};draw();return}
-    if(t.closest('[data-mh]')){mk.hint=true;var y=window.scrollY;draw(true);return}
-    if((b=t.closest('[data-mr]'))){mk.r=+b.getAttribute('data-mr');draw(true);return}
-    if((b=t.closest('[data-ma]'))){var a=b.getAttribute('data-ma');var x=mk.qs[mk.i];var tx0=host.querySelector('#mkTx');if(tx0){mk.tx=mk.tx||{};mk.tx[mk.i]=romUr(tx0.value)}mk.vo=0;if(a==='d'){if(mk.r==null)mk.r=1;a=mk.r;if(a>0){ok[hid(x.q)]=1;sv()}}mk.res.push(a);mk.i++;mk.left=45;mk.hint=false;mk.r=null;draw();return}
+    if(t.closest('[data-mh]')&&mk){mk.hint=!mk.hint;var tp=host.querySelector('.m5tp'),tb=host.querySelector('.m5tb'),tt=host.querySelector('#m5tt');if(tp){tp.classList.toggle('open',mk.hint);if(tb){tb.setAttribute('aria-expanded',mk.hint?'true':'false');var lb2=tb.querySelector('b');if(lb2)lb2.textContent=mk.hint?'Hide answer tip':'Show answer tip'}if(tt)tt.hidden=!mk.hint}return}
+    if((b=t.closest('[data-mr]'))&&mk){mk.r=+b.getAttribute('data-mr');host.querySelectorAll('[data-mr]').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false')});var nb=host.querySelector('[data-ma="d"]');if(nb){nb.classList.remove('dim');nb.setAttribute('aria-disabled','false')}var hn=document.getElementById('m5hn');if(hn)hn.textContent='';var rr=host.querySelector('.m5rr');if(rr)rr.classList.remove('need');return}
+    if((b=t.closest('[data-ma]'))&&mk){mkAdv(b.getAttribute('data-ma'));return}
     if(t.closest('[data-mn]')){mk=null;draw();return}
   }
 }
