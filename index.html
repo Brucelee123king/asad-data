@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612140404,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612140744,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -4985,9 +4985,9 @@ html.s18on:not(.landon) main{padding-top:calc(24px + var(--sat,env(safe-area-ins
   function A(){try{return typeof ALL!=='undefined'?ALL:null}catch(e){return null}}
   function sec(){try{return typeof curSec!=='undefined'?curSec:null}catch(e){return null}}
   function ld(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
-  /* enabled for PMA (Initial Test Preparation); TCC and ASF keep their pages until the owner approves their structure */
-  function on(){return (window.__qMode||'')===''}
-  function course(){return 'PMA Long Course · Initial Test Preparation'}
+  /* enabled for PMA (Initial Test Preparation) and, since Update 38, TCC Initial Preparation (same layer over TCC's own sections); ASF keeps its pages until the owner approves its structure */
+  function on(){var m=window.__qMode||'';return m===''||m==='tcc'}
+  function course(){return (window.__qMode==='tcc')?'TCC · Initial Preparation':'PMA Long Course · Initial Test Preparation'}
   function spm(){try{return typeof SEC_PER_MCQ!=='undefined'?SEC_PER_MCQ:30}catch(e){return 30}}
   function dur(n){var s=Math.max(60,n*spm()),m=Math.floor(s/60),x=s%60;return m+' min'+(x?' '+x+' s':'')}
   function clean(t){return String(t||'').replace(/^[^A-Za-z0-9(]+/,'').replace(/\s*(Open|Start|Try again)\s*$/,'').trim()}
@@ -12339,6 +12339,17 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
 .itp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .itp-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .itp-t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#fff;border:1px solid var(--itb);border-radius:14px;padding:13px 12px;min-height:44px;color:#061426;min-width:0;width:100%}
+/* Update 38 (TCC): Revision & Quick Tools = four equal compact tiles in ONE row (navy icon tile, gold glyph, centred label); subjects = two equal-height cards per row */
+.itp-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.itp-t4{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-width:0;width:100%;min-height:92px;margin:0;padding:12px 2px 10px;border:1px solid var(--apz-border,#D4DBE4);border-radius:14px;background:#fff;color:#061426;font:inherit;text-align:center;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.itp-t4:active{background:#F8FAFC}
+.itp-t4i{position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:var(--apz-ico-r,12px);background:var(--apz-ico-bg,#061426);color:var(--apz-ico-fg,#FFC107);display:grid;place-items:center;font-size:16px}
+.itp-t4 b{display:block;max-width:100%;font-size:12px;line-height:1.25;font-weight:800;color:#061426}
+.itp-t4n{position:absolute;top:-7px;right:-9px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#FFC107;color:#061426;font-size:11px;font-weight:800;line-height:16px;text-align:center;border:2px solid #fff;box-sizing:border-box}
+.itp-t4.dn .itp-t4n{min-width:20px;padding:0}
+.itp-t4:focus-visible{outline:3px solid #FFC107;outline-offset:2px}
+@media (max-width:350px){.itp-g4{gap:6px}.itp-t4 b{font-size:11px}}
+.itp-cg.itp-eq{grid-auto-rows:1fr}
 .itp-t>i{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--apz-ico-bg,#061426);color:var(--apz-ico-fg,#FFC107);border-radius:var(--apz-ico-r,12px);font-size:18px;margin:0 0 8px}
 .itp-t b{font-size:14.5px;line-height:1.3}
 .itp-t small{font-size:12.5px;line-height:1.4;color:#64748B}
@@ -12576,7 +12587,7 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
       '</span><i class="fa-solid fa-chevron-right itp-ch" aria-hidden="true"></i></button>'}
   /* Update 19 (approved Style A): collection cards, two per row; same data, same data-itk destination as the list row */
   function card(it,desc){var m=meta(it);
-    return '<button type="button" class="itp-cd'+(it.lk?' lk':'')+'" data-itk="'+esc(it.k)+'"><span class="itp-ic" aria-hidden="true"><i class="fa-solid '+(it.lk?'fa-lock':(CI[it.k]||GI[it.g]))+'"></i></span><span class="itp-x"><b>'+esc(it.n)+'</b>'+
+    return '<button type="button" class="itp-cd'+(it.lk?' lk':'')+'" data-itk="'+esc(it.k)+'"><span class="itp-ic" aria-hidden="true"><i class="fa-solid '+(it.lk?'fa-lock':(it.ic||CI[it.k]||GI[it.g]))+'"></i></span><span class="itp-x"><b>'+esc(it.n)+'</b>'+
       (desc&&it.d?'<small class="itp-d">'+esc(it.d)+'</small>':'')+(m?'<small>'+m+'</small>':'')+
       (it.lk?'<span class="itp-lk"><i class="fa-solid fa-lock" aria-hidden="true"></i> Locked</span>':'<span class="itp-pg"><span><i style="width:'+it.p+'%"></i></span><em>'+it.p+'%<span class="sr"> complete</span></em></span>')+
       '</span><span class="itp-op">'+(it.lk?'Locked':'Open')+'<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span></button>'}
@@ -12585,6 +12596,10 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
   function streak(s){var n=0,d=new Date(),days=s.days||{};if(!days[today(d)])d.setDate(d.getDate()-1);while(days[today(d)]&&n<3660){n++;d.setDate(d.getDate()-1)}return n}
   function head(t,sub){return '<div class="itp-h"><button type="button" class="itp-bk" data-ita="back" aria-label="Back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><div><h1>'+esc(t)+'</h1><p>'+esc(sub)+'</p></div></div>'}
   function tile(a,ic,t,s,cls){return '<button type="button" class="itp-t'+(cls?' '+cls:'')+'" data-ita="'+a+'"><i class="fa-solid '+ic+'" aria-hidden="true"></i><b>'+esc(t)+'</b><small>'+esc(s)+'</small></button>'}
+  function t4(a,ic,t,n,s){return '<button type="button" class="itp-t4'+(n==='dn'?' dn':'')+'" data-ita="'+a+'"><span class="itp-t4i" aria-hidden="true"><i class="fa-solid '+ic+'"></i>'+(n==='dn'?'<span class="itp-t4n"><i class="fa-solid fa-check"></i></span>':n?'<span class="itp-t4n">'+(n>99?'99+':n)+'</span>':'')+'</span><b>'+esc(t)+'</b><span class="sr">, '+esc(s)+'</span></button>'}
+  /* semantic icon per TCC subject, read from the subject's own name (a new subject falls back to the shared book icon) */
+  var TI=[[/non[\s-]*verbal/i,'fa-shapes'],[/repeat/i,'fa-repeat'],[/verbal/i,'fa-spell-check'],[/physic/i,'fa-atom'],[/math/i,'fa-square-root-variable'],[/chem/i,'fa-flask'],[/english/i,'fa-language'],[/computer|\bgk\b|general knowledge/i,'fa-desktop']];
+  function tci(it){var o={},k;for(k in it)o[k]=it[k];for(var i=0;i<TI.length;i++)if(TI[i][0].test(it.n||'')){o.ic=TI[i][1];break}return o}
   function dash(its){
     /* the legacy engine keys in PMA mode (KQ = identity): an_st / an_wr / an_bm / an_daily, per account (access_block) */
     /* Update 37: in TCC mode the same page reads the TCC keys (tc_st / tc_wr / tc_bm / tc_daily) and lists only the TCC collections */
@@ -12594,9 +12609,12 @@ html.itpq #sec-menu>#itpRoot{display:block!important}
       '<div class="itp-ms"><div><b>'+fmt(s.tests||0)+'</b><small>Tests</small></div><div><b>'+fmt(s.total||0)+'</b><small>Questions</small></div><div><b>'+(s.total?acc+'%':'<span aria-hidden="true">—</span><span class="sr">No results yet</span>')+'</b><small>Accuracy</small></div></div>'+
       (s.tests?'':'<p class="itp-ovn">Your results appear here after you finish a test.</p>')+'</section>';
     h+=rmBtn();
+    if(T){
+      /* Update 38: one row of four tools, then the TCC subjects as two equal cards per row (same card component as PMA; names, counts, locks, progress and destinations from the original menu) */
+      h+='<h2 class="itp-s">Revision &amp; Quick Tools</h2><div class="itp-g4">'+t4('mist','fa-rotate-left','My Mistakes',w,w?w+' to revise':'nothing to revise yet')+t4('saved','fa-bookmark','Saved MCQs',bm,bm?bm+' saved':'no saved questions yet')+t4('daily','fa-bolt','Daily Challenge',dn?'dn':0,dn?'completed today':'25 new questions daily')+t4('search','fa-magnifying-glass','Search',0,'find any TCC question')+'</div>';
+      h+='<h2 class="itp-s">Subjects</h2><div class="itp-cg itp-eq">'+its.map(function(it){return card(tci(it),0)}).join('')+'</div>';return h}
     h+='<h2 class="itp-s">Revision</h2><div class="itp-g">'+tile('mist','fa-rotate-left','My Mistakes',w?w+' to revise':'Nothing to revise yet')+tile('saved','fa-bookmark','Saved MCQs',bm?bm+' saved':'No saved questions yet')+'</div>';
     h+='<h2 class="itp-s">Quick Tools</h2><div class="itp-g'+(T?'':' itp-g3')+'">'+tile('daily','fa-bolt','Daily Challenge',dn?'Completed today':'25 MCQs, new daily',dn?'dn':'')+(T?'':tile('range','fa-sliders','Repeated MCQs','Practise by repeat count'))+tile('search','fa-magnifying-glass','Search','Find any question')+'</div>';
-    if(T){h+='<h2 class="itp-s">Subjects</h2>'+its.map(function(it){return row(it,1)}).join('');return h}
     var core=CORE.map(function(k){for(var i=0;i<its.length;i++)if(its[i].k===k)return its[i];return null}).filter(Boolean);
     if(core.length)h+='<h2 class="itp-s">Core Subjects</h2>'+core.map(function(it){return row(it,1)}).join('');
     var PG=prevGroups(IT.all||its),pn=prevCount(PG);
