@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612151536,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612160216,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -11539,7 +11539,8 @@ html:has(#asfHost.cmp) #hiName{display:none!important}
 .asq .acs{background:#061426;color:#fff;border:1px solid #ffc107;border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 12px}.asq .acs b{color:#ffc107}.asq .g3 button.lkd{background:#061426;border-color:#ffc107;color:#fff}.asq .g3 button.lkd b{color:#fff}.asq .lst .lk{margin-left:auto}
 
 /* Update 41: ASF pages follow the PMA/TCC design system (top spacing, navy+gold icon tiles, two-column cards, centred CTAs) */
-.asq{padding-top:calc(24px + var(--sat,env(safe-area-inset-top,0px)))!important}
+/* Update 43: main already reserves the status-bar height (--sat); the ASF page must not add it a second time */
+.asq{padding-top:6px!important;padding-bottom:2px!important}.asq>*:last-child{margin-bottom:0!important}
 .asq .aic,.asq .dic,.asq .li,.asq .asqic,.asq .tab .tic,.asq .asqo i,.asq .a41i{background:var(--apz-ico-bg,#061426)!important;color:var(--apz-ico-fg,#FFC107)!important;border:0!important;border-radius:var(--apz-ico-r,12px)!important}
 .asq .asqb,.asq a.asqb{display:flex!important;align-items:center;justify-content:center;min-height:48px;line-height:1.2;text-decoration:none;text-align:center;box-sizing:border-box}
 .asq .a41g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
@@ -11585,7 +11586,7 @@ html:has(#asfHost.cmp) #hiName{display:none!important}
 .asq .a42c .a41d{min-height:0}.asq .a42k.ck{border-color:#16a34a;background:#F0FDF4}.asq .a42k b{font-size:13.5px;line-height:1.3}
 .asq .a42m{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#061426}.asq .a42m b{font-size:13.5px;line-height:1.35;font-weight:700;color:#061426}.asq .a42m small{font-size:11px;font-weight:800;letter-spacing:.06em;color:#475569;text-transform:uppercase}.asq .a42l small{text-transform:none;letter-spacing:0;font-weight:600;overflow-wrap:anywhere}
 .asq .a42src{margin:0 0 12px;border:1px solid var(--apz-border,#D4DBE4);border-radius:12px;padding:0 12px;background:#fff}.asq .a42src summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 13px inherit;color:#334155}.asq .a42src ul{margin:0 0 10px;padding-left:18px;font-size:12.5px;line-height:1.5;color:#475569}
-.asq.x42{padding-top:calc(24px + var(--sat,env(safe-area-inset-top,0px)))!important}
+.asq.x42{padding-top:6px!important}
 .asq .a42k .a41tag,.asq .a42k .a41tag.rq{background:#EEF2F7;color:#334155}
 </style>
 <script>
