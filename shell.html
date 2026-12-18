@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612181622,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612181805,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -3081,7 +3081,7 @@ var tries=0;(function wait(){if(document.getElementById('view-select')&&document
       mk().then(function(){return Promise.all([dd('devices'),dd('msgs'),dd('seen'),dd('profiles'),wk()])}).then(function(){return db.FB.deleteDoc(db.FB.doc(db.fs,'users',uid))}).then(function(){return u.delete()}).then(function(){
         try{var own=window.__apzOwned||function(){return false},hl=window.__lsHold||function(f){return f()};hl(function(){Object.keys(localStorage).forEach(function(k){var mine=k==='apz_own_'+uid||k==='ac_prof_'+uid||k==='apz_p2x_'+uid||k==='seen_'+uid,other=/^apz_own_/.test(k)||/^(ac_prof_|apz_p2x_|seen_)/.test(k)||k==='apz_owner'||k==='apz_theme';if(mine||own(k)||(!other&&/^(ac_|apz_|asf_|cu_|dq_)/.test(k)))localStorage.removeItem(k)})})}catch(e){}shMsg('Your account is deleted.','ok');
         setTimeout(function(){shClose(true);pfClose();try{if(history.state&&history.state.pf)history.back()}catch(e){}try{window.authLogout()}catch(e){}},1200)},
-        function(e){b.disabled=false;shMsg(/recent/.test(e&&e.code||'')?'For safety, please Log Out, sign in again, and then delete.':'Could not delete. Check your internet and try again.','bad')})}}
+        function(e){b.disabled=false;shMsg(/recent/.test(e&&e.code||'')?'For safety, please Log Out, sign in again, and then delete.':/permission/.test(e&&e.code||'')?'This account cannot be deleted from the app. Please use Contact Support.':'Could not delete. Check your internet and try again.','bad')})}}
 
   /* Report a Problem: user sends a screenshot + message to the admin (Firestore reports/{uid_day_n}, max 3 a day) */
   window.__legalOld=LEGAL;window.__drFn={pw:function(){window.__pv2&&window.__pv2.open('pw')},prof:function(){window.__pv2&&window.__pv2.open('edit')},   /* Update 14: the legacy drawer Edit Profile page and its reset-link sheet were retired; both entry points open the canonical pages */
