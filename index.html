@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*/(function(){var V=202612190159,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*/(function(){var V=202612190742,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -5411,6 +5411,12 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     return FB.getDoc(FB.doc(fs,'profiles',user.uid)).then(function(p){if(p.exists()){wzClose();return enter(user,cats)}
       return enter(user,cats)},function(){wzClose();return enter(user,cats)})}   /* no compulsory profile wizard any more: details are added later in Edit Profile */
   var XF=false;/* a transfer is being confirmed: the re-sign-in that proves ownership must not restart the device check underneath it */
+  /* Update 56: an admin-deleted account leaves a public marker adminDeleted/{uid}. When this phone reconnects and sees it, the old student's local data is purged. If the marker cannot be read (offline, rules not deployed) nothing is removed and the check is retried later. A phone that never reconnects keeps its local data until it does: remote erasure of offline phones is not possible. */
+  function removedCheck(uid){if(!uid||!fs||!FB.getDoc)return;try{ls('apz_del_chk',uid)}catch(e){}
+    FB.getDoc(FB.doc(fs,'adminDeleted',String(uid))).then(function(d){if(!d||!d.exists())return ls('apz_del_chk',null);purgeUid(String(uid));ls('apz_del_chk',null);try{window.__apzRemoved=Date.now();document.dispatchEvent(new CustomEvent('apz-removed'))}catch(e){}}).catch(function(){})}
+  function purgeUid(uid){var run=function(){var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(uid)>=0)ks.push(k)}ks.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});try{var o=localStorage.getItem('apz_owner');if(o===uid)localStorage.removeItem('apz_owner')}catch(e){}};try{window.__lsHold?window.__lsHold(run):run()}catch(e){}
+    try{window.__lkForgetAll&&window.__lkForgetAll()}catch(e){}try{indexedDB.deleteDatabase('lkdb')}catch(e){}}
+  window.__apzRemovedCheck=removedCheck;
   function handle(user){
     if(user&&S0&&user.uid===S0.uid)AOK=true;   /* Update 48: the SDK itself confirmed the cached student, so the startup cover may lift (the account check continues underneath) */
     if(XF&&user&&cur&&cur.uid===user.uid)return Promise.resolve();
@@ -5418,7 +5424,7 @@ html.dark #sec-menu h2,html.dark .dash .hi h3{filter:drop-shadow(0 0 16px rgba(1
     if(busy)return Promise.resolve();busy=true;cur=user;
     if(user&&PROV&&S0&&S0.uid!==user.uid){PROV=false;try{leave()}catch(e){}}
     var done=function(){busy=false};
-    if(!user){done();leave();if(!(wzOn&&WZ&&WZ.pre))enterGuest();return Promise.resolve()}
+    if(!user){var gone=null;try{gone=(JSON.parse(ls('ac_state'))||{}).uid||ls('apz_del_chk')||null}catch(e){gone=ls('apz_del_chk')||null}done();leave();if(!(wzOn&&WZ&&WZ.pre))enterGuest();if(gone)removedCheck(gone);return Promise.resolve()}
     var email=(user.email||'').toLowerCase();
     var admin=email===ADMIN;
     if(admin&&!user.emailVerified){done();try{window.__apzRs&&window.__apzRs.done('verify');window.__apzShowVerify&&window.__apzShowVerify(user)}catch(e){}return Promise.resolve()}
