@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
-<head><script>/*SHELLUPD*//*P:2913869,2786786,2679053,2603244,2397597,2151985,2084414,2019041,1982078,1895453,1828125,1723300,1638946,1412781,604015,498420,436743,370701,306402,234393,144538,7236*/(function(){var V=202612241529,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
+<head><script>/*SHELLUPD*//*P:2913954,2786871,2679138,2603329,2397682,2152070,2084499,2019126,1982163,1895538,1828160,1723335,1638981,1412816,604050,498455,436778,370736,306437,234393,144538,7236*/(function(){var V=202612250306,B='https://brucelee123king.github.io/asad-data/',K={"kty":"EC","crv":"P-256","x":"WLNDBL38D-Ti-NrKlaK6H2wt8XSIQz3cPDKV3rv3pOo","y":"x5KsdvSUYKs5GlFtmUssI2MmDZtTFqvZiaJRLu4GlXU"},L=localStorage;
 try{var sv=+L.getItem('shell_v')||0,h=L.getItem('shell_html'),t=+L.getItem('shell_try')||0;
 if(h&&sv>V&&!window.__shellW){if(t>=2){L.removeItem('shell_html');L.removeItem('shell_v');L.removeItem('shell_try')}
 else{L.setItem('shell_try',String(t+1));window.__shellW=1;var S=document.documentElement.style.getPropertyValue('--sat');document.open();document.write(h);document.close();if(S)document.documentElement.style.setProperty('--sat',S);return}}}catch(e){}
@@ -2351,6 +2351,7 @@ var P=gate(uid).then(function(){alive();return loadBase(uid)}).then(function(b){
 FAIL++;say(offline()?'off':'bad');NB=now()+[15000,45000,120000,300000,600000,900000][Math.min(FAIL,6)-1];plan(0);if(/unavailable|timeout|network|nofb/.test(code(e)))look();return'fail:'+code(e)}).then(function(r){if(BUSY===P)BUSY=null;return r});BUSY=P;return P}
 function plan(ms){var n=now(),t;if(!FIRST)FIRST=n;t=Math.max(Math.min(n+ms,FIRST+MAXW),LASTP+GAP,NB,n+300);if(TM&&(ms!==QUIET?DUE<=t:DUE<=n+SOON)&&DUE>=NB)return;clearTimeout(TM);DUE=t;TM=setTimeout(fire,t-n)}
 function fire(){TM=0;if(!U||document.hidden||offline())return;if(STOP==='device'&&now()-SD<=AWAY){NB=now()+60000;plan(0);return}
+var w=now()-LASTP;if(w>=0&&w<GAP){plan(0);return}
 if(PEND&&active()){FIRST=0;plan(QUIET);return}sync('push')}
 var IMP=/(^|_)(r10h_|mc_hist_|it_h_|rm_done|apz_enrolled|asf_hist)/;function items(v){try{var o=JSON.parse(v||'null');return o&&typeof o==='object'?Object.keys(o).length:0}catch(e){return 0}}
 function touched(k,was,v){if(QW||!U||typeof k!=='string')return;var r=k===p2(U.uid)?C.rule('@p2x'):k==='ac_prof_'+U.uid?C.rule('@phx'):C.rule(k),m,o={};if(!r||!r[1])return;W++;TP[r[1]==='#n'?'core':r[1]]=1;m=mk(U.uid);if(!m.d)o.d=1;if(r[2][0]==='seq'){o.rt=m.rt||{};o.rt[k]=now()}
@@ -4675,7 +4676,7 @@ function applyScroll(e){jump(e.y||0);var els=document.querySelectorAll('[data-na
 if(e.ov){var pg=document.getElementById('nbPage');if(pg)pg.scrollTop=e.oy||0}}
 var stopPrev=null,RESTORED_BEFORE=0;function settle(e){if(stopPrev){stopPrev();stopPrev=null}var tgt=e.y||0;if(e.ov||tgt<=0)return;var done=0,ro=null,again=function(){if(!done&&Math.abs((window.pageYOffset||0)-tgt)>3)jump(tgt)};var stop=function(){if(done)return;done=1;if(ro)ro.disconnect();['touchstart','wheel','keydown','mousedown'].forEach(function(t){window.removeEventListener(t,stop,true)})};stopPrev=stop;requestAnimationFrame(function(){again();requestAnimationFrame(again)});if(window.ResizeObserver){ro=new ResizeObserver(again);ro.observe(document.documentElement)}
 ['touchstart','wheel','keydown','mousedown'].forEach(function(t){window.addEventListener(t,stop,{capture:true,passive:true,once:true})});setTimeout(stop,900)}
-function restore(e){if(!e||e.u!==uid())return false;silent++;pend=e;try{var n=ns();if(n.pg&&!e.ov&&window.__nbCloseOverlay)window.__nbCloseOverlay();if(e.ui.legacy===undefined){try{if(vis('view-home')||vis('view-results'))showSelect()}catch(x){}}
+function restore(e){if(!e||e.u!==uid())return false;silent++;pend=e;try{var n=ns();if(n.pg&&!e.ov&&window.__nbCloseOverlay)window.__nbCloseOverlay();if(e.ui.legacy===undefined){try{if(vis('view-home')||vis('view-results')||(vis('view-quiz')&&!examActive()))showSelect()}catch(x){}}
 Object.keys(P).forEach(function(k){if(e.ui[k]!==undefined&&P[k].restore)try{P[k].restore(e.ui[k],e,'pre')}catch(x){}});if(e.r){window.__landRoute(e.r)}
 Object.keys(P).forEach(function(k){if(e.ui[k]!==undefined&&P[k].restore)try{P[k].restore(e.ui[k],e,'post')}catch(x){}});if(e.ov&&window.__nbTap){ovFromTab=e.tab;window.__nbTap(e.ov)}
 else if(window.__nbSetTab)window.__nbSetTab(e.tab);applyScroll(e);OWN=e.own||e.tab||OWN}finally{pend=null;silent--}
