@@ -1,0 +1,39 @@
+{
+  "name": "APZ Admin",
+  "short_name": "APZ Admin",
+  "description": "Private administration of Asad Prep Zone",
+  "start_url": "admin.html?app=1",
+  "scope": "admin.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#061426",
+  "theme_color": "#061426",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/admin-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "apz-admin",
+  "display_override": [
+    "standalone"
+  ],
+  "categories": [
+    "business"
+  ]
+}
